@@ -6,12 +6,9 @@ package io.moov.sdk;
 import static io.moov.sdk.operations.Operations.RequestOperation;
 
 import io.moov.sdk.models.components.CardMetadataRequest;
-import io.moov.sdk.models.components.CreatePaymentToken;
 import io.moov.sdk.models.components.LinkCard;
 import io.moov.sdk.models.components.LinkCardWaitFor;
 import io.moov.sdk.models.components.UpdateCard;
-import io.moov.sdk.models.operations.CreatePaymentTokenRequestBuilder;
-import io.moov.sdk.models.operations.CreatePaymentTokenResponse;
 import io.moov.sdk.models.operations.DisableCardRequest;
 import io.moov.sdk.models.operations.DisableCardRequestBuilder;
 import io.moov.sdk.models.operations.DisableCardResponse;
@@ -531,61 +528,6 @@ public class Cards {
     public GetCardMetadataResponse getMetadata(CardMetadataRequest request, Optional<Options> options) {
         RequestOperation<CardMetadataRequest, GetCardMetadataResponse> operation
               = new GetCardMetadata.Sync(sdkConfiguration, options, _headers);
-        return operation.handleResponse(operation.doRequest(request));
-    }
-
-    /**
-     * Exchange card data for a single-use payment token. Use the token as `source.paymentToken.token` when
-     * [creating a transfer](https://docs.moov.io/api/money-movement/transfers/create/).
-     * 
-     * <p>Tokenizing does not link the card to an account, verify the card, or contact the card networks.
-     * The card is authorized when the transfer is created.
-     * 
-     * <p>Call this endpoint directly from the browser using Moov's card Drop, so card data never reaches your
-     * servers.
-     * 
-     * @return The call builder
-     */
-    public CreatePaymentTokenRequestBuilder tokenize() {
-        return new CreatePaymentTokenRequestBuilder(sdkConfiguration);
-    }
-
-    /**
-     * Exchange card data for a single-use payment token. Use the token as `source.paymentToken.token` when
-     * [creating a transfer](https://docs.moov.io/api/money-movement/transfers/create/).
-     * 
-     * <p>Tokenizing does not link the card to an account, verify the card, or contact the card networks.
-     * The card is authorized when the transfer is created.
-     * 
-     * <p>Call this endpoint directly from the browser using Moov's card Drop, so card data never reaches your
-     * servers.
-     * 
-     * @param request The request object containing all the parameters for the API call.
-     * @return The response from the API call
-     * @throws RuntimeException subclass if the API call fails
-     */
-    public CreatePaymentTokenResponse tokenize(CreatePaymentToken request) {
-        return tokenize(request, Optional.empty());
-    }
-
-    /**
-     * Exchange card data for a single-use payment token. Use the token as `source.paymentToken.token` when
-     * [creating a transfer](https://docs.moov.io/api/money-movement/transfers/create/).
-     * 
-     * <p>Tokenizing does not link the card to an account, verify the card, or contact the card networks.
-     * The card is authorized when the transfer is created.
-     * 
-     * <p>Call this endpoint directly from the browser using Moov's card Drop, so card data never reaches your
-     * servers.
-     * 
-     * @param request The request object containing all the parameters for the API call.
-     * @param options additional options
-     * @return The response from the API call
-     * @throws RuntimeException subclass if the API call fails
-     */
-    public CreatePaymentTokenResponse tokenize(CreatePaymentToken request, Optional<Options> options) {
-        RequestOperation<CreatePaymentToken, CreatePaymentTokenResponse> operation
-              = new io.moov.sdk.operations.CreatePaymentToken.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

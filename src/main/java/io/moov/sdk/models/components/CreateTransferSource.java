@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.moov.sdk.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
-import java.lang.SuppressWarnings;
 import java.util.Optional;
 
 /**
@@ -35,20 +34,16 @@ public class CreateTransferSource {
     @JsonProperty("paymentMethodID")
     private Optional<String> paymentMethodID;
 
-    /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
-     */
+
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("paymentToken")
-    private Optional<? extends CreateTransferPaymentToken> paymentToken;
+    private Optional<String> paymentToken;
 
     @JsonCreator
     public CreateTransferSource(
             @JsonProperty("transferID") Optional<String> transferID,
             @JsonProperty("paymentMethodID") Optional<String> paymentMethodID,
-            @JsonProperty("paymentToken") Optional<? extends CreateTransferPaymentToken> paymentToken) {
+            @JsonProperty("paymentToken") Optional<String> paymentToken) {
         Utils.checkNotNull(transferID, "transferID");
         Utils.checkNotNull(paymentMethodID, "paymentMethodID");
         Utils.checkNotNull(paymentToken, "paymentToken");
@@ -76,15 +71,9 @@ public class CreateTransferSource {
         return paymentMethodID;
     }
 
-    /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
-     */
-    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<CreateTransferPaymentToken> paymentToken() {
-        return (Optional<CreateTransferPaymentToken>) paymentToken;
+    public Optional<String> paymentToken() {
+        return paymentToken;
     }
 
     public static Builder builder() {
@@ -128,24 +117,14 @@ public class CreateTransferSource {
         return this;
     }
 
-    /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
-     */
-    public CreateTransferSource withPaymentToken(CreateTransferPaymentToken paymentToken) {
+    public CreateTransferSource withPaymentToken(String paymentToken) {
         Utils.checkNotNull(paymentToken, "paymentToken");
         this.paymentToken = Optional.ofNullable(paymentToken);
         return this;
     }
 
 
-    /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
-     */
-    public CreateTransferSource withPaymentToken(Optional<? extends CreateTransferPaymentToken> paymentToken) {
+    public CreateTransferSource withPaymentToken(Optional<String> paymentToken) {
         Utils.checkNotNull(paymentToken, "paymentToken");
         this.paymentToken = paymentToken;
         return this;
@@ -187,7 +166,7 @@ public class CreateTransferSource {
 
         private Optional<String> paymentMethodID = Optional.empty();
 
-        private Optional<? extends CreateTransferPaymentToken> paymentToken = Optional.empty();
+        private Optional<String> paymentToken = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -230,23 +209,13 @@ public class CreateTransferSource {
         }
 
 
-        /**
-         * A single-use payment token to use as the transfer's source.
-         * 
-         * <p>The payment is authorized when the transfer is created.
-         */
-        public Builder paymentToken(CreateTransferPaymentToken paymentToken) {
+        public Builder paymentToken(String paymentToken) {
             Utils.checkNotNull(paymentToken, "paymentToken");
             this.paymentToken = Optional.ofNullable(paymentToken);
             return this;
         }
 
-        /**
-         * A single-use payment token to use as the transfer's source.
-         * 
-         * <p>The payment is authorized when the transfer is created.
-         */
-        public Builder paymentToken(Optional<? extends CreateTransferPaymentToken> paymentToken) {
+        public Builder paymentToken(Optional<String> paymentToken) {
             Utils.checkNotNull(paymentToken, "paymentToken");
             this.paymentToken = paymentToken;
             return this;

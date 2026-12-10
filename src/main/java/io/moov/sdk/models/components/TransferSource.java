@@ -60,18 +60,18 @@ public class TransferSource {
     private Optional<? extends TransferPaymentMethodsCard> card;
 
     /**
-     * Describes the Apple Pay token used as a transfer's source.
+     * Describes an Apple Pay token on a Moov account.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("applePay")
-    private Optional<? extends TransferApplePay> applePay;
+    private Optional<? extends ApplePayResponse> applePay;
 
     /**
-     * Describes the Google Pay token used as a transfer's source.
+     * Describes a Google Pay token on a Moov account.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("googlePay")
-    private Optional<? extends TransferGooglePay> googlePay;
+    private Optional<? extends GooglePayResponse> googlePay;
 
     /**
      * Describes payment card details captured with tap or in-person payment.
@@ -89,8 +89,8 @@ public class TransferSource {
             @JsonProperty("bankAccount") Optional<? extends TransferPaymentMethodsBankAccount> bankAccount,
             @JsonProperty("wallet") Optional<? extends TransferPaymentMethodsWallet> wallet,
             @JsonProperty("card") Optional<? extends TransferPaymentMethodsCard> card,
-            @JsonProperty("applePay") Optional<? extends TransferApplePay> applePay,
-            @JsonProperty("googlePay") Optional<? extends TransferGooglePay> googlePay,
+            @JsonProperty("applePay") Optional<? extends ApplePayResponse> applePay,
+            @JsonProperty("googlePay") Optional<? extends GooglePayResponse> googlePay,
             @JsonProperty("terminalCard") Optional<? extends TransferTerminalCard> terminalCard) {
         Utils.checkNotNull(transferID, "transferID");
         Utils.checkNotNull(paymentMethodID, "paymentMethodID");
@@ -174,21 +174,21 @@ public class TransferSource {
     }
 
     /**
-     * Describes the Apple Pay token used as a transfer's source.
+     * Describes an Apple Pay token on a Moov account.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<TransferApplePay> applePay() {
-        return (Optional<TransferApplePay>) applePay;
+    public Optional<ApplePayResponse> applePay() {
+        return (Optional<ApplePayResponse>) applePay;
     }
 
     /**
-     * Describes the Google Pay token used as a transfer's source.
+     * Describes a Google Pay token on a Moov account.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<TransferGooglePay> googlePay() {
-        return (Optional<TransferGooglePay>) googlePay;
+    public Optional<GooglePayResponse> googlePay() {
+        return (Optional<GooglePayResponse>) googlePay;
     }
 
     /**
@@ -321,9 +321,9 @@ public class TransferSource {
     }
 
     /**
-     * Describes the Apple Pay token used as a transfer's source.
+     * Describes an Apple Pay token on a Moov account.
      */
-    public TransferSource withApplePay(TransferApplePay applePay) {
+    public TransferSource withApplePay(ApplePayResponse applePay) {
         Utils.checkNotNull(applePay, "applePay");
         this.applePay = Optional.ofNullable(applePay);
         return this;
@@ -331,18 +331,18 @@ public class TransferSource {
 
 
     /**
-     * Describes the Apple Pay token used as a transfer's source.
+     * Describes an Apple Pay token on a Moov account.
      */
-    public TransferSource withApplePay(Optional<? extends TransferApplePay> applePay) {
+    public TransferSource withApplePay(Optional<? extends ApplePayResponse> applePay) {
         Utils.checkNotNull(applePay, "applePay");
         this.applePay = applePay;
         return this;
     }
 
     /**
-     * Describes the Google Pay token used as a transfer's source.
+     * Describes a Google Pay token on a Moov account.
      */
-    public TransferSource withGooglePay(TransferGooglePay googlePay) {
+    public TransferSource withGooglePay(GooglePayResponse googlePay) {
         Utils.checkNotNull(googlePay, "googlePay");
         this.googlePay = Optional.ofNullable(googlePay);
         return this;
@@ -350,9 +350,9 @@ public class TransferSource {
 
 
     /**
-     * Describes the Google Pay token used as a transfer's source.
+     * Describes a Google Pay token on a Moov account.
      */
-    public TransferSource withGooglePay(Optional<? extends TransferGooglePay> googlePay) {
+    public TransferSource withGooglePay(Optional<? extends GooglePayResponse> googlePay) {
         Utils.checkNotNull(googlePay, "googlePay");
         this.googlePay = googlePay;
         return this;
@@ -440,9 +440,9 @@ public class TransferSource {
 
         private Optional<? extends TransferPaymentMethodsCard> card = Optional.empty();
 
-        private Optional<? extends TransferApplePay> applePay = Optional.empty();
+        private Optional<? extends ApplePayResponse> applePay = Optional.empty();
 
-        private Optional<? extends TransferGooglePay> googlePay = Optional.empty();
+        private Optional<? extends GooglePayResponse> googlePay = Optional.empty();
 
         private Optional<? extends TransferTerminalCard> terminalCard = Optional.empty();
 
@@ -567,18 +567,18 @@ public class TransferSource {
 
 
         /**
-         * Describes the Apple Pay token used as a transfer's source.
+         * Describes an Apple Pay token on a Moov account.
          */
-        public Builder applePay(TransferApplePay applePay) {
+        public Builder applePay(ApplePayResponse applePay) {
             Utils.checkNotNull(applePay, "applePay");
             this.applePay = Optional.ofNullable(applePay);
             return this;
         }
 
         /**
-         * Describes the Apple Pay token used as a transfer's source.
+         * Describes an Apple Pay token on a Moov account.
          */
-        public Builder applePay(Optional<? extends TransferApplePay> applePay) {
+        public Builder applePay(Optional<? extends ApplePayResponse> applePay) {
             Utils.checkNotNull(applePay, "applePay");
             this.applePay = applePay;
             return this;
@@ -586,18 +586,18 @@ public class TransferSource {
 
 
         /**
-         * Describes the Google Pay token used as a transfer's source.
+         * Describes a Google Pay token on a Moov account.
          */
-        public Builder googlePay(TransferGooglePay googlePay) {
+        public Builder googlePay(GooglePayResponse googlePay) {
             Utils.checkNotNull(googlePay, "googlePay");
             this.googlePay = Optional.ofNullable(googlePay);
             return this;
         }
 
         /**
-         * Describes the Google Pay token used as a transfer's source.
+         * Describes a Google Pay token on a Moov account.
          */
-        public Builder googlePay(Optional<? extends TransferGooglePay> googlePay) {
+        public Builder googlePay(Optional<? extends GooglePayResponse> googlePay) {
             Utils.checkNotNull(googlePay, "googlePay");
             this.googlePay = googlePay;
             return this;

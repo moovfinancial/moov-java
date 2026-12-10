@@ -1,4 +1,4 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.814.2
 sources:
     dev:
         sourceNamespace: api-dev
@@ -7,33 +7,32 @@ sources:
         tags:
             - latest
     latest:
-        sourceNamespace: api-latest
-        sourceRevisionDigest: sha256:ed0e1fa3198f116e5672498845c13aabc21bcf12c65005327ce6c7f4ef99aa62
-        sourceBlobDigest: sha256:2d6db05dc85d57ee13fe1322a7cbe7b060af2b1ac37ed5ba626fdf0e4eb8def5
+        sourceNamespace: api-v2027.01.00
+        sourceRevisionDigest: sha256:e56bc0b569af0eb0329806d60cdf099bd44fbbb8fb0e568011f718a1aabf22b8
+        sourceBlobDigest: sha256:c5621cfb2fcb0402d01dd3a0e0be14b6bdb7cc185183c72d44abf86d99776b28
         tags:
             - latest
-            - speakeasy-sdk-regen-1771029709
 targets:
     latest:
-        source: dev
-        sourceNamespace: api-dev
-        sourceRevisionDigest: sha256:1bae81bbf3ec3cb97ab5349188c7a135c2341442fb679ab7684b771d94c3f2ff
-        sourceBlobDigest: sha256:deaa1084fce7f033d25387384770af948b6a7dd47db1bfa8b460e07c76fe91cf
-        codeSamplesNamespace: dev-java-code-samples
-        codeSamplesRevisionDigest: sha256:0f5e791efdf67ba4e9fcfe2fb90ba75a026d64c4fdb688a53049d8f71706cd5c
+        source: latest
+        sourceNamespace: api-v2027.01.00
+        sourceRevisionDigest: sha256:e56bc0b569af0eb0329806d60cdf099bd44fbbb8fb0e568011f718a1aabf22b8
+        sourceBlobDigest: sha256:c5621cfb2fcb0402d01dd3a0e0be14b6bdb7cc185183c72d44abf86d99776b28
+        codeSamplesNamespace: v2027.01.00-java-code-samples
+        codeSamplesRevisionDigest: sha256:59c7d9975d026b086ee87e4fb7ba1d76af2c6fe876e53ae0f4e3e479027f4aa9
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
     sources:
-        dev:
+        latest:
             inputs:
-                - location: registry.speakeasyapi.dev/moov/moov/api-dev
+                - location: registry.speakeasyapi.dev/moov/moov/api-v2027.01.00
             registry:
-                location: registry.speakeasyapi.dev/moov/moov/java-dev
+                location: registry.speakeasyapi.dev/moov/moov/java-v2027.01.00
     targets:
         latest:
             target: java
-            source: dev
+            source: latest
             publish:
                 java:
                     ossrhUsername: $ossrh_username
@@ -42,7 +41,7 @@ workflow:
                     gpgPassPhrase: $java_gpg_passphrase
             codeSamples:
                 registry:
-                    location: registry.speakeasyapi.dev/moov/moov/dev-java-code-samples
+                    location: registry.speakeasyapi.dev/moov/moov/v2027.01.00-java-code-samples
                 labelOverride:
                     fixedValue: Java (SDK)
                 blocking: false

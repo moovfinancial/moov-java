@@ -3,17 +3,17 @@ id: c458b965-db3d-4ee0-aa0b-394a4071a559
 management:
   docChecksum: a439d56b39e53c1537fb79b444457bac
   docVersion: v2026.10.00
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 26.10.0-dev.11
-  configChecksum: f25b25a25ae682f5fad72ad52f02f889
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 26.10.0
+  configChecksum: 3edc41e8ed2042812ea8107cd70ae89e
   repoURL: https://github.com/moovfinancial/moov-java.git
   installationURL: https://github.com/moovfinancial/moov-java
   published: true
 persistentEdits:
-  generation_id: 4f4995ac-1a2f-4ced-bdd8-a7a443354dcb
-  pristine_commit_hash: a1cba4c73726e1aeb7556f48ac2968ab4aac5fa4
-  pristine_tree_hash: 939db6dcab7f5fb01cd6382bf068fbfc9726a899
+  generation_id: da5170f3-0508-4928-993b-84489d28c90a
+  pristine_commit_hash: 6e6e57f6f4186636f1df9c243032a2b9e4e16962
+  pristine_tree_hash: 634c63da288a1f7667e512cc3d3146e646ce6fa5
 features:
   java:
     acceptHeaders: 2.81.2
@@ -5374,8 +5374,8 @@ trackedFiles:
     pristine_git_object: 9b40f611aaace5afe9cf7cadc73ff2301fe51e80
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:d199181f5859bd5d4bba339df6ea4acc13f1633c
-    pristine_git_object: 86b69628867bb75b21678d80f5a72c8f846e505f
+    last_write_checksum: sha1:f93b5629111797d51191f49f344d303c52acc03f
+    pristine_git_object: d38426ca21e90459772e6325ee91dacce5d5fbe7
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -5534,8 +5534,8 @@ trackedFiles:
     pristine_git_object: 877d4baecc8bbfc2b7c6a60928c0ecd0975fff28
   src/main/java/io/moov/sdk/SDKConfiguration.java:
     id: 55138921e14b
-    last_write_checksum: sha1:0655070ef753db67d942bb08844125f97212436a
-    pristine_git_object: 4d1e94926f4b0158493781608b01a8de69389149
+    last_write_checksum: sha1:2e51802ae9911a219ad3e32ee1f27851911fa492
+    pristine_git_object: f41daba5f57a773a423de6f19fc21f53431291b9
   src/main/java/io/moov/sdk/Scheduling.java:
     id: 23cbd507c6c8
     last_write_checksum: sha1:bc384908a1058fc0e685dcf4e01a896d819334d5
@@ -8874,20 +8874,20 @@ trackedFiles:
     pristine_git_object: d99c1352ac6fb3ded9c99b17d5f527da0deb00d6
   src/main/java/io/moov/sdk/models/errors/APIException.java:
     id: 0c6601a3f2ba
-    last_write_checksum: sha1:20f01bb38ce5a0e698843de4974cb0f5c00c3f20
-    pristine_git_object: 9b6cf0bfd46ab11218367a2b58b4614514fb8d94
+    last_write_checksum: sha1:f343c11a625445ef3f1d34dd750d80cb9d64891c
+    pristine_git_object: 35e7364cc36887a8fb9845dc56b1462e7d7bb739
   src/main/java/io/moov/sdk/models/errors/AccountTerminalApplicationError.java:
     id: d26e81856859
-    last_write_checksum: sha1:37104b4b173a82d661e5e348f751853182bfb88c
-    pristine_git_object: c3f5fe088d04d965a8a7b6b5d63cfe4cceff2946
+    last_write_checksum: sha1:7d96ab3f351df29ba992c82b4df0b67956ecc2c1
+    pristine_git_object: 01a5a7077b64b164ae0269fd99fa28fa05351a30
   src/main/java/io/moov/sdk/models/errors/AddCapabilitiesError.java:
     id: 95b03eb2dddc
-    last_write_checksum: sha1:b2774e2327a6874a56cc7667ecc339b721445eb3
-    pristine_git_object: fbf4b7558e03702344cbe5a261a5d0af096d13b4
+    last_write_checksum: sha1:405d161939c2f990ec3d1fbe0e8861f2a951e963
+    pristine_git_object: 3117e1fee6329516c2ff1f7a7af874072efa59cd
   src/main/java/io/moov/sdk/models/errors/AssignCountriesError.java:
     id: 411e07ddd2f1
-    last_write_checksum: sha1:a18d33601cfc419c7cfb1e075d41767029f00375
-    pristine_git_object: 7b6159ca52aa04bad15cf48a77b6b962deca75ea
+    last_write_checksum: sha1:9eafe5b2e5ce598b3405d5d002402a173d2ef50a
+    pristine_git_object: cf7fecb8024526e16d74525ac42a1e19c9011b52
   src/main/java/io/moov/sdk/models/errors/AsyncAPIException.java:
     id: 60c16ad514ca
     last_write_checksum: sha1:a8acb4a610a67bdf7aef1517667d51a9917088e2
@@ -8898,272 +8898,272 @@ trackedFiles:
     pristine_git_object: ec6599b0a32588a4436f4355b42bf5223bf34c30
   src/main/java/io/moov/sdk/models/errors/AuthTokenRequestError.java:
     id: 72ccac035b07
-    last_write_checksum: sha1:191b3f01048a46733a5c00ac0b5dff3823209fb6
-    pristine_git_object: 2758852dbcb447c4b3d41e9e74e2dd081d434add
+    last_write_checksum: sha1:50862d414c81356764167bf327ac455021f8352e
+    pristine_git_object: 0a272ba03bfe961f5600acfa0fa36ed4f8a2c37d
   src/main/java/io/moov/sdk/models/errors/AuthorizationSimulationValidationError.java:
     id: 9f019e6129e2
-    last_write_checksum: sha1:1df102f949b97b86f8d643288fe0781adde948e3
-    pristine_git_object: f09759661a15ab3b39d998386d0b858bcf6a3c1b
+    last_write_checksum: sha1:2fa4666c5c07357681179d116b553c47693f4ce3
+    pristine_git_object: 468905c3f47d6b21bbe3e9265ac2204381fddcdc
   src/main/java/io/moov/sdk/models/errors/BankAccountAttestationValidationError.java:
     id: df82e8111eda
-    last_write_checksum: sha1:feaf83984a1483d6a8a62dc80af10b674b3d0a11
-    pristine_git_object: 107cdccae4dfd05b5dcca938a41009426f432df8
+    last_write_checksum: sha1:34cb633dfb79a0df6e0ae1fe8bf293eb0ff209e0
+    pristine_git_object: 39d0e8e3bd417e0a1511fe943c5b67f2ec6064c9
   src/main/java/io/moov/sdk/models/errors/BankAccountValidationError.java:
     id: d60a77b54596
-    last_write_checksum: sha1:c88590a50798f74267bb5422b287749954bd5dfe
-    pristine_git_object: 046ee55f2a02065955871fad53757a326dd4b28a
+    last_write_checksum: sha1:41d0b5ce2ff556df3a58fa6b8c386d6aea203f4b
+    pristine_git_object: c1f4b50f783c4022c2da2eb172162861428cdb1b
   src/main/java/io/moov/sdk/models/errors/BrandValidationError.java:
     id: 537994d9a7e3
-    last_write_checksum: sha1:457c74748f6e236597c3e379d3676dd5352fc935
-    pristine_git_object: 75aa3a1fe3b8f713b828d725a5e3e10f5d87b3a4
+    last_write_checksum: sha1:390a4330ed71d960b6911136b4c01f27e4a65193
+    pristine_git_object: 9e02292b92ba48d12ba845445f073b8df2bd3f49
   src/main/java/io/moov/sdk/models/errors/CaptureValidationError.java:
     id: 69944c255e4b
-    last_write_checksum: sha1:5fddc69b2088e4fe302fabb4bd1b85444f9fd3e0
-    pristine_git_object: 633153f0289421c4d83501b4e5e5ccd6717356da
+    last_write_checksum: sha1:7b6f8f8a43d8fa7ea56fcef2abe53f0db689b9b8
+    pristine_git_object: 612dc5103a7049800eea7d56807f6e425f9aa776
   src/main/java/io/moov/sdk/models/errors/CardAcquiringRefund.java:
     id: 1bb4c4264a2b
-    last_write_checksum: sha1:b780c4ad4b6a84950d596e41ae4a979accfcacc4
-    pristine_git_object: 456ffe2d039ce1482de22d61f4c691e45e72f514
+    last_write_checksum: sha1:be16b42d2ed0ce666f180a16bcf4845d71f8a867
+    pristine_git_object: 45aacd42e059fb7e81aa287615287e6cf595b640
   src/main/java/io/moov/sdk/models/errors/CardMetadataRequestError.java:
     id: 097dbd216d44
-    last_write_checksum: sha1:ef15192bffb5127797efeb30eea81e97130ad88b
-    pristine_git_object: a077949a82f48b2efbcbf6d643b1ac56a050846d
+    last_write_checksum: sha1:120f91d4a1d3911c92aa4979c612b05ca0c90893
+    pristine_git_object: d52166b1363d84e674f1ff49de1c6bc36b3c10a5
   src/main/java/io/moov/sdk/models/errors/ClearingSimulationValidationError.java:
     id: 9046f1774299
-    last_write_checksum: sha1:c5efb1d2e866df03b8dc1c4cb28c9cd9c9c8da09
-    pristine_git_object: 93a4a4bd7eb4c038706057f184989c24541d4a63
+    last_write_checksum: sha1:748452bab5cda0e3469a33274bdd895ee05a5a04
+    pristine_git_object: dafae91a4eab3401a71cfb61b2024150a94363c7
   src/main/java/io/moov/sdk/models/errors/ConnectAccountRequestValidationError.java:
     id: 4381c860e422
-    last_write_checksum: sha1:5f4ff01b25580fd5d6a30eff5514657e6c249f41
-    pristine_git_object: d50ef77504d7b946bc8b718b7a9e0ba5950d39d5
+    last_write_checksum: sha1:1687e797ca16445fc8e07468568c7fcf38e0e64b
+    pristine_git_object: 128b5b043614a2ab12a769d2f58d20a844ca04ca
   src/main/java/io/moov/sdk/models/errors/CreateAccountError.java:
     id: d7ddf550ca6a
-    last_write_checksum: sha1:5586200d4d1012f820d5813cd5544e69f74fd1ed
-    pristine_git_object: 72c8290dc4c5f095175da39dca83765183967892
+    last_write_checksum: sha1:465bff8f37ef9a5425d51d92a2c1536efdb3492b
+    pristine_git_object: 480fde0e6a773c9e93b9079170a352eb1f512764
   src/main/java/io/moov/sdk/models/errors/CreateInvoiceError.java:
     id: 1e0cebedd0eb
-    last_write_checksum: sha1:a64f6f7a6d4e513d77abbf55e021c6ce37e69979
-    pristine_git_object: 6286087da2f400556b3dca43982ed6661f0c887a
+    last_write_checksum: sha1:8034450788c3d275534a57e1d8e6cd6998a08def
+    pristine_git_object: 95750b09553e05252d1d5005cd413fe52edf6cf2
   src/main/java/io/moov/sdk/models/errors/CreateInvoicePaymentError.java:
     id: 2bb38fe15d80
-    last_write_checksum: sha1:ce546fb2fbfad851debb64d5a66d99a4c89ead04
-    pristine_git_object: b3f660b1a36c19f49b07436e16a347d9a258b71f
+    last_write_checksum: sha1:7f644a4caf39670f28a5b5cb5cc90aef54543835
+    pristine_git_object: 95ff774abae6fde23e1c856b643e07e6ec09a55f
   src/main/java/io/moov/sdk/models/errors/CreatePaymentLinkError.java:
     id: c3662f8f5fc7
-    last_write_checksum: sha1:7ed15b850cf92ece7a388393148156fd83a45073
-    pristine_git_object: 458a8312cae9331973436e90065de687d3ac0619
+    last_write_checksum: sha1:f014be4bfc8c71dc17b81a7094522ef6558dd9bc
+    pristine_git_object: 75b3b231b72164b99b809438964b91dcdd40355b
   src/main/java/io/moov/sdk/models/errors/CreateResolutionLinkError.java:
     id: 71fac162e599
-    last_write_checksum: sha1:c428ff689623b7499da8ce6338940ebff6f9b399
-    pristine_git_object: c9bb083c3e565f3bbc8021b36a3d51b84f3a5835
+    last_write_checksum: sha1:85f3a3185baebc80fae27dc67733b3a41e3732d2
+    pristine_git_object: 9adf761ce35e1df7a112b24323e2c710e21d8ad4
   src/main/java/io/moov/sdk/models/errors/CreateSweepConfigError.java:
     id: 6edc305680d0
-    last_write_checksum: sha1:5802c8d4b8dc0fee3b9047bce9031d32ebf56871
-    pristine_git_object: 5030aad022fdec55cb3b6f5587341f3782abe4ec
+    last_write_checksum: sha1:bd27f4daa999801280186005c77d922479eae70a
+    pristine_git_object: f527ff5042af2a2dc2085e4a7cfbf3049b06c0b6
   src/main/java/io/moov/sdk/models/errors/CreateTicketError.java:
     id: 4f1761398ca1
-    last_write_checksum: sha1:7e549544e4fcaf0c9de26bbc381d9bd307fc53b2
-    pristine_git_object: 7cc2e47f3b5ff9438c208d56aab35923f1a626d5
+    last_write_checksum: sha1:ca7e1c3fe6c4bc8a315fdc5d88e2218154d09351
+    pristine_git_object: b9a32681e36a60e7826b58e96d20717c4f8fd9ea
   src/main/java/io/moov/sdk/models/errors/CreateWalletValidationError.java:
     id: e884efc41bf5
-    last_write_checksum: sha1:ef1ea1f8c7dd2c30eda9166e414d43e4198e95ac
-    pristine_git_object: 4ebcafdf312508d375dc9442b208512bcf5aa5a7
+    last_write_checksum: sha1:e2e1f9de564676fee6056702e15fe83c1de34726
+    pristine_git_object: 3f4a62f3b3de0785a3c16c4455609703136f7fe8
   src/main/java/io/moov/sdk/models/errors/CreateWebhookValidationError.java:
     id: cd1caec26126
-    last_write_checksum: sha1:e8450369a7237efc7ff266807adcafd0814a4c85
-    pristine_git_object: b99c6ec3fd2950de298fab4c14cb9c038b36f80e
+    last_write_checksum: sha1:4445b1f69f2d92eb1ce21a08d271efd827e23b08
+    pristine_git_object: 41febf55238e5e08e85c4c8705b02df5a222c94e
   src/main/java/io/moov/sdk/models/errors/DepositAccountValidationError.java:
     id: 2307e0d2e5a5
-    last_write_checksum: sha1:05242ce606913c5a5bc77fe6a39c8193f213a48d
-    pristine_git_object: eff87889f980ce74b0b5ae5643f241daffdf19ac
+    last_write_checksum: sha1:6ea545af932cc6d603bb681f85fc2d20634a8402
+    pristine_git_object: 2677924de9e9fa36d71aee3d72e5c112cef9b269
   src/main/java/io/moov/sdk/models/errors/DuplicateCardError.java:
     id: 2f4ea42bb1bf
-    last_write_checksum: sha1:0d2bd08b579bac826d3bb0947c05c72d9b9a0064
-    pristine_git_object: 0c491da0a56e70b1b9c50af0b94b67eb800608e6
+    last_write_checksum: sha1:2baaec8ea8d5ed28f8fdc850736723762e3bdeea
+    pristine_git_object: 29072f60c376a6855bf61e43ee1fa034958479a4
   src/main/java/io/moov/sdk/models/errors/Error.java:
     id: 0856dbe06094
     last_write_checksum: sha1:99b479563f0fd8fdce4a97b8b5aa6e33cc62ac5b
     pristine_git_object: e303cab47dce8af0f36e720c58a5aad3ee465db0
   src/main/java/io/moov/sdk/models/errors/FeePlanAgreementError.java:
     id: 212c45c85bc1
-    last_write_checksum: sha1:eead8367b8b4bd30c4cdcb4e159df52f83592990
-    pristine_git_object: f101a606391d1c1094911cfce70ed35ea15b4667
+    last_write_checksum: sha1:f453ba16175847f0c5bcc4dbe6acebc11e5911ce
+    pristine_git_object: 1cc33a8e6de9757f51f7211f1576250be65829c7
   src/main/java/io/moov/sdk/models/errors/File.java:
     id: 2f292cf4c268
     last_write_checksum: sha1:435b76a57b4e896a4ec83ae09e04b7fe08f19e68
     pristine_git_object: 9b32e250df23dfe55437d9089fbba7d27dd47a64
   src/main/java/io/moov/sdk/models/errors/FileUploadValidationError.java:
     id: 0352beb493d9
-    last_write_checksum: sha1:86da55db6bca8a6b495a6bcbf9d3d3aa2dc3c3a8
-    pristine_git_object: d8b70a8493b7836c855d9ca1c41b41bd9b6195ff
+    last_write_checksum: sha1:d6440cdfce2e3b57ca39b729e0a34fed66da4581
+    pristine_git_object: 7e81fdde37bc58f1f398069acda100e25a728f1f
   src/main/java/io/moov/sdk/models/errors/FileValidationError.java:
     id: be5b1a60d59b
-    last_write_checksum: sha1:ad20d94692f6774d3a2e3587aad28eda11a1f68e
-    pristine_git_object: 2f4851178764651e19144d6bdc4dda246b9f3ac0
+    last_write_checksum: sha1:a462bd9c1f0c429e321befa9b7c4247954a0d920
+    pristine_git_object: a13d09c3187737b70dcbc55f478056b4eae1801b
   src/main/java/io/moov/sdk/models/errors/GenericError.java:
     id: 6db469c696f7
-    last_write_checksum: sha1:fc90b584808a3f5c1c024e1ec76149528457a0db
-    pristine_git_object: 6e9bf177abd3fc275962f294784e01dedbc60021
+    last_write_checksum: sha1:1b01af3d4f3ac598ba9475c122abee741f4d5958
+    pristine_git_object: 75d5a4b3bc0adfaa08da421761211201e32a190e
   src/main/java/io/moov/sdk/models/errors/ImageMetadata.java:
     id: 273eae449b65
-    last_write_checksum: sha1:6cf69c65eb51e85aa9c5f153b2ea6ee13fdc24dd
-    pristine_git_object: e927c93bad6c91a145150c7b427ef9fa3e771d10
+    last_write_checksum: sha1:2c592bc25b14cbfc19bafa9ce83beb1b6ad800c5
+    pristine_git_object: 3fb1ac866a9d2ec46282fcf3cc91a9f28be94cb5
   src/main/java/io/moov/sdk/models/errors/ImageMetadataValidationError.java:
     id: 987672b07f1d
-    last_write_checksum: sha1:ff610f27398e2c5c5a8ee3e5fbfc95f9e655c4c5
-    pristine_git_object: 7f4a7453cad55fa57916abb1dfff3ae9d60ab33f
+    last_write_checksum: sha1:8a6aad7a2f502a863d816e6e7d6a266d63eda7d3
+    pristine_git_object: bdb16009d708c0f439fac524f78df98317262e79
   src/main/java/io/moov/sdk/models/errors/ImageRequestValidationError.java:
     id: be1209e5e365
-    last_write_checksum: sha1:0a4c5c29ec8c06813f508c247915bf66831fa756
-    pristine_git_object: 1edb6551a0f067c01ecc8aafdd89c91d519c4db9
+    last_write_checksum: sha1:c98eea2697013d0c5e59f12b1830677e85ceaa3d
+    pristine_git_object: cf13d84106e13ca0b15a8b9cca43b739b1935cc2
   src/main/java/io/moov/sdk/models/errors/InvoiceNotificationError.java:
     id: 268a182683a9
-    last_write_checksum: sha1:0ba1e2487b189ec5fc90d16f1b43326580e347c5
-    pristine_git_object: cfe7cc24881e289b2c67b9596826c6952fcb6d9f
+    last_write_checksum: sha1:4b4cc0eeaa5405a4464d9d97631e422440b8293f
+    pristine_git_object: c1b6330aa4b49abdb9af5b44056bfea133172f60
   src/main/java/io/moov/sdk/models/errors/InvoiceNotificationRateLimitedError.java:
     id: 5954b58dc4ad
-    last_write_checksum: sha1:7176bda0db640f2359b0bf3cc5a18cf0a2855a8f
-    pristine_git_object: f91d04dfa77a489ced9904dc5a044eb513952d36
+    last_write_checksum: sha1:7be2ce11f414138466e5cb7c6cc2867e95ce5c98
+    pristine_git_object: e3297388992dd2e0f334574a24f572272bb24b45
   src/main/java/io/moov/sdk/models/errors/LinkApplePayError.java:
     id: b10b403e320e
-    last_write_checksum: sha1:e7d3bab4584036c52935a64a5993e10e1a032aa6
-    pristine_git_object: 185705a559ebb22b8a875e30bc6baf1335403cac
+    last_write_checksum: sha1:458517d86e3a949bcc3a5dcf950aa9eb71a3137f
+    pristine_git_object: 363b3cc7c64e83b87437565debd8525ad75b5d2c
   src/main/java/io/moov/sdk/models/errors/LinkCardError.java:
     id: 07e62a1c4c5b
-    last_write_checksum: sha1:2a15c8d658beb16f9f0517ed6d9319952e023748
-    pristine_git_object: 81810cbebad131e6cd42c127ca44239a7ac6ba5a
+    last_write_checksum: sha1:87565a6925d0ef628ac116a689c1fc8efc4efa47
+    pristine_git_object: 6c4838164e733dc9fe35d60a8661f4c81185b66d
   src/main/java/io/moov/sdk/models/errors/LinkGooglePayError.java:
     id: 03e3d5e9c3a8
-    last_write_checksum: sha1:b87a310df30b61168fd3544f92728880cc703036
-    pristine_git_object: 2e7982e300daec1779fa9722bbd837ffa88b11e7
+    last_write_checksum: sha1:93eaa8a7934b92d38924f09858eee969fd0e0458
+    pristine_git_object: 5b6ff53ccd1a5fe7f312017b8168e64c1a24323f
   src/main/java/io/moov/sdk/models/errors/ListInvoicesValidationError.java:
     id: 95562e37e3df
-    last_write_checksum: sha1:dd429c22f5b4d5c3ca35ed34ec82c85e7c17b1e3
-    pristine_git_object: 7294c4ffed8d46c1e15a8088b8bb86ab2ca1cccd
+    last_write_checksum: sha1:090087f11af6827b945679382117f7e3ebc2202f
+    pristine_git_object: 0cc2a58ba3cd0ece484c12b7f393492e908edd3b
   src/main/java/io/moov/sdk/models/errors/ListTransfersValidationError.java:
     id: 1d1fad63b754
-    last_write_checksum: sha1:de510472f858a8aca691a54c3ac3e4643c2d847a
-    pristine_git_object: 61751ec9e5eeb00c67354b127bbb1cb387c19117
+    last_write_checksum: sha1:3433cf1935a3babc5fb5661853ae3d66a3707758
+    pristine_git_object: 21cc06779c3d62248a1088bc15eddeadf2c8dd01
   src/main/java/io/moov/sdk/models/errors/ListWalletTransactionsValidationError.java:
     id: d68a9ebf7b7e
-    last_write_checksum: sha1:2ee92ac1a7d766c7a39648d0f29ae525b7365f79
-    pristine_git_object: 8798ea138dacc8e9ed3d5c940108bb712889164c
+    last_write_checksum: sha1:b195fe0b2fb145338d45a25a055ef8b93fa02e0a
+    pristine_git_object: 758d801126b146f4254dd60e7b95edbb703c3bc4
   src/main/java/io/moov/sdk/models/errors/ListWalletsValidationError.java:
     id: df36b0c2d031
-    last_write_checksum: sha1:107241942158d7f78304fdc0ba40d7dab1826fd4
-    pristine_git_object: 560d64820db476681398dc921a4af0702ffc44f0
+    last_write_checksum: sha1:296b390d5251edbad7d142bd3e80a541109f838f
+    pristine_git_object: eec6c2ee497adc3e67f6608e4656c672e065afa7
   src/main/java/io/moov/sdk/models/errors/MicroDepositValidationError.java:
     id: 3ffa1d27c01c
-    last_write_checksum: sha1:547569abea243f50aef7f992346bf887d54c7536
-    pristine_git_object: 1ed2a599eaf1e199256519f34158882b45f59dc7
+    last_write_checksum: sha1:13d9187be76bb30802c0b0fc4793e6ddc950a88e
+    pristine_git_object: 4b156c69d3241892b7e5eb6d5537b21a5d64782d
   src/main/java/io/moov/sdk/models/errors/MoovError.java:
     id: e73543cff20e
     last_write_checksum: sha1:7da836f3f88454600bb276f297aa4325312bfdf9
     pristine_git_object: f53dfa559377d5750ccac3665c6b3bfa0cb8cd30
   src/main/java/io/moov/sdk/models/errors/OnboardingInviteError.java:
     id: f39680894e98
-    last_write_checksum: sha1:17a95e6a51377621064625f930e10e2d7bbac799
-    pristine_git_object: f29204c7c11c3c1fc018b4eca918cd39bfb2c49d
+    last_write_checksum: sha1:fc69f8e28e7ae08027a4bc16db60add6fa1b5c9c
+    pristine_git_object: 63f5387f341ecd278130d4eb48664f2b2ff7f7d3
   src/main/java/io/moov/sdk/models/errors/PatchAccountError.java:
     id: f5761558a822
-    last_write_checksum: sha1:3d2981eb786ba698813e9fcdbd89eb2cb1c9263a
-    pristine_git_object: 841179dbc561f125d099f9badc39060d4168f173
+    last_write_checksum: sha1:a1d7d605569b19700e753266ac98e03934b6cfd2
+    pristine_git_object: f0a1467f7cf5b7e624d0a2ff717953a197b2d517
   src/main/java/io/moov/sdk/models/errors/PatchSweepConfigError.java:
     id: 514f24339cad
-    last_write_checksum: sha1:f35d9aa2b575c8809ae1d8d265e3f11b34f7e1f0
-    pristine_git_object: e0c479659b971d06a4380734157ebec0ddfa98c4
+    last_write_checksum: sha1:a5cd7bca358f63ed1a7f27b3fb54043e67120ec3
+    pristine_git_object: b87452c098bff38bcc364dc94fc14d3c6c6dc4a7
   src/main/java/io/moov/sdk/models/errors/PatchTransferValidationError.java:
     id: cf9026918d6b
-    last_write_checksum: sha1:fe606584665c062ea20c6109e55c33383218af56
-    pristine_git_object: 608ee191767441e79649225e21abfa055b874985
+    last_write_checksum: sha1:5456538ca46e695ce35b297f38861890f85186ff
+    pristine_git_object: fd370771c872f2fe1747664a2b004993e539917b
   src/main/java/io/moov/sdk/models/errors/PatchWalletValidationError.java:
     id: d52df4a72cce
-    last_write_checksum: sha1:bdd668f9edd57b37d5c7834e3dc1fa91ee3697fc
-    pristine_git_object: f4c8d851cd5093007218604c0fdbb5361ee62e0e
+    last_write_checksum: sha1:649892a137b67661d9265206a2c55b96b71e31e1
+    pristine_git_object: dd4c5af51bd7a508dc36606e1247be9bb4895e10
   src/main/java/io/moov/sdk/models/errors/ProductRequestValidationError.java:
     id: 37ed6db07d82
-    last_write_checksum: sha1:39736cb2bf7557410380622c2b9ba6d0ef934b4a
-    pristine_git_object: 8f1109fc38272c12922a484a4c3ac5a9bf7628fe
+    last_write_checksum: sha1:b720ecf27376ed0e5d697206a318141d23f2b19e
+    pristine_git_object: 185bc44a90c288114ab7b7099f334f9baa63509d
   src/main/java/io/moov/sdk/models/errors/RefundValidationError.java:
     id: bc5fcb225de7
-    last_write_checksum: sha1:bce852fc118fc80368bc51e04f508fd3823e362c
-    pristine_git_object: 30cffa138cb51602cad177a1aeeda6b1a8fbf18e
+    last_write_checksum: sha1:043147f0e57666a8c50c2d73172a1687e2105c4a
+    pristine_git_object: d9796019ab22db454caa62ab9d20f52dbc7d6c36
   src/main/java/io/moov/sdk/models/errors/RepresentativeValidationError.java:
     id: ff477d1ba557
-    last_write_checksum: sha1:d53e083756128e9a1f00669c58af3d38eb9b7c8e
-    pristine_git_object: 394e6698e2e770de1e1473af052020ff5e151802
+    last_write_checksum: sha1:538925b0793d158a1547d1e2613b04ca77d7cbe9
+    pristine_git_object: 126d1a6c1b36da2a35555f4562c5c8ebf1754b8f
   src/main/java/io/moov/sdk/models/errors/RequestCardError.java:
     id: ebdccc45a310
-    last_write_checksum: sha1:c20352b76375e6cd8cc30405830eaca792b408a6
-    pristine_git_object: eec18a1ceda2bc4c6294d5cae8ec9f787b0d73fc
+    last_write_checksum: sha1:e617df9f0f34b983262a9523fa0105e10bd4910f
+    pristine_git_object: 80eda8875d593a248abb39d68ac3ea6fa69d646e
   src/main/java/io/moov/sdk/models/errors/ReversalValidationError.java:
     id: 2624e14da896
-    last_write_checksum: sha1:2db83bd0c27dc084bc46c44de72685980a67eef4
-    pristine_git_object: 7b6d3083592fda81fd21cdf1ccdf62a4411ec962
+    last_write_checksum: sha1:1f0837f63f7d18621a276e5ee595eb5009885c10
+    pristine_git_object: 6eabfbe602234af9957ae44fa25aa7cecaeee60a
   src/main/java/io/moov/sdk/models/errors/RevokeTokenRequestError.java:
     id: ff0974ac2148
-    last_write_checksum: sha1:b0d73b04ceb0a9ba7db2003c20938b8d6867767b
-    pristine_git_object: 7cc326ff67b5eea49e73c5390cabe5f1ddb99026
+    last_write_checksum: sha1:87e2427928031bc1568dea0378ebd1305ace4679
+    pristine_git_object: fe7d7f3de7103071d9d54a4eb5039f5a013c3132
   src/main/java/io/moov/sdk/models/errors/ScheduleValidationError.java:
     id: efd9bd8a9485
-    last_write_checksum: sha1:dab78f250c696194d92bdedaf7f72d06473613e7
-    pristine_git_object: bfe23aa6c4fdd3b0e1722404abb0a7c3ad96c656
+    last_write_checksum: sha1:d27fcc31bbfb71ede0c0896d3b24619e52009df7
+    pristine_git_object: 0f3c8d86698a9d3ee2ee2b68dc23d82d015daa5d
   src/main/java/io/moov/sdk/models/errors/TerminalApplicationError.java:
     id: 8f6b31ce7277
-    last_write_checksum: sha1:1a915d58aeffd2571695da45fa1f9e6177f444c0
-    pristine_git_object: 2e4ecf406e76ec2d5730c759054b5bcf8f2f9603
+    last_write_checksum: sha1:aef4f84bf8392f4b83714baa9740f6d56ee44b34
+    pristine_git_object: 739d5200adcb32268567e03133b1d2d7a6d8159b
   src/main/java/io/moov/sdk/models/errors/Transfer.java:
     id: 9cbe5cc4020d
-    last_write_checksum: sha1:8f479238ebddfc8b7a674ff404d23d122b79f7fe
-    pristine_git_object: 382a70522185d2582c7de751d406fa637c8ab390
+    last_write_checksum: sha1:90bdc42b46108ee500d6571eadd83bf21c5be9f9
+    pristine_git_object: 7b3ad2273a7c46be5b47e3f09fa2d0da99ba8ea4
   src/main/java/io/moov/sdk/models/errors/TransferConfigValidationError.java:
     id: 1004987ad8ea
-    last_write_checksum: sha1:6ccc4ba619854df9e1ff85c1a3f85293bb66faef
-    pristine_git_object: a37199155c9f61b7ede303768e1a2f804b0fd92c
+    last_write_checksum: sha1:1fe0d133387e295d1b4aa8ea5ed4f2c7e969cf23
+    pristine_git_object: ca12eee3efca8cbfe133f64ae4865a569589b1d9
   src/main/java/io/moov/sdk/models/errors/TransferOptionsValidationError.java:
     id: f897211ed4d3
-    last_write_checksum: sha1:ae4a02906c6a2a3dd42e4884c46d1a5c5dd955fd
-    pristine_git_object: adcc8b65b1e08da686be27bfa214b95e9d0ce773
+    last_write_checksum: sha1:576b6791c99184c2cd15d0b573deafe57aa3e226
+    pristine_git_object: 3fee60a5924b1c43dd29028dd6e31c68e1b6d326
   src/main/java/io/moov/sdk/models/errors/TransferValidationError.java:
     id: a8b5e7413589
-    last_write_checksum: sha1:88d07d5e6a12b5f7a92a250d45d0858a775e8fd5
-    pristine_git_object: 31d91f4edd75e0788ec29a606e98afdd4adaec46
+    last_write_checksum: sha1:5837ca36a027dfb842b4caceb6a0a596eb516830
+    pristine_git_object: 7a3342bf44a6eacdeae5c5fe68f37b8543cd6c36
   src/main/java/io/moov/sdk/models/errors/UpdateCardError.java:
     id: 8729d17ce4f2
-    last_write_checksum: sha1:8b665698fad2d7b5ee8a7d8de11c77579b2cddbc
-    pristine_git_object: 366572b78b71432531b87209972dfca84418495f
+    last_write_checksum: sha1:d2d08ff5c79125026aad2f470b1e11357ea9f055
+    pristine_git_object: 292c71229b6850b4ca3d0041ecf4c6c619d18f16
   src/main/java/io/moov/sdk/models/errors/UpdateInvoiceError.java:
     id: cc19f6a9c6af
-    last_write_checksum: sha1:40021f9ee29b5eccdb28681b995d66ede5737a6f
-    pristine_git_object: a877271751ad6f4a43bcdc418edb3647c4d95af7
+    last_write_checksum: sha1:f64cfb20de72e77ce6d3e53b915acc62f7a9fd89
+    pristine_git_object: 59847f1496fdce5f91c677c9425a7f94c648e050
   src/main/java/io/moov/sdk/models/errors/UpdateIssuedCardError.java:
     id: e639ccb70f20
-    last_write_checksum: sha1:5d5c248334df8b5157c09f167472802486dd2b0d
-    pristine_git_object: cbf1dce8b6c68ef9706531aece6a5c82aaf2ee30
+    last_write_checksum: sha1:447dddb21c398bdd72a32a813dd5227f712601ff
+    pristine_git_object: a33dcbcbcd6a79748a21906c70461d3b30168640
   src/main/java/io/moov/sdk/models/errors/UpdatePaymentLinkError.java:
     id: 190209481d4f
-    last_write_checksum: sha1:f94405e78ec0b6c51da8de8dfec28002a27ff8d2
-    pristine_git_object: da6aedcf26e61dfbf4a9ca788a4cc907c3c566cf
+    last_write_checksum: sha1:d65855b52d5e3a47985203826bf3be585f5efca2
+    pristine_git_object: 449f4e04ce5de221c4bab27097620686f20d713a
   src/main/java/io/moov/sdk/models/errors/UpdateTicketError.java:
     id: 50e6bdf14d14
-    last_write_checksum: sha1:f26af95e9c10acfb0cab10b1e4691d1a8e871aca
-    pristine_git_object: a5b2c24db1ed30c828dd3ba3d3229af2b1234c34
+    last_write_checksum: sha1:3125587539bd0f7d2db020805aa7b7637e8db621
+    pristine_git_object: 49867ed11b8c1206c406deb8699e479b9e5fc1dd
   src/main/java/io/moov/sdk/models/errors/UpdateUnderwritingError.java:
     id: 24f50989e554
-    last_write_checksum: sha1:5b1829a031fb3d4cc0a466572b7bb8e1069593e3
-    pristine_git_object: 83e4de427911be0ab469884fb5fc2166c00fe373
+    last_write_checksum: sha1:c2b53380cf0c7dd68843314b4ecc7145279169ad
+    pristine_git_object: 31744555ba40871342a3f6726a04950e73993ec8
   src/main/java/io/moov/sdk/models/errors/UpdateUnderwritingErrorError.java:
     id: 44c2119c215b
     last_write_checksum: sha1:3b9d1b745ced5e2a1d131c32caafe9e69aea4a22
     pristine_git_object: 3543e93e8ef28921e7d18a67a33e82dbd4170e54
   src/main/java/io/moov/sdk/models/errors/UpdateWebhookValidationError.java:
     id: 98f0acd7f05b
-    last_write_checksum: sha1:622674ff57ecda28aafbe95b4bd92dea74fa95c1
-    pristine_git_object: 8b51854b1d5c95432594d65c0cce7707891fa696
+    last_write_checksum: sha1:e5356683a47434cb7afde25c3c9ccee850ca3571
+    pristine_git_object: 5a0c0e793b81739a07d860cc66564ffe468b4a50
   src/main/java/io/moov/sdk/models/errors/UpsertUnderwritingError.java:
     id: c2b9385c1f8e
-    last_write_checksum: sha1:8573f43c79ce2723f0780dc8f1b62ddc7544db7e
-    pristine_git_object: cea7d98388bda4fa148428111d310e85b183b855
+    last_write_checksum: sha1:8ce5dbadcb6a2671971b17ba16eaa9fa5c713c2b
+    pristine_git_object: 29727d4edd2cfaaf5b3a41b87ee7ce5add5f489a
   src/main/java/io/moov/sdk/models/operations/AcceptDisputeRequest.java:
     id: f7d1d4fb9ed9
     last_write_checksum: sha1:4653ddf4a2924e47026585e2b3d9cc391c97dcfd
@@ -12666,8 +12666,8 @@ trackedFiles:
     pristine_git_object: 5611f892781865134b1be3d5076b97926d68f286
   src/main/java/io/moov/sdk/utils/Utils.java:
     id: cce507ede3a8
-    last_write_checksum: sha1:c36f93b00cdfff96347b61b2f16fe74839e91057
-    pristine_git_object: c944e36ffe3e64feb699650285b1cb1b88be40a8
+    last_write_checksum: sha1:010e4e6a1bf0d5cc5df08ca9ee1a085844758462
+    pristine_git_object: bd8bdd25c4071deaebaef113cd76959093fac8ea
   src/main/java/io/moov/sdk/utils/reactive/ReactiveUtils.java:
     id: 9be5397d9f07
     last_write_checksum: sha1:ccdf7a2a6e5d1be017626f41f5b631fd61ac1ad4
@@ -15834,7 +15834,6 @@ examples:
           application/json: [{"eventID": "ns2eh7abvvjv3llz7dwklgo7tu_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "pending"}}, "occurredOn": "2026-08-25T14:00:00Z"}, {"eventID": "lgplcwrtejix5bfoxym5sbn4uy_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:01Z"}, {"eventID": "2eujpmsezbo2dfqsauwm6vsjqe_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:02Z"}, {"eventID": "2bt3eg7khziuvkwvrpfgbr6bmm_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:03Z"}, {"eventID": "2cefzpmzqzp2blzqdpjbk2p3ou_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:04Z"}, {"eventID": "uww2s3fd3vnvtcbd4wyh7vxpou_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:05Z"}, {"eventID": "2hlvny5xbvoddagp27onxermj4_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "returned"}}, "occurredOn": "2026-08-25T14:05:00Z"}, {"eventID": "rolfxjseibjolp5gqenmpx3a4a_xfevt", "eventType": "wallet-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"walletDebit": {"accountID": "7e4b26c2-b399-49ef-8390-50e1ea44d550", "walletID": "4a1e1e9b-e711-42cb-9558-dad3e40d9e3c", "transactionID": "fffee6fa-7359-4a96-9c95-f09df39f139d", "transactionType": "ach-reversal"}}, "occurredOn": "2026-08-25T14:05:01Z"}, {"eventID": "rkirb4ummrokbnhrknhh7srx6q_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "reversed"}}, "occurredOn": "2026-08-25T14:05:02Z"}]
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Java SDK Changes:\n* `moov.invoices.updateInvoice()`: \n  *  `request.updateInvoice.status` **Changed** (Breaking ⚠️)\n* `moov.transfers.listTransferEvents()`: **Added**\n* `moov.invoices.getInvoice()`:  `response.status[200].content[application/pdf` **Added**\n* `moov.statements.list()`:  `response.[].achFees.bankAccountRiskVerification` **Added**\n* `moov.statements.get()`:  `response.achFees.bankAccountRiskVerification` **Added**\n* `moov.transfers.create()`: \n  *  `request.createTransfer.options.cardPayment` **Changed**\n  *  `response` **Changed**\n  *  `error` **Changed**\n* `moov.transfers.list()`:  `response.[]` **Changed**\n* `moov.transfers.batchGetTransfers()`:  `response.Map<Transfer>` **Changed**\n* `moov.transfers.get()`:  `response` **Changed**\n* `moov.transfers.update()`:  `response` **Changed**\n* `moov.transfers.createReversal()`: \n  *  `request.createReversal.amount` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md

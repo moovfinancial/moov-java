@@ -1979,3 +1979,13 @@ Based on:
 - [java v26.10.0-dev.11] .
 ### Releases
 - [Maven Central v26.10.0-dev.11] https://central.sonatype.com/artifact/io.moov/sdk/26.10.0-dev.11 - .
+
+## 2026-12-10 15:27:27
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v26.10.0] .
+### Releases
+- [Maven Central v26.10.0] https://central.sonatype.com/artifact/io.moov/sdk/26.10.0 - .

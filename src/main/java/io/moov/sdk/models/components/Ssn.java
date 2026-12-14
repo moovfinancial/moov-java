@@ -13,14 +13,22 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * Ssn
+ * 
+ * <p>Social security number.
+ */
 public class Ssn {
-
+    /**
+     * Full social security number.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("full")
     private Optional<String> full;
 
-
+    /**
+     * Last four digits of social security number.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("lastFour")
     private Optional<String> lastFour;
@@ -39,11 +47,17 @@ public class Ssn {
         this(Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Full social security number.
+     */
     @JsonIgnore
     public Optional<String> full() {
         return full;
     }
 
+    /**
+     * Last four digits of social security number.
+     */
     @JsonIgnore
     public Optional<String> lastFour() {
         return lastFour;
@@ -54,6 +68,9 @@ public class Ssn {
     }
 
 
+    /**
+     * Full social security number.
+     */
     public Ssn withFull(String full) {
         Utils.checkNotNull(full, "full");
         this.full = Optional.ofNullable(full);
@@ -61,12 +78,18 @@ public class Ssn {
     }
 
 
+    /**
+     * Full social security number.
+     */
     public Ssn withFull(Optional<String> full) {
         Utils.checkNotNull(full, "full");
         this.full = full;
         return this;
     }
 
+    /**
+     * Last four digits of social security number.
+     */
     public Ssn withLastFour(String lastFour) {
         Utils.checkNotNull(lastFour, "lastFour");
         this.lastFour = Optional.ofNullable(lastFour);
@@ -74,6 +97,9 @@ public class Ssn {
     }
 
 
+    /**
+     * Last four digits of social security number.
+     */
     public Ssn withLastFour(Optional<String> lastFour) {
         Utils.checkNotNull(lastFour, "lastFour");
         this.lastFour = lastFour;
@@ -119,12 +145,18 @@ public class Ssn {
         }
 
 
+        /**
+         * Full social security number.
+         */
         public Builder full(String full) {
             Utils.checkNotNull(full, "full");
             this.full = Optional.ofNullable(full);
             return this;
         }
 
+        /**
+         * Full social security number.
+         */
         public Builder full(Optional<String> full) {
             Utils.checkNotNull(full, "full");
             this.full = full;
@@ -132,12 +164,18 @@ public class Ssn {
         }
 
 
+        /**
+         * Last four digits of social security number.
+         */
         public Builder lastFour(String lastFour) {
             Utils.checkNotNull(lastFour, "lastFour");
             this.lastFour = Optional.ofNullable(lastFour);
             return this;
         }
 
+        /**
+         * Last four digits of social security number.
+         */
         public Builder lastFour(Optional<String> lastFour) {
             Utils.checkNotNull(lastFour, "lastFour");
             this.lastFour = lastFour;

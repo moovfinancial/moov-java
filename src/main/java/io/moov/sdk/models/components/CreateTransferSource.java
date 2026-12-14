@@ -18,7 +18,7 @@ import java.util.Optional;
  * CreateTransferSource
  * 
  * <p>Where funds for a transfer originate. For the source, you must include exactly one of
- * `paymentMethodID`, `paymentToken`, or `transferID`.
+ * `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
  */
 public class CreateTransferSource {
     /**
@@ -35,7 +35,9 @@ public class CreateTransferSource {
     @JsonProperty("paymentMethodID")
     private Optional<String> paymentMethodID;
 
-
+    /**
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("paymentToken")
     private Optional<String> paymentToken;
@@ -89,6 +91,9 @@ public class CreateTransferSource {
         return paymentMethodID;
     }
 
+    /**
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
+     */
     @JsonIgnore
     public Optional<String> paymentToken() {
         return paymentToken;
@@ -147,6 +152,9 @@ public class CreateTransferSource {
         return this;
     }
 
+    /**
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
+     */
     public CreateTransferSource withPaymentToken(String paymentToken) {
         Utils.checkNotNull(paymentToken, "paymentToken");
         this.paymentToken = Optional.ofNullable(paymentToken);
@@ -154,6 +162,9 @@ public class CreateTransferSource {
     }
 
 
+    /**
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
+     */
     public CreateTransferSource withPaymentToken(Optional<String> paymentToken) {
         Utils.checkNotNull(paymentToken, "paymentToken");
         this.paymentToken = paymentToken;
@@ -274,12 +285,18 @@ public class CreateTransferSource {
         }
 
 
+        /**
+         * A single-use token that can be used to fund a transfer instead of a saved payment method.
+         */
         public Builder paymentToken(String paymentToken) {
             Utils.checkNotNull(paymentToken, "paymentToken");
             this.paymentToken = Optional.ofNullable(paymentToken);
             return this;
         }
 
+        /**
+         * A single-use token that can be used to fund a transfer instead of a saved payment method.
+         */
         public Builder paymentToken(Optional<String> paymentToken) {
             Utils.checkNotNull(paymentToken, "paymentToken");
             this.paymentToken = paymentToken;

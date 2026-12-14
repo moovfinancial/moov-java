@@ -54,15 +54,21 @@ public class OccurrencesResponse {
     @JsonProperty("canceledOn")
     private Optional<OffsetDateTime> canceledOn;
 
-
+    /**
+     * Timestamp the occurrence is scheduled to run its transfer after.
+     */
     @JsonProperty("runOn")
     private OffsetDateTime runOn;
 
-
+    /**
+     * Details of the transfer to create when the occurrence runs.
+     */
     @JsonProperty("runTransfer")
     private RunTransfer runTransfer;
 
-
+    /**
+     * Timestamp when the occurrence ran. Present only after the occurrence has run.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ranOn")
     private Optional<OffsetDateTime> ranOn;
@@ -175,16 +181,25 @@ public class OccurrencesResponse {
         return canceledOn;
     }
 
+    /**
+     * Timestamp the occurrence is scheduled to run its transfer after.
+     */
     @JsonIgnore
     public OffsetDateTime runOn() {
         return runOn;
     }
 
+    /**
+     * Details of the transfer to create when the occurrence runs.
+     */
     @JsonIgnore
     public RunTransfer runTransfer() {
         return runTransfer;
     }
 
+    /**
+     * Timestamp when the occurrence ran. Present only after the occurrence has run.
+     */
     @JsonIgnore
     public Optional<OffsetDateTime> ranOn() {
         return ranOn;
@@ -314,18 +329,27 @@ public class OccurrencesResponse {
         return this;
     }
 
+    /**
+     * Timestamp the occurrence is scheduled to run its transfer after.
+     */
     public OccurrencesResponse withRunOn(OffsetDateTime runOn) {
         Utils.checkNotNull(runOn, "runOn");
         this.runOn = runOn;
         return this;
     }
 
+    /**
+     * Details of the transfer to create when the occurrence runs.
+     */
     public OccurrencesResponse withRunTransfer(RunTransfer runTransfer) {
         Utils.checkNotNull(runTransfer, "runTransfer");
         this.runTransfer = runTransfer;
         return this;
     }
 
+    /**
+     * Timestamp when the occurrence ran. Present only after the occurrence has run.
+     */
     public OccurrencesResponse withRanOn(OffsetDateTime ranOn) {
         Utils.checkNotNull(ranOn, "ranOn");
         this.ranOn = Optional.ofNullable(ranOn);
@@ -333,6 +357,9 @@ public class OccurrencesResponse {
     }
 
 
+    /**
+     * Timestamp when the occurrence ran. Present only after the occurrence has run.
+     */
     public OccurrencesResponse withRanOn(Optional<OffsetDateTime> ranOn) {
         Utils.checkNotNull(ranOn, "ranOn");
         this.ranOn = ranOn;
@@ -568,6 +595,9 @@ public class OccurrencesResponse {
         }
 
 
+        /**
+         * Timestamp the occurrence is scheduled to run its transfer after.
+         */
         public Builder runOn(OffsetDateTime runOn) {
             Utils.checkNotNull(runOn, "runOn");
             this.runOn = runOn;
@@ -575,6 +605,9 @@ public class OccurrencesResponse {
         }
 
 
+        /**
+         * Details of the transfer to create when the occurrence runs.
+         */
         public Builder runTransfer(RunTransfer runTransfer) {
             Utils.checkNotNull(runTransfer, "runTransfer");
             this.runTransfer = runTransfer;
@@ -582,12 +615,18 @@ public class OccurrencesResponse {
         }
 
 
+        /**
+         * Timestamp when the occurrence ran. Present only after the occurrence has run.
+         */
         public Builder ranOn(OffsetDateTime ranOn) {
             Utils.checkNotNull(ranOn, "ranOn");
             this.ranOn = Optional.ofNullable(ranOn);
             return this;
         }
 
+        /**
+         * Timestamp when the occurrence ran. Present only after the occurrence has run.
+         */
         public Builder ranOn(Optional<OffsetDateTime> ranOn) {
             Utils.checkNotNull(ranOn, "ranOn");
             this.ranOn = ranOn;

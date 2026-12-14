@@ -96,15 +96,21 @@ public class Account {
     @JsonProperty("settings")
     private Optional<? extends Settings> settings;
 
-
+    /**
+     * The date and time the account was created.
+     */
     @JsonProperty("createdOn")
     private OffsetDateTime createdOn;
 
-
+    /**
+     * The date and time the account was updated.
+     */
     @JsonProperty("updatedOn")
     private OffsetDateTime updatedOn;
 
-
+    /**
+     * The date and time the account was disconnected.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("disconnectedOn")
     private Optional<OffsetDateTime> disconnectedOn;
@@ -272,16 +278,25 @@ public class Account {
         return (Optional<Settings>) settings;
     }
 
+    /**
+     * The date and time the account was created.
+     */
     @JsonIgnore
     public OffsetDateTime createdOn() {
         return createdOn;
     }
 
+    /**
+     * The date and time the account was updated.
+     */
     @JsonIgnore
     public OffsetDateTime updatedOn() {
         return updatedOn;
     }
 
+    /**
+     * The date and time the account was disconnected.
+     */
     @JsonIgnore
     public Optional<OffsetDateTime> disconnectedOn() {
         return disconnectedOn;
@@ -456,18 +471,27 @@ public class Account {
         return this;
     }
 
+    /**
+     * The date and time the account was created.
+     */
     public Account withCreatedOn(OffsetDateTime createdOn) {
         Utils.checkNotNull(createdOn, "createdOn");
         this.createdOn = createdOn;
         return this;
     }
 
+    /**
+     * The date and time the account was updated.
+     */
     public Account withUpdatedOn(OffsetDateTime updatedOn) {
         Utils.checkNotNull(updatedOn, "updatedOn");
         this.updatedOn = updatedOn;
         return this;
     }
 
+    /**
+     * The date and time the account was disconnected.
+     */
     public Account withDisconnectedOn(OffsetDateTime disconnectedOn) {
         Utils.checkNotNull(disconnectedOn, "disconnectedOn");
         this.disconnectedOn = Optional.ofNullable(disconnectedOn);
@@ -475,6 +499,9 @@ public class Account {
     }
 
 
+    /**
+     * The date and time the account was disconnected.
+     */
     public Account withDisconnectedOn(Optional<OffsetDateTime> disconnectedOn) {
         Utils.checkNotNull(disconnectedOn, "disconnectedOn");
         this.disconnectedOn = disconnectedOn;
@@ -746,6 +773,9 @@ public class Account {
         }
 
 
+        /**
+         * The date and time the account was created.
+         */
         public Builder createdOn(OffsetDateTime createdOn) {
             Utils.checkNotNull(createdOn, "createdOn");
             this.createdOn = createdOn;
@@ -753,6 +783,9 @@ public class Account {
         }
 
 
+        /**
+         * The date and time the account was updated.
+         */
         public Builder updatedOn(OffsetDateTime updatedOn) {
             Utils.checkNotNull(updatedOn, "updatedOn");
             this.updatedOn = updatedOn;
@@ -760,12 +793,18 @@ public class Account {
         }
 
 
+        /**
+         * The date and time the account was disconnected.
+         */
         public Builder disconnectedOn(OffsetDateTime disconnectedOn) {
             Utils.checkNotNull(disconnectedOn, "disconnectedOn");
             this.disconnectedOn = Optional.ofNullable(disconnectedOn);
             return this;
         }
 
+        /**
+         * The date and time the account was disconnected.
+         */
         public Builder disconnectedOn(Optional<OffsetDateTime> disconnectedOn) {
             Utils.checkNotNull(disconnectedOn, "disconnectedOn");
             this.disconnectedOn = disconnectedOn;

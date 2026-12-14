@@ -52,7 +52,9 @@ public class Dispute {
     @JsonProperty("transfer")
     private DisputeTransferDetails transfer;
 
-
+    /**
+     * The deadline to respond to the dispute by accepting it or submitting evidence.
+     */
     @JsonProperty("respondBy")
     private OffsetDateTime respondBy;
 
@@ -173,6 +175,9 @@ public class Dispute {
         return transfer;
     }
 
+    /**
+     * The deadline to respond to the dispute by accepting it or submitting evidence.
+     */
     @JsonIgnore
     public OffsetDateTime respondBy() {
         return respondBy;
@@ -268,6 +273,9 @@ public class Dispute {
         return this;
     }
 
+    /**
+     * The deadline to respond to the dispute by accepting it or submitting evidence.
+     */
     public Dispute withRespondBy(OffsetDateTime respondBy) {
         Utils.checkNotNull(respondBy, "respondBy");
         this.respondBy = respondBy;
@@ -453,6 +461,9 @@ public class Dispute {
         }
 
 
+        /**
+         * The deadline to respond to the dispute by accepting it or submitting evidence.
+         */
         public Builder respondBy(OffsetDateTime respondBy) {
             Utils.checkNotNull(respondBy, "respondBy");
             this.respondBy = respondBy;

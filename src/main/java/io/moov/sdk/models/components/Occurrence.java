@@ -46,7 +46,7 @@ public class Occurrence {
     private Optional<OffsetDateTime> runOn;
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("runTransfer")
@@ -100,7 +100,7 @@ public class Occurrence {
     }
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -175,7 +175,7 @@ public class Occurrence {
     }
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      */
     public Occurrence withRunTransfer(CreateRunTransfer runTransfer) {
         Utils.checkNotNull(runTransfer, "runTransfer");
@@ -185,7 +185,7 @@ public class Occurrence {
 
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      */
     public Occurrence withRunTransfer(Optional<? extends CreateRunTransfer> runTransfer) {
         Utils.checkNotNull(runTransfer, "runTransfer");
@@ -303,7 +303,7 @@ public class Occurrence {
 
 
         /**
-         * Defines the attributes of a transfer.
+         * Details of the transfer to create when the occurrence runs.
          */
         public Builder runTransfer(CreateRunTransfer runTransfer) {
             Utils.checkNotNull(runTransfer, "runTransfer");
@@ -312,7 +312,7 @@ public class Occurrence {
         }
 
         /**
-         * Defines the attributes of a transfer.
+         * Details of the transfer to create when the occurrence runs.
          */
         public Builder runTransfer(Optional<? extends CreateRunTransfer> runTransfer) {
             Utils.checkNotNull(runTransfer, "runTransfer");

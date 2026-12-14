@@ -79,6 +79,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("instantBankDetails")
@@ -211,6 +214,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -373,6 +379,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     public TransferDestination withInstantBankDetails(InstantBankTransactionDetails instantBankDetails) {
         Utils.checkNotNull(instantBankDetails, "instantBankDetails");
@@ -383,6 +392,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     public TransferDestination withInstantBankDetails(Optional<? extends InstantBankTransactionDetails> instantBankDetails) {
         Utils.checkNotNull(instantBankDetails, "instantBankDetails");
@@ -621,6 +633,9 @@ public class TransferDestination {
 
         /**
          * Instant-bank specific details about the transaction.
+         * 
+         * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+         * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
          */
         public Builder instantBankDetails(InstantBankTransactionDetails instantBankDetails) {
             Utils.checkNotNull(instantBankDetails, "instantBankDetails");
@@ -630,6 +645,9 @@ public class TransferDestination {
 
         /**
          * Instant-bank specific details about the transaction.
+         * 
+         * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+         * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
          */
         public Builder instantBankDetails(Optional<? extends InstantBankTransactionDetails> instantBankDetails) {
             Utils.checkNotNull(instantBankDetails, "instantBankDetails");

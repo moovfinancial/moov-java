@@ -13,7 +13,11 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * CardDetails
+ * 
+ * <p>Card-specific options to apply to scheduled transfers.
+ */
 public class CardDetails {
     /**
      * An optional override of the default card statement descriptor for a transfer. Accounts must be

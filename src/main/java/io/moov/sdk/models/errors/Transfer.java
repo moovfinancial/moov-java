@@ -24,7 +24,9 @@ import io.moov.sdk.models.components.TransferSource;
 import io.moov.sdk.models.components.TransferStatus;
 import io.moov.sdk.utils.Utils;
 import jakarta.annotation.Nullable;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.lang.Deprecated;
 import java.lang.Long;
 import java.lang.Override;
@@ -66,6 +68,9 @@ public class Transfer extends MoovError {
         try {
             bytes = Utils.extractByteArrayFromBody(response);
         } catch (Exception e) {
+            if (Utils.isRequestTimeout(e)) {
+                throw new UncheckedIOException((IOException) e);
+            }
             return new Transfer(response.statusCode(), null, response, null, e);
         }
         try {
@@ -197,6 +202,9 @@ public class Transfer extends MoovError {
         return data().flatMap(Data::cancellations);
     }
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     @Deprecated
     public Optional<Amount> refundedAmount() {
         return data().flatMap(Data::refundedAmount);
@@ -207,6 +215,9 @@ public class Transfer extends MoovError {
         return data().flatMap(Data::refunds);
     }
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     @Deprecated
     public Optional<Amount> disputedAmount() {
         return data().flatMap(Data::disputedAmount);
@@ -403,7 +414,9 @@ public class Transfer extends MoovError {
         @JsonProperty("cancellations")
         private Optional<? extends List<Cancellation>> cancellations;
 
-
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("refundedAmount")
         private Optional<? extends Amount> refundedAmount;
@@ -413,7 +426,9 @@ public class Transfer extends MoovError {
         @JsonProperty("refunds")
         private Optional<? extends List<CardAcquiringRefund>> refunds;
 
-
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("disputedAmount")
         private Optional<? extends Amount> disputedAmount;
@@ -722,6 +737,9 @@ public class Transfer extends MoovError {
             return (Optional<List<Cancellation>>) cancellations;
         }
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<Amount> refundedAmount() {
@@ -734,6 +752,9 @@ public class Transfer extends MoovError {
             return (Optional<List<CardAcquiringRefund>>) refunds;
         }
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<Amount> disputedAmount() {
@@ -1059,6 +1080,9 @@ public class Transfer extends MoovError {
             return this;
         }
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Data withRefundedAmount(Amount refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = Optional.ofNullable(refundedAmount);
@@ -1066,6 +1090,9 @@ public class Transfer extends MoovError {
         }
 
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Data withRefundedAmount(Optional<? extends Amount> refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = refundedAmount;
@@ -1085,6 +1112,9 @@ public class Transfer extends MoovError {
             return this;
         }
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Data withDisputedAmount(Amount disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = Optional.ofNullable(disputedAmount);
@@ -1092,6 +1122,9 @@ public class Transfer extends MoovError {
         }
 
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Data withDisputedAmount(Optional<? extends Amount> disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = disputedAmount;
@@ -1674,12 +1707,18 @@ public class Transfer extends MoovError {
             }
 
 
+            /**
+             * Total amount of refunds initiated against the transfer.
+             */
             public Builder refundedAmount(Amount refundedAmount) {
                 Utils.checkNotNull(refundedAmount, "refundedAmount");
                 this.refundedAmount = Optional.ofNullable(refundedAmount);
                 return this;
             }
 
+            /**
+             * Total amount of refunds initiated against the transfer.
+             */
             public Builder refundedAmount(Optional<? extends Amount> refundedAmount) {
                 Utils.checkNotNull(refundedAmount, "refundedAmount");
                 this.refundedAmount = refundedAmount;
@@ -1700,12 +1739,18 @@ public class Transfer extends MoovError {
             }
 
 
+            /**
+             * Total amount of disputes initiated against the transfer.
+             */
             public Builder disputedAmount(Amount disputedAmount) {
                 Utils.checkNotNull(disputedAmount, "disputedAmount");
                 this.disputedAmount = Optional.ofNullable(disputedAmount);
                 return this;
             }
 
+            /**
+             * Total amount of disputes initiated against the transfer.
+             */
             public Builder disputedAmount(Optional<? extends Amount> disputedAmount) {
                 Utils.checkNotNull(disputedAmount, "disputedAmount");
                 this.disputedAmount = disputedAmount;

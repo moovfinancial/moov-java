@@ -27,7 +27,11 @@ public class WalletAvailableBalance {
     @JsonProperty("value")
     private long value;
 
-
+    /**
+     * A decimal-formatted numerical string that represents up to 9 decimal place precision.
+     * 
+     * <p>For example, $12.987654321 is '12.987654321'.
+     */
     @JsonProperty("valueDecimal")
     private String valueDecimal;
 
@@ -62,6 +66,11 @@ public class WalletAvailableBalance {
         return value;
     }
 
+    /**
+     * A decimal-formatted numerical string that represents up to 9 decimal place precision.
+     * 
+     * <p>For example, $12.987654321 is '12.987654321'.
+     */
     @JsonIgnore
     public String valueDecimal() {
         return valueDecimal;
@@ -92,6 +101,11 @@ public class WalletAvailableBalance {
         return this;
     }
 
+    /**
+     * A decimal-formatted numerical string that represents up to 9 decimal place precision.
+     * 
+     * <p>For example, $12.987654321 is '12.987654321'.
+     */
     public WalletAvailableBalance withValueDecimal(String valueDecimal) {
         Utils.checkNotNull(valueDecimal, "valueDecimal");
         this.valueDecimal = valueDecimal;
@@ -163,6 +177,11 @@ public class WalletAvailableBalance {
         }
 
 
+        /**
+         * A decimal-formatted numerical string that represents up to 9 decimal place precision.
+         * 
+         * <p>For example, $12.987654321 is '12.987654321'.
+         */
         public Builder valueDecimal(String valueDecimal) {
             Utils.checkNotNull(valueDecimal, "valueDecimal");
             this.valueDecimal = valueDecimal;

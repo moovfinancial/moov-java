@@ -144,7 +144,10 @@ public class Invoice {
     @JsonProperty("invoiceDate")
     private Optional<OffsetDateTime> invoiceDate;
 
-
+    /**
+     * A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours
+     * after the invoice is sent if that is later.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("dueDate")
     private Optional<OffsetDateTime> dueDate;
@@ -439,6 +442,10 @@ public class Invoice {
         return invoiceDate;
     }
 
+    /**
+     * A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours
+     * after the invoice is sent if that is later.
+     */
     @JsonIgnore
     public Optional<OffsetDateTime> dueDate() {
         return dueDate;
@@ -704,6 +711,10 @@ public class Invoice {
         return this;
     }
 
+    /**
+     * A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours
+     * after the invoice is sent if that is later.
+     */
     public Invoice withDueDate(OffsetDateTime dueDate) {
         Utils.checkNotNull(dueDate, "dueDate");
         this.dueDate = Optional.ofNullable(dueDate);
@@ -711,6 +722,10 @@ public class Invoice {
     }
 
 
+    /**
+     * A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours
+     * after the invoice is sent if that is later.
+     */
     public Invoice withDueDate(Optional<OffsetDateTime> dueDate) {
         Utils.checkNotNull(dueDate, "dueDate");
         this.dueDate = dueDate;
@@ -1166,12 +1181,20 @@ public class Invoice {
         }
 
 
+        /**
+         * A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours
+         * after the invoice is sent if that is later.
+         */
         public Builder dueDate(OffsetDateTime dueDate) {
             Utils.checkNotNull(dueDate, "dueDate");
             this.dueDate = Optional.ofNullable(dueDate);
             return this;
         }
 
+        /**
+         * A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours
+         * after the invoice is sent if that is later.
+         */
         public Builder dueDate(Optional<OffsetDateTime> dueDate) {
             Utils.checkNotNull(dueDate, "dueDate");
             this.dueDate = dueDate;

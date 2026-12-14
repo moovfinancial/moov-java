@@ -195,11 +195,17 @@ public class Transfer extends MoovError {
         return data().flatMap(Data::groupID);
     }
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     @Deprecated
     public Optional<AmountDecimal> refundedAmount() {
         return data().flatMap(Data::refundedAmount);
     }
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     @Deprecated
     public Optional<AmountDecimal> disputedAmount() {
         return data().flatMap(Data::disputedAmount);
@@ -263,8 +269,7 @@ public class Transfer extends MoovError {
     }
 
     /**
-     * Authorization amounts.
-     * This field is present only for an auth-capture `card-payment` transfer.
+     * Authorization amounts. Only present for auth-capture `card-payment` transfers.
      */
     @Deprecated
     public Optional<TransferAuthorization> authorization() {
@@ -395,12 +400,16 @@ public class Transfer extends MoovError {
         @JsonProperty("groupID")
         private Optional<String> groupID;
 
-
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("refundedAmount")
         private Optional<? extends AmountDecimal> refundedAmount;
 
-
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("disputedAmount")
         private Optional<? extends AmountDecimal> disputedAmount;
@@ -458,8 +467,7 @@ public class Transfer extends MoovError {
         private Optional<? extends TransferAmountDetails> amountDetails;
 
         /**
-         * Authorization amounts.
-         * This field is present only for an auth-capture `card-payment` transfer.
+         * Authorization amounts. Only present for auth-capture `card-payment` transfers.
          */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("authorization")
@@ -707,12 +715,18 @@ public class Transfer extends MoovError {
             return groupID;
         }
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<AmountDecimal> refundedAmount() {
             return (Optional<AmountDecimal>) refundedAmount;
         }
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<AmountDecimal> disputedAmount() {
@@ -779,8 +793,7 @@ public class Transfer extends MoovError {
         }
 
         /**
-         * Authorization amounts.
-         * This field is present only for an auth-capture `card-payment` transfer.
+         * Authorization amounts. Only present for auth-capture `card-payment` transfers.
          */
         @SuppressWarnings("unchecked")
         @JsonIgnore
@@ -1018,6 +1031,9 @@ public class Transfer extends MoovError {
             return this;
         }
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Data withRefundedAmount(AmountDecimal refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = Optional.ofNullable(refundedAmount);
@@ -1025,12 +1041,18 @@ public class Transfer extends MoovError {
         }
 
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Data withRefundedAmount(Optional<? extends AmountDecimal> refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = refundedAmount;
             return this;
         }
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Data withDisputedAmount(AmountDecimal disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = Optional.ofNullable(disputedAmount);
@@ -1038,6 +1060,9 @@ public class Transfer extends MoovError {
         }
 
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Data withDisputedAmount(Optional<? extends AmountDecimal> disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = disputedAmount;
@@ -1183,8 +1208,7 @@ public class Transfer extends MoovError {
         }
 
         /**
-         * Authorization amounts.
-         * This field is present only for an auth-capture `card-payment` transfer.
+         * Authorization amounts. Only present for auth-capture `card-payment` transfers.
          */
         public Data withAuthorization(TransferAuthorization authorization) {
             Utils.checkNotNull(authorization, "authorization");
@@ -1194,8 +1218,7 @@ public class Transfer extends MoovError {
 
 
         /**
-         * Authorization amounts.
-         * This field is present only for an auth-capture `card-payment` transfer.
+         * Authorization amounts. Only present for auth-capture `card-payment` transfers.
          */
         public Data withAuthorization(Optional<? extends TransferAuthorization> authorization) {
             Utils.checkNotNull(authorization, "authorization");
@@ -1593,12 +1616,18 @@ public class Transfer extends MoovError {
             }
 
 
+            /**
+             * Total amount of refunds initiated against the transfer.
+             */
             public Builder refundedAmount(AmountDecimal refundedAmount) {
                 Utils.checkNotNull(refundedAmount, "refundedAmount");
                 this.refundedAmount = Optional.ofNullable(refundedAmount);
                 return this;
             }
 
+            /**
+             * Total amount of refunds initiated against the transfer.
+             */
             public Builder refundedAmount(Optional<? extends AmountDecimal> refundedAmount) {
                 Utils.checkNotNull(refundedAmount, "refundedAmount");
                 this.refundedAmount = refundedAmount;
@@ -1606,12 +1635,18 @@ public class Transfer extends MoovError {
             }
 
 
+            /**
+             * Total amount of disputes initiated against the transfer.
+             */
             public Builder disputedAmount(AmountDecimal disputedAmount) {
                 Utils.checkNotNull(disputedAmount, "disputedAmount");
                 this.disputedAmount = Optional.ofNullable(disputedAmount);
                 return this;
             }
 
+            /**
+             * Total amount of disputes initiated against the transfer.
+             */
             public Builder disputedAmount(Optional<? extends AmountDecimal> disputedAmount) {
                 Utils.checkNotNull(disputedAmount, "disputedAmount");
                 this.disputedAmount = disputedAmount;
@@ -1758,8 +1793,7 @@ public class Transfer extends MoovError {
 
 
             /**
-             * Authorization amounts.
-             * This field is present only for an auth-capture `card-payment` transfer.
+             * Authorization amounts. Only present for auth-capture `card-payment` transfers.
              */
             public Builder authorization(TransferAuthorization authorization) {
                 Utils.checkNotNull(authorization, "authorization");
@@ -1768,8 +1802,7 @@ public class Transfer extends MoovError {
             }
 
             /**
-             * Authorization amounts.
-             * This field is present only for an auth-capture `card-payment` transfer.
+             * Authorization amounts. Only present for auth-capture `card-payment` transfers.
              */
             public Builder authorization(Optional<? extends TransferAuthorization> authorization) {
                 Utils.checkNotNull(authorization, "authorization");

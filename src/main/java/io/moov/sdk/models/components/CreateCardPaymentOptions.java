@@ -34,8 +34,8 @@ public class CreateCardPaymentOptions {
     /**
      * Specifies the nature and initiator of a transaction.
      * 
-     * <p>Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-     * Omit for customer-initiated e-commerce transactions.
+     * <p>Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or
+     * `google-pay` payment method.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("transactionSource")
@@ -105,8 +105,8 @@ public class CreateCardPaymentOptions {
     /**
      * Specifies the nature and initiator of a transaction.
      * 
-     * <p>Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-     * Omit for customer-initiated e-commerce transactions.
+     * <p>Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or
+     * `google-pay` payment method.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -175,8 +175,8 @@ public class CreateCardPaymentOptions {
     /**
      * Specifies the nature and initiator of a transaction.
      * 
-     * <p>Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-     * Omit for customer-initiated e-commerce transactions.
+     * <p>Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or
+     * `google-pay` payment method.
      */
     public CreateCardPaymentOptions withTransactionSource(TransactionSource transactionSource) {
         Utils.checkNotNull(transactionSource, "transactionSource");
@@ -188,8 +188,8 @@ public class CreateCardPaymentOptions {
     /**
      * Specifies the nature and initiator of a transaction.
      * 
-     * <p>Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-     * Omit for customer-initiated e-commerce transactions.
+     * <p>Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or
+     * `google-pay` payment method.
      */
     public CreateCardPaymentOptions withTransactionSource(Optional<? extends TransactionSource> transactionSource) {
         Utils.checkNotNull(transactionSource, "transactionSource");
@@ -344,8 +344,8 @@ public class CreateCardPaymentOptions {
         /**
          * Specifies the nature and initiator of a transaction.
          * 
-         * <p>Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-         * Omit for customer-initiated e-commerce transactions.
+         * <p>Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or
+         * `google-pay` payment method.
          */
         public Builder transactionSource(TransactionSource transactionSource) {
             Utils.checkNotNull(transactionSource, "transactionSource");
@@ -356,8 +356,8 @@ public class CreateCardPaymentOptions {
         /**
          * Specifies the nature and initiator of a transaction.
          * 
-         * <p>Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-         * Omit for customer-initiated e-commerce transactions.
+         * <p>Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or
+         * `google-pay` payment method.
          */
         public Builder transactionSource(Optional<? extends TransactionSource> transactionSource) {
             Utils.checkNotNull(transactionSource, "transactionSource");

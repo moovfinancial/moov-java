@@ -113,12 +113,16 @@ public class CreatedTransfer {
     @JsonProperty("groupID")
     private Optional<String> groupID;
 
-
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("refundedAmount")
     private Optional<? extends AmountDecimal> refundedAmount;
 
-
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("disputedAmount")
     private Optional<? extends AmountDecimal> disputedAmount;
@@ -167,8 +171,7 @@ public class CreatedTransfer {
     private Optional<? extends TransferAmountDetails> amountDetails;
 
     /**
-     * Authorization amounts.
-     * This field is present only for an auth-capture `card-payment` transfer.
+     * Authorization amounts. Only present for auth-capture `card-payment` transfers.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("authorization")
@@ -400,12 +403,18 @@ public class CreatedTransfer {
         return groupID;
     }
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<AmountDecimal> refundedAmount() {
         return (Optional<AmountDecimal>) refundedAmount;
     }
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<AmountDecimal> disputedAmount() {
@@ -461,8 +470,7 @@ public class CreatedTransfer {
     }
 
     /**
-     * Authorization amounts.
-     * This field is present only for an auth-capture `card-payment` transfer.
+     * Authorization amounts. Only present for auth-capture `card-payment` transfers.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -720,6 +728,9 @@ public class CreatedTransfer {
         return this;
     }
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     public CreatedTransfer withRefundedAmount(AmountDecimal refundedAmount) {
         Utils.checkNotNull(refundedAmount, "refundedAmount");
         this.refundedAmount = Optional.ofNullable(refundedAmount);
@@ -727,12 +738,18 @@ public class CreatedTransfer {
     }
 
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     public CreatedTransfer withRefundedAmount(Optional<? extends AmountDecimal> refundedAmount) {
         Utils.checkNotNull(refundedAmount, "refundedAmount");
         this.refundedAmount = refundedAmount;
         return this;
     }
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     public CreatedTransfer withDisputedAmount(AmountDecimal disputedAmount) {
         Utils.checkNotNull(disputedAmount, "disputedAmount");
         this.disputedAmount = Optional.ofNullable(disputedAmount);
@@ -740,6 +757,9 @@ public class CreatedTransfer {
     }
 
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     public CreatedTransfer withDisputedAmount(Optional<? extends AmountDecimal> disputedAmount) {
         Utils.checkNotNull(disputedAmount, "disputedAmount");
         this.disputedAmount = disputedAmount;
@@ -860,8 +880,7 @@ public class CreatedTransfer {
     }
 
     /**
-     * Authorization amounts.
-     * This field is present only for an auth-capture `card-payment` transfer.
+     * Authorization amounts. Only present for auth-capture `card-payment` transfers.
      */
     public CreatedTransfer withAuthorization(TransferAuthorization authorization) {
         Utils.checkNotNull(authorization, "authorization");
@@ -871,8 +890,7 @@ public class CreatedTransfer {
 
 
     /**
-     * Authorization amounts.
-     * This field is present only for an auth-capture `card-payment` transfer.
+     * Authorization amounts. Only present for auth-capture `card-payment` transfers.
      */
     public CreatedTransfer withAuthorization(Optional<? extends TransferAuthorization> authorization) {
         Utils.checkNotNull(authorization, "authorization");
@@ -1277,12 +1295,18 @@ public class CreatedTransfer {
         }
 
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Builder refundedAmount(AmountDecimal refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = Optional.ofNullable(refundedAmount);
             return this;
         }
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Builder refundedAmount(Optional<? extends AmountDecimal> refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = refundedAmount;
@@ -1290,12 +1314,18 @@ public class CreatedTransfer {
         }
 
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Builder disputedAmount(AmountDecimal disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = Optional.ofNullable(disputedAmount);
             return this;
         }
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Builder disputedAmount(Optional<? extends AmountDecimal> disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = disputedAmount;
@@ -1417,8 +1447,7 @@ public class CreatedTransfer {
 
 
         /**
-         * Authorization amounts.
-         * This field is present only for an auth-capture `card-payment` transfer.
+         * Authorization amounts. Only present for auth-capture `card-payment` transfers.
          */
         public Builder authorization(TransferAuthorization authorization) {
             Utils.checkNotNull(authorization, "authorization");
@@ -1427,8 +1456,7 @@ public class CreatedTransfer {
         }
 
         /**
-         * Authorization amounts.
-         * This field is present only for an auth-capture `card-payment` transfer.
+         * Authorization amounts. Only present for auth-capture `card-payment` transfers.
          */
         public Builder authorization(Optional<? extends TransferAuthorization> authorization) {
             Utils.checkNotNull(authorization, "authorization");

@@ -23,6 +23,14 @@ public class TransferSource {
     @JsonProperty("transferID")
     private Optional<String> transferID;
 
+    /**
+     * ID of the capture this transfer is chained off. Present only if the transfer was created with
+     * `source.captureID`, in which case `transferID` is omitted.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("captureID")
+    private Optional<String> captureID;
+
 
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("paymentMethodID")
@@ -83,6 +91,7 @@ public class TransferSource {
     @JsonCreator
     public TransferSource(
             @JsonProperty("transferID") Optional<String> transferID,
+            @JsonProperty("captureID") Optional<String> captureID,
             @JsonProperty("paymentMethodID") Optional<String> paymentMethodID,
             @JsonProperty("paymentMethodType") Optional<? extends TransferPaymentMethodType> paymentMethodType,
             @JsonProperty("account") Optional<? extends TransferAccount> account,
@@ -93,6 +102,7 @@ public class TransferSource {
             @JsonProperty("googlePay") Optional<? extends GooglePayResponse> googlePay,
             @JsonProperty("terminalCard") Optional<? extends TransferTerminalCard> terminalCard) {
         Utils.checkNotNull(transferID, "transferID");
+        Utils.checkNotNull(captureID, "captureID");
         Utils.checkNotNull(paymentMethodID, "paymentMethodID");
         Utils.checkNotNull(paymentMethodType, "paymentMethodType");
         Utils.checkNotNull(account, "account");
@@ -103,6 +113,7 @@ public class TransferSource {
         Utils.checkNotNull(googlePay, "googlePay");
         Utils.checkNotNull(terminalCard, "terminalCard");
         this.transferID = transferID;
+        this.captureID = captureID;
         this.paymentMethodID = paymentMethodID;
         this.paymentMethodType = paymentMethodType;
         this.account = account;
@@ -118,7 +129,7 @@ public class TransferSource {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty());
+            Optional.empty(), Optional.empty());
     }
 
     /**
@@ -127,6 +138,15 @@ public class TransferSource {
     @JsonIgnore
     public Optional<String> transferID() {
         return transferID;
+    }
+
+    /**
+     * ID of the capture this transfer is chained off. Present only if the transfer was created with
+     * `source.captureID`, in which case `transferID` is omitted.
+     */
+    @JsonIgnore
+    public Optional<String> captureID() {
+        return captureID;
     }
 
     @JsonIgnore
@@ -221,6 +241,27 @@ public class TransferSource {
     public TransferSource withTransferID(Optional<String> transferID) {
         Utils.checkNotNull(transferID, "transferID");
         this.transferID = transferID;
+        return this;
+    }
+
+    /**
+     * ID of the capture this transfer is chained off. Present only if the transfer was created with
+     * `source.captureID`, in which case `transferID` is omitted.
+     */
+    public TransferSource withCaptureID(String captureID) {
+        Utils.checkNotNull(captureID, "captureID");
+        this.captureID = Optional.ofNullable(captureID);
+        return this;
+    }
+
+
+    /**
+     * ID of the capture this transfer is chained off. Present only if the transfer was created with
+     * `source.captureID`, in which case `transferID` is omitted.
+     */
+    public TransferSource withCaptureID(Optional<String> captureID) {
+        Utils.checkNotNull(captureID, "captureID");
+        this.captureID = captureID;
         return this;
     }
 
@@ -388,6 +429,7 @@ public class TransferSource {
         TransferSource other = (TransferSource) o;
         return 
             Utils.enhancedDeepEquals(this.transferID, other.transferID) &&
+            Utils.enhancedDeepEquals(this.captureID, other.captureID) &&
             Utils.enhancedDeepEquals(this.paymentMethodID, other.paymentMethodID) &&
             Utils.enhancedDeepEquals(this.paymentMethodType, other.paymentMethodType) &&
             Utils.enhancedDeepEquals(this.account, other.account) &&
@@ -402,16 +444,17 @@ public class TransferSource {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            transferID, paymentMethodID, paymentMethodType,
-            account, bankAccount, wallet,
-            card, applePay, googlePay,
-            terminalCard);
+            transferID, captureID, paymentMethodID,
+            paymentMethodType, account, bankAccount,
+            wallet, card, applePay,
+            googlePay, terminalCard);
     }
     
     @Override
     public String toString() {
         return Utils.toString(TransferSource.class,
                 "transferID", transferID,
+                "captureID", captureID,
                 "paymentMethodID", paymentMethodID,
                 "paymentMethodType", paymentMethodType,
                 "account", account,
@@ -427,6 +470,8 @@ public class TransferSource {
     public final static class Builder {
 
         private Optional<String> transferID = Optional.empty();
+
+        private Optional<String> captureID = Optional.empty();
 
         private Optional<String> paymentMethodID = Optional.empty();
 
@@ -466,6 +511,27 @@ public class TransferSource {
         public Builder transferID(Optional<String> transferID) {
             Utils.checkNotNull(transferID, "transferID");
             this.transferID = transferID;
+            return this;
+        }
+
+
+        /**
+         * ID of the capture this transfer is chained off. Present only if the transfer was created with
+         * `source.captureID`, in which case `transferID` is omitted.
+         */
+        public Builder captureID(String captureID) {
+            Utils.checkNotNull(captureID, "captureID");
+            this.captureID = Optional.ofNullable(captureID);
+            return this;
+        }
+
+        /**
+         * ID of the capture this transfer is chained off. Present only if the transfer was created with
+         * `source.captureID`, in which case `transferID` is omitted.
+         */
+        public Builder captureID(Optional<String> captureID) {
+            Utils.checkNotNull(captureID, "captureID");
+            this.captureID = captureID;
             return this;
         }
 
@@ -625,10 +691,10 @@ public class TransferSource {
         public TransferSource build() {
 
             return new TransferSource(
-                transferID, paymentMethodID, paymentMethodType,
-                account, bankAccount, wallet,
-                card, applePay, googlePay,
-                terminalCard);
+                transferID, captureID, paymentMethodID,
+                paymentMethodType, account, bankAccount,
+                wallet, card, applePay,
+                googlePay, terminalCard);
         }
 
     }

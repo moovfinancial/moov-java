@@ -23,6 +23,9 @@ import io.moov.sdk.models.operations.DisconnectAccountResponse;
 import io.moov.sdk.models.operations.GetAccountCountriesRequest;
 import io.moov.sdk.models.operations.GetAccountCountriesRequestBuilder;
 import io.moov.sdk.models.operations.GetAccountCountriesResponse;
+import io.moov.sdk.models.operations.GetAccountNetworkIDsRequest;
+import io.moov.sdk.models.operations.GetAccountNetworkIDsRequestBuilder;
+import io.moov.sdk.models.operations.GetAccountNetworkIDsResponse;
 import io.moov.sdk.models.operations.GetAccountRequest;
 import io.moov.sdk.models.operations.GetAccountRequestBuilder;
 import io.moov.sdk.models.operations.GetAccountResponse;
@@ -46,6 +49,7 @@ import io.moov.sdk.operations.ConnectAccount;
 import io.moov.sdk.operations.DisconnectAccount;
 import io.moov.sdk.operations.GetAccount;
 import io.moov.sdk.operations.GetAccountCountries;
+import io.moov.sdk.operations.GetAccountNetworkIDs;
 import io.moov.sdk.operations.GetMerchantProcessingAgreement;
 import io.moov.sdk.operations.GetTermsOfServiceToken;
 import io.moov.sdk.operations.ListAccounts;
@@ -728,6 +732,90 @@ public class Accounts {
                 .build();
         RequestOperation<GetMerchantProcessingAgreementRequest, GetMerchantProcessingAgreementResponse> operation
               = new GetMerchantProcessingAgreement.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Retrieve the payment network merchant identifiers (MIDs) assigned to an account.
+     * 
+     * <p>In `v2027.01.00` and later, returns every distinct enabled `(cardBrand, program, mid)` tuple across
+     * `acquiring`, `push`, `pull`, and separate `card-present` assignments, with `mid` represented as a
+     * string to preserve leading zeros and `updatedOn` set to the latest update among records contributing
+     * a MID. For American Express (`amex`), `mid` maps to the Amex Direct SE number or OptBlue Seller ID
+     * associated with the enabled program. Multiple MIDs may be returned for the same brand and program,
+     * and unconfigured combinations are omitted.
+     * 
+     * <p>For an accessible account with no contributing MIDs, returns `200` with `networkIDs: []` and
+     * `updatedOn: null`.
+     * 
+     * <p>In versions prior to `v2027.01.00`, returns nullable per-brand acquiring-only fields (`visaMid`,
+     * `mastercardMid`, `discoverMid`, `amexMid`, and `updatedOn`), where `amexMid` maps to the Amex Direct
+     * SE number or OptBlue Seller ID, and legacy status codes (including `404` when no acquiring MIDs are
+     * configured for the account).
+     * 
+     * @return The call builder
+     */
+    public GetAccountNetworkIDsRequestBuilder getNetworkIDs() {
+        return new GetAccountNetworkIDsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Retrieve the payment network merchant identifiers (MIDs) assigned to an account.
+     * 
+     * <p>In `v2027.01.00` and later, returns every distinct enabled `(cardBrand, program, mid)` tuple across
+     * `acquiring`, `push`, `pull`, and separate `card-present` assignments, with `mid` represented as a
+     * string to preserve leading zeros and `updatedOn` set to the latest update among records contributing
+     * a MID. For American Express (`amex`), `mid` maps to the Amex Direct SE number or OptBlue Seller ID
+     * associated with the enabled program. Multiple MIDs may be returned for the same brand and program,
+     * and unconfigured combinations are omitted.
+     * 
+     * <p>For an accessible account with no contributing MIDs, returns `200` with `networkIDs: []` and
+     * `updatedOn: null`.
+     * 
+     * <p>In versions prior to `v2027.01.00`, returns nullable per-brand acquiring-only fields (`visaMid`,
+     * `mastercardMid`, `discoverMid`, `amexMid`, and `updatedOn`), where `amexMid` maps to the Amex Direct
+     * SE number or OptBlue Seller ID, and legacy status codes (including `404` when no acquiring MIDs are
+     * configured for the account).
+     * 
+     * @param accountID 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetAccountNetworkIDsResponse getNetworkIDs(String accountID) {
+        return getNetworkIDs(accountID, Optional.empty());
+    }
+
+    /**
+     * Retrieve the payment network merchant identifiers (MIDs) assigned to an account.
+     * 
+     * <p>In `v2027.01.00` and later, returns every distinct enabled `(cardBrand, program, mid)` tuple across
+     * `acquiring`, `push`, `pull`, and separate `card-present` assignments, with `mid` represented as a
+     * string to preserve leading zeros and `updatedOn` set to the latest update among records contributing
+     * a MID. For American Express (`amex`), `mid` maps to the Amex Direct SE number or OptBlue Seller ID
+     * associated with the enabled program. Multiple MIDs may be returned for the same brand and program,
+     * and unconfigured combinations are omitted.
+     * 
+     * <p>For an accessible account with no contributing MIDs, returns `200` with `networkIDs: []` and
+     * `updatedOn: null`.
+     * 
+     * <p>In versions prior to `v2027.01.00`, returns nullable per-brand acquiring-only fields (`visaMid`,
+     * `mastercardMid`, `discoverMid`, `amexMid`, and `updatedOn`), where `amexMid` maps to the Amex Direct
+     * SE number or OptBlue Seller ID, and legacy status codes (including `404` when no acquiring MIDs are
+     * configured for the account).
+     * 
+     * @param accountID 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetAccountNetworkIDsResponse getNetworkIDs(String accountID, Optional<Options> options) {
+        GetAccountNetworkIDsRequest request =
+            GetAccountNetworkIDsRequest
+                .builder()
+                .accountID(accountID)
+                .build();
+        RequestOperation<GetAccountNetworkIDsRequest, GetAccountNetworkIDsResponse> operation
+              = new GetAccountNetworkIDs.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

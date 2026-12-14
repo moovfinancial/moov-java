@@ -67,7 +67,9 @@ public class PatchBusiness {
     @JsonProperty("taxID")
     private Optional<? extends TaxIDUpdate> taxID;
 
-
+    /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ownersProvided")
     private Optional<Boolean> ownersProvided;
@@ -200,6 +202,9 @@ public class PatchBusiness {
         return (Optional<TaxIDUpdate>) taxID;
     }
 
+    /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
+     */
     @JsonIgnore
     public Optional<Boolean> ownersProvided() {
         return ownersProvided;
@@ -366,6 +371,9 @@ public class PatchBusiness {
         return this;
     }
 
+    /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
+     */
     public PatchBusiness withOwnersProvided(boolean ownersProvided) {
         Utils.checkNotNull(ownersProvided, "ownersProvided");
         this.ownersProvided = Optional.ofNullable(ownersProvided);
@@ -373,6 +381,9 @@ public class PatchBusiness {
     }
 
 
+    /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
+     */
     public PatchBusiness withOwnersProvided(Optional<Boolean> ownersProvided) {
         Utils.checkNotNull(ownersProvided, "ownersProvided");
         this.ownersProvided = ownersProvided;
@@ -652,12 +663,18 @@ public class PatchBusiness {
         }
 
 
+        /**
+         * Whether individuals who own 25% or more of the business have been identified within representatives.
+         */
         public Builder ownersProvided(boolean ownersProvided) {
             Utils.checkNotNull(ownersProvided, "ownersProvided");
             this.ownersProvided = Optional.ofNullable(ownersProvided);
             return this;
         }
 
+        /**
+         * Whether individuals who own 25% or more of the business have been identified within representatives.
+         */
         public Builder ownersProvided(Optional<Boolean> ownersProvided) {
             Utils.checkNotNull(ownersProvided, "ownersProvided");
             this.ownersProvided = ownersProvided;

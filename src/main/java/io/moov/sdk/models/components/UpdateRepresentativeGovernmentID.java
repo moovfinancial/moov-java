@@ -16,12 +16,16 @@ import java.util.Optional;
 
 
 public class UpdateRepresentativeGovernmentID {
-
+    /**
+     * Social security number.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ssn")
     private Optional<? extends UpdateRepresentativeSsn> ssn;
 
-
+    /**
+     * Individual taxpayer identification number.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("itin")
     private Optional<? extends UpdateRepresentativeItin> itin;
@@ -40,12 +44,18 @@ public class UpdateRepresentativeGovernmentID {
         this(Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Social security number.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<UpdateRepresentativeSsn> ssn() {
         return (Optional<UpdateRepresentativeSsn>) ssn;
     }
 
+    /**
+     * Individual taxpayer identification number.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<UpdateRepresentativeItin> itin() {
@@ -57,6 +67,9 @@ public class UpdateRepresentativeGovernmentID {
     }
 
 
+    /**
+     * Social security number.
+     */
     public UpdateRepresentativeGovernmentID withSsn(UpdateRepresentativeSsn ssn) {
         Utils.checkNotNull(ssn, "ssn");
         this.ssn = Optional.ofNullable(ssn);
@@ -64,12 +77,18 @@ public class UpdateRepresentativeGovernmentID {
     }
 
 
+    /**
+     * Social security number.
+     */
     public UpdateRepresentativeGovernmentID withSsn(Optional<? extends UpdateRepresentativeSsn> ssn) {
         Utils.checkNotNull(ssn, "ssn");
         this.ssn = ssn;
         return this;
     }
 
+    /**
+     * Individual taxpayer identification number.
+     */
     public UpdateRepresentativeGovernmentID withItin(UpdateRepresentativeItin itin) {
         Utils.checkNotNull(itin, "itin");
         this.itin = Optional.ofNullable(itin);
@@ -77,6 +96,9 @@ public class UpdateRepresentativeGovernmentID {
     }
 
 
+    /**
+     * Individual taxpayer identification number.
+     */
     public UpdateRepresentativeGovernmentID withItin(Optional<? extends UpdateRepresentativeItin> itin) {
         Utils.checkNotNull(itin, "itin");
         this.itin = itin;
@@ -122,12 +144,18 @@ public class UpdateRepresentativeGovernmentID {
         }
 
 
+        /**
+         * Social security number.
+         */
         public Builder ssn(UpdateRepresentativeSsn ssn) {
             Utils.checkNotNull(ssn, "ssn");
             this.ssn = Optional.ofNullable(ssn);
             return this;
         }
 
+        /**
+         * Social security number.
+         */
         public Builder ssn(Optional<? extends UpdateRepresentativeSsn> ssn) {
             Utils.checkNotNull(ssn, "ssn");
             this.ssn = ssn;
@@ -135,12 +163,18 @@ public class UpdateRepresentativeGovernmentID {
         }
 
 
+        /**
+         * Individual taxpayer identification number.
+         */
         public Builder itin(UpdateRepresentativeItin itin) {
             Utils.checkNotNull(itin, "itin");
             this.itin = Optional.ofNullable(itin);
             return this;
         }
 
+        /**
+         * Individual taxpayer identification number.
+         */
         public Builder itin(Optional<? extends UpdateRepresentativeItin> itin) {
             Utils.checkNotNull(itin, "itin");
             this.itin = itin;

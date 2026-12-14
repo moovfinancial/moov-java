@@ -30,7 +30,7 @@ public class Recur {
     private String recurrenceRule;
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      */
     @JsonProperty("runTransfer")
     private CreateRunTransfer runTransfer;
@@ -81,7 +81,7 @@ public class Recur {
     }
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      */
     @JsonIgnore
     public CreateRunTransfer runTransfer() {
@@ -118,7 +118,7 @@ public class Recur {
     }
 
     /**
-     * Defines the attributes of a transfer.
+     * Details of the transfer to create when the occurrence runs.
      */
     public Recur withRunTransfer(CreateRunTransfer runTransfer) {
         Utils.checkNotNull(runTransfer, "runTransfer");
@@ -219,7 +219,7 @@ public class Recur {
 
 
         /**
-         * Defines the attributes of a transfer.
+         * Details of the transfer to create when the occurrence runs.
          */
         public Builder runTransfer(CreateRunTransfer runTransfer) {
             Utils.checkNotNull(runTransfer, "runTransfer");

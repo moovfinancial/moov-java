@@ -46,13 +46,13 @@ public class ListDisputesRequest {
     private Optional<OffsetDateTime> endDateTime;
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by at or after this date-time.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=respondStartDateTime")
     private Optional<OffsetDateTime> respondStartDateTime;
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by before this date-time.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=respondEndDateTime")
     private Optional<OffsetDateTime> respondEndDateTime;
@@ -179,7 +179,7 @@ public class ListDisputesRequest {
     }
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by at or after this date-time.
      */
     @JsonIgnore
     public Optional<OffsetDateTime> respondStartDateTime() {
@@ -187,7 +187,7 @@ public class ListDisputesRequest {
     }
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by before this date-time.
      */
     @JsonIgnore
     public Optional<OffsetDateTime> respondEndDateTime() {
@@ -326,7 +326,7 @@ public class ListDisputesRequest {
     }
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by at or after this date-time.
      */
     public ListDisputesRequest withRespondStartDateTime(OffsetDateTime respondStartDateTime) {
         Utils.checkNotNull(respondStartDateTime, "respondStartDateTime");
@@ -336,7 +336,7 @@ public class ListDisputesRequest {
 
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by at or after this date-time.
      */
     public ListDisputesRequest withRespondStartDateTime(Optional<OffsetDateTime> respondStartDateTime) {
         Utils.checkNotNull(respondStartDateTime, "respondStartDateTime");
@@ -345,7 +345,7 @@ public class ListDisputesRequest {
     }
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by before this date-time.
      */
     public ListDisputesRequest withRespondEndDateTime(OffsetDateTime respondEndDateTime) {
         Utils.checkNotNull(respondEndDateTime, "respondEndDateTime");
@@ -355,7 +355,7 @@ public class ListDisputesRequest {
 
 
     /**
-     * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+     * Optional date-time which filters all disputes with respond by before this date-time.
      */
     public ListDisputesRequest withRespondEndDateTime(Optional<OffsetDateTime> respondEndDateTime) {
         Utils.checkNotNull(respondEndDateTime, "respondEndDateTime");
@@ -638,7 +638,7 @@ public class ListDisputesRequest {
 
 
         /**
-         * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+         * Optional date-time which filters all disputes with respond by at or after this date-time.
          */
         public Builder respondStartDateTime(OffsetDateTime respondStartDateTime) {
             Utils.checkNotNull(respondStartDateTime, "respondStartDateTime");
@@ -647,7 +647,7 @@ public class ListDisputesRequest {
         }
 
         /**
-         * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+         * Optional date-time which filters all disputes with respond by at or after this date-time.
          */
         public Builder respondStartDateTime(Optional<OffsetDateTime> respondStartDateTime) {
             Utils.checkNotNull(respondStartDateTime, "respondStartDateTime");
@@ -657,7 +657,7 @@ public class ListDisputesRequest {
 
 
         /**
-         * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+         * Optional date-time which filters all disputes with respond by before this date-time.
          */
         public Builder respondEndDateTime(OffsetDateTime respondEndDateTime) {
             Utils.checkNotNull(respondEndDateTime, "respondEndDateTime");
@@ -666,7 +666,7 @@ public class ListDisputesRequest {
         }
 
         /**
-         * Optional date-time which exclusively filters all disputes with respond by before this date-time.
+         * Optional date-time which filters all disputes with respond by before this date-time.
          */
         public Builder respondEndDateTime(Optional<OffsetDateTime> respondEndDateTime) {
             Utils.checkNotNull(respondEndDateTime, "respondEndDateTime");

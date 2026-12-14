@@ -16,7 +16,11 @@ import java.lang.String;
  * <p>Describes a terminal configuration.
  */
 public class TerminalConfiguration {
-
+    /**
+     * An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+     * 
+     * <p>The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
+     */
     @JsonProperty("configuration")
     private String configuration;
 
@@ -27,6 +31,11 @@ public class TerminalConfiguration {
         this.configuration = configuration;
     }
 
+    /**
+     * An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+     * 
+     * <p>The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
+     */
     @JsonIgnore
     public String configuration() {
         return configuration;
@@ -37,6 +46,11 @@ public class TerminalConfiguration {
     }
 
 
+    /**
+     * An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+     * 
+     * <p>The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
+     */
     public TerminalConfiguration withConfiguration(String configuration) {
         Utils.checkNotNull(configuration, "configuration");
         this.configuration = configuration;
@@ -78,6 +92,11 @@ public class TerminalConfiguration {
         }
 
 
+        /**
+         * An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+         * 
+         * <p>The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
+         */
         public Builder configuration(String configuration) {
             Utils.checkNotNull(configuration, "configuration");
             this.configuration = configuration;

@@ -19,7 +19,7 @@ import java.util.Optional;
 /**
  * TransferAuthorization
  * 
- * <p>Authorization and capture amounts for an auth-capture `card-payment` transfer.
+ * <p>Authorization amounts. Only present for auth-capture `card-payment` transfers.
  */
 public class TransferAuthorization {
     /**

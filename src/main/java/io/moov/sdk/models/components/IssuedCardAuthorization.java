@@ -86,6 +86,13 @@ public class IssuedCardAuthorization {
     @JsonProperty("declineReason")
     private Optional<? extends IssuingDeclineReason> declineReason;
 
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("avsResult")
+    private Optional<? extends IssuingAVSResult> avsResult;
+
     @JsonCreator
     public IssuedCardAuthorization(
             @JsonProperty("authorizationID") String authorizationID,
@@ -99,7 +106,8 @@ public class IssuedCardAuthorization {
             @JsonProperty("merchantData") IssuingMerchantData merchantData,
             @JsonProperty("createdOn") OffsetDateTime createdOn,
             @JsonProperty("cardTransactions") Optional<? extends List<String>> cardTransactions,
-            @JsonProperty("declineReason") Optional<? extends IssuingDeclineReason> declineReason) {
+            @JsonProperty("declineReason") Optional<? extends IssuingDeclineReason> declineReason,
+            @JsonProperty("avsResult") Optional<? extends IssuingAVSResult> avsResult) {
         Utils.checkNotNull(authorizationID, "authorizationID");
         Utils.checkNotNull(issuedCardID, "issuedCardID");
         Utils.checkNotNull(lastFourCardNumber, "lastFourCardNumber");
@@ -112,6 +120,7 @@ public class IssuedCardAuthorization {
         Utils.checkNotNull(createdOn, "createdOn");
         Utils.checkNotNull(cardTransactions, "cardTransactions");
         Utils.checkNotNull(declineReason, "declineReason");
+        Utils.checkNotNull(avsResult, "avsResult");
         this.authorizationID = authorizationID;
         this.issuedCardID = issuedCardID;
         this.lastFourCardNumber = lastFourCardNumber;
@@ -124,6 +133,7 @@ public class IssuedCardAuthorization {
         this.createdOn = createdOn;
         this.cardTransactions = cardTransactions;
         this.declineReason = declineReason;
+        this.avsResult = avsResult;
     }
     
     public IssuedCardAuthorization(
@@ -138,7 +148,8 @@ public class IssuedCardAuthorization {
         this(authorizationID, issuedCardID, Optional.empty(),
             Optional.empty(), fundingWalletID, network,
             authorizedAmount, status, merchantData,
-            createdOn, Optional.empty(), Optional.empty());
+            createdOn, Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     @JsonIgnore
@@ -224,6 +235,15 @@ public class IssuedCardAuthorization {
     @JsonIgnore
     public Optional<IssuingDeclineReason> declineReason() {
         return (Optional<IssuingDeclineReason>) declineReason;
+    }
+
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<IssuingAVSResult> avsResult() {
+        return (Optional<IssuingAVSResult>) avsResult;
     }
 
     public static Builder builder() {
@@ -367,6 +387,25 @@ public class IssuedCardAuthorization {
         return this;
     }
 
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    public IssuedCardAuthorization withAvsResult(IssuingAVSResult avsResult) {
+        Utils.checkNotNull(avsResult, "avsResult");
+        this.avsResult = Optional.ofNullable(avsResult);
+        return this;
+    }
+
+
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    public IssuedCardAuthorization withAvsResult(Optional<? extends IssuingAVSResult> avsResult) {
+        Utils.checkNotNull(avsResult, "avsResult");
+        this.avsResult = avsResult;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -388,7 +427,8 @@ public class IssuedCardAuthorization {
             Utils.enhancedDeepEquals(this.merchantData, other.merchantData) &&
             Utils.enhancedDeepEquals(this.createdOn, other.createdOn) &&
             Utils.enhancedDeepEquals(this.cardTransactions, other.cardTransactions) &&
-            Utils.enhancedDeepEquals(this.declineReason, other.declineReason);
+            Utils.enhancedDeepEquals(this.declineReason, other.declineReason) &&
+            Utils.enhancedDeepEquals(this.avsResult, other.avsResult);
     }
     
     @Override
@@ -397,7 +437,8 @@ public class IssuedCardAuthorization {
             authorizationID, issuedCardID, lastFourCardNumber,
             authorizedUserAccountID, fundingWalletID, network,
             authorizedAmount, status, merchantData,
-            createdOn, cardTransactions, declineReason);
+            createdOn, cardTransactions, declineReason,
+            avsResult);
     }
     
     @Override
@@ -414,7 +455,8 @@ public class IssuedCardAuthorization {
                 "merchantData", merchantData,
                 "createdOn", createdOn,
                 "cardTransactions", cardTransactions,
-                "declineReason", declineReason);
+                "declineReason", declineReason,
+                "avsResult", avsResult);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -443,6 +485,8 @@ public class IssuedCardAuthorization {
         private Optional<? extends List<String>> cardTransactions = Optional.empty();
 
         private Optional<? extends IssuingDeclineReason> declineReason = Optional.empty();
+
+        private Optional<? extends IssuingAVSResult> avsResult = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -592,13 +636,33 @@ public class IssuedCardAuthorization {
             return this;
         }
 
+
+        /**
+         * The result of Moov's address verification (AVS) check.
+         */
+        public Builder avsResult(IssuingAVSResult avsResult) {
+            Utils.checkNotNull(avsResult, "avsResult");
+            this.avsResult = Optional.ofNullable(avsResult);
+            return this;
+        }
+
+        /**
+         * The result of Moov's address verification (AVS) check.
+         */
+        public Builder avsResult(Optional<? extends IssuingAVSResult> avsResult) {
+            Utils.checkNotNull(avsResult, "avsResult");
+            this.avsResult = avsResult;
+            return this;
+        }
+
         public IssuedCardAuthorization build() {
 
             return new IssuedCardAuthorization(
                 authorizationID, issuedCardID, lastFourCardNumber,
                 authorizedUserAccountID, fundingWalletID, network,
                 authorizedAmount, status, merchantData,
-                createdOn, cardTransactions, declineReason);
+                createdOn, cardTransactions, declineReason,
+                avsResult);
         }
 
     }

@@ -12,6 +12,7 @@ import io.moov.sdk.utils.Utils;
 import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.time.OffsetDateTime;
 import java.util.Optional;
 
@@ -60,6 +61,13 @@ public class Ticket {
     @JsonProperty("foreignID")
     private Optional<String> foreignID;
 
+    /**
+     * The reported payment and reason, present only on tickets created from a payment report.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("paymentReport")
+    private Optional<? extends TicketPaymentReport> paymentReport;
+
     @JsonCreator
     public Ticket(
             @JsonProperty("ticketID") String ticketID,
@@ -71,7 +79,8 @@ public class Ticket {
             @JsonProperty("updatedOn") OffsetDateTime updatedOn,
             @JsonProperty("latestMessageOn") Optional<OffsetDateTime> latestMessageOn,
             @JsonProperty("closedOn") Optional<OffsetDateTime> closedOn,
-            @JsonProperty("foreignID") Optional<String> foreignID) {
+            @JsonProperty("foreignID") Optional<String> foreignID,
+            @JsonProperty("paymentReport") Optional<? extends TicketPaymentReport> paymentReport) {
         Utils.checkNotNull(ticketID, "ticketID");
         Utils.checkNotNull(number, "number");
         Utils.checkNotNull(title, "title");
@@ -82,6 +91,7 @@ public class Ticket {
         Utils.checkNotNull(latestMessageOn, "latestMessageOn");
         Utils.checkNotNull(closedOn, "closedOn");
         Utils.checkNotNull(foreignID, "foreignID");
+        Utils.checkNotNull(paymentReport, "paymentReport");
         this.ticketID = ticketID;
         this.number = number;
         this.title = title;
@@ -92,6 +102,7 @@ public class Ticket {
         this.latestMessageOn = latestMessageOn;
         this.closedOn = closedOn;
         this.foreignID = foreignID;
+        this.paymentReport = paymentReport;
     }
     
     public Ticket(
@@ -105,7 +116,7 @@ public class Ticket {
         this(ticketID, number, title,
             contact, status, createdOn,
             updatedOn, Optional.empty(), Optional.empty(),
-            Optional.empty());
+            Optional.empty(), Optional.empty());
     }
 
     @JsonIgnore
@@ -156,6 +167,15 @@ public class Ticket {
     @JsonIgnore
     public Optional<String> foreignID() {
         return foreignID;
+    }
+
+    /**
+     * The reported payment and reason, present only on tickets created from a payment report.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<TicketPaymentReport> paymentReport() {
+        return (Optional<TicketPaymentReport>) paymentReport;
     }
 
     public static Builder builder() {
@@ -244,6 +264,25 @@ public class Ticket {
         return this;
     }
 
+    /**
+     * The reported payment and reason, present only on tickets created from a payment report.
+     */
+    public Ticket withPaymentReport(TicketPaymentReport paymentReport) {
+        Utils.checkNotNull(paymentReport, "paymentReport");
+        this.paymentReport = Optional.ofNullable(paymentReport);
+        return this;
+    }
+
+
+    /**
+     * The reported payment and reason, present only on tickets created from a payment report.
+     */
+    public Ticket withPaymentReport(Optional<? extends TicketPaymentReport> paymentReport) {
+        Utils.checkNotNull(paymentReport, "paymentReport");
+        this.paymentReport = paymentReport;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -263,7 +302,8 @@ public class Ticket {
             Utils.enhancedDeepEquals(this.updatedOn, other.updatedOn) &&
             Utils.enhancedDeepEquals(this.latestMessageOn, other.latestMessageOn) &&
             Utils.enhancedDeepEquals(this.closedOn, other.closedOn) &&
-            Utils.enhancedDeepEquals(this.foreignID, other.foreignID);
+            Utils.enhancedDeepEquals(this.foreignID, other.foreignID) &&
+            Utils.enhancedDeepEquals(this.paymentReport, other.paymentReport);
     }
     
     @Override
@@ -272,7 +312,7 @@ public class Ticket {
             ticketID, number, title,
             contact, status, createdOn,
             updatedOn, latestMessageOn, closedOn,
-            foreignID);
+            foreignID, paymentReport);
     }
     
     @Override
@@ -287,7 +327,8 @@ public class Ticket {
                 "updatedOn", updatedOn,
                 "latestMessageOn", latestMessageOn,
                 "closedOn", closedOn,
-                "foreignID", foreignID);
+                "foreignID", foreignID,
+                "paymentReport", paymentReport);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -312,6 +353,8 @@ public class Ticket {
         private Optional<OffsetDateTime> closedOn = Optional.empty();
 
         private Optional<String> foreignID = Optional.empty();
+
+        private Optional<? extends TicketPaymentReport> paymentReport = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -405,13 +448,32 @@ public class Ticket {
             return this;
         }
 
+
+        /**
+         * The reported payment and reason, present only on tickets created from a payment report.
+         */
+        public Builder paymentReport(TicketPaymentReport paymentReport) {
+            Utils.checkNotNull(paymentReport, "paymentReport");
+            this.paymentReport = Optional.ofNullable(paymentReport);
+            return this;
+        }
+
+        /**
+         * The reported payment and reason, present only on tickets created from a payment report.
+         */
+        public Builder paymentReport(Optional<? extends TicketPaymentReport> paymentReport) {
+            Utils.checkNotNull(paymentReport, "paymentReport");
+            this.paymentReport = paymentReport;
+            return this;
+        }
+
         public Ticket build() {
 
             return new Ticket(
                 ticketID, number, title,
                 contact, status, createdOn,
                 updatedOn, latestMessageOn, closedOn,
-                foreignID);
+                foreignID, paymentReport);
         }
 
     }

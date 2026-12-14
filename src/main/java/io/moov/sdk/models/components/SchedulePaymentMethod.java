@@ -20,12 +20,16 @@ public class SchedulePaymentMethod {
     @JsonProperty("paymentMethodID")
     private String paymentMethodID;
 
-
+    /**
+     * ACH-specific options to apply to scheduled transfers.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("achDetails")
     private Optional<? extends AchDetails> achDetails;
 
-
+    /**
+     * Card-specific options to apply to scheduled transfers.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("cardDetails")
     private Optional<? extends CardDetails> cardDetails;
@@ -53,12 +57,18 @@ public class SchedulePaymentMethod {
         return paymentMethodID;
     }
 
+    /**
+     * ACH-specific options to apply to scheduled transfers.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<AchDetails> achDetails() {
         return (Optional<AchDetails>) achDetails;
     }
 
+    /**
+     * Card-specific options to apply to scheduled transfers.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CardDetails> cardDetails() {
@@ -76,6 +86,9 @@ public class SchedulePaymentMethod {
         return this;
     }
 
+    /**
+     * ACH-specific options to apply to scheduled transfers.
+     */
     public SchedulePaymentMethod withAchDetails(AchDetails achDetails) {
         Utils.checkNotNull(achDetails, "achDetails");
         this.achDetails = Optional.ofNullable(achDetails);
@@ -83,12 +96,18 @@ public class SchedulePaymentMethod {
     }
 
 
+    /**
+     * ACH-specific options to apply to scheduled transfers.
+     */
     public SchedulePaymentMethod withAchDetails(Optional<? extends AchDetails> achDetails) {
         Utils.checkNotNull(achDetails, "achDetails");
         this.achDetails = achDetails;
         return this;
     }
 
+    /**
+     * Card-specific options to apply to scheduled transfers.
+     */
     public SchedulePaymentMethod withCardDetails(CardDetails cardDetails) {
         Utils.checkNotNull(cardDetails, "cardDetails");
         this.cardDetails = Optional.ofNullable(cardDetails);
@@ -96,6 +115,9 @@ public class SchedulePaymentMethod {
     }
 
 
+    /**
+     * Card-specific options to apply to scheduled transfers.
+     */
     public SchedulePaymentMethod withCardDetails(Optional<? extends CardDetails> cardDetails) {
         Utils.checkNotNull(cardDetails, "cardDetails");
         this.cardDetails = cardDetails;
@@ -152,12 +174,18 @@ public class SchedulePaymentMethod {
         }
 
 
+        /**
+         * ACH-specific options to apply to scheduled transfers.
+         */
         public Builder achDetails(AchDetails achDetails) {
             Utils.checkNotNull(achDetails, "achDetails");
             this.achDetails = Optional.ofNullable(achDetails);
             return this;
         }
 
+        /**
+         * ACH-specific options to apply to scheduled transfers.
+         */
         public Builder achDetails(Optional<? extends AchDetails> achDetails) {
             Utils.checkNotNull(achDetails, "achDetails");
             this.achDetails = achDetails;
@@ -165,12 +193,18 @@ public class SchedulePaymentMethod {
         }
 
 
+        /**
+         * Card-specific options to apply to scheduled transfers.
+         */
         public Builder cardDetails(CardDetails cardDetails) {
             Utils.checkNotNull(cardDetails, "cardDetails");
             this.cardDetails = Optional.ofNullable(cardDetails);
             return this;
         }
 
+        /**
+         * Card-specific options to apply to scheduled transfers.
+         */
         public Builder cardDetails(Optional<? extends CardDetails> cardDetails) {
             Utils.checkNotNull(cardDetails, "cardDetails");
             this.cardDetails = cardDetails;

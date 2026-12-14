@@ -35,7 +35,9 @@ public class ManualTermsOfService {
     @JsonProperty("acceptedUserAgent")
     private String acceptedUserAgent;
 
-
+    /**
+     * The URL of the website or app where the terms of service were accepted.
+     */
     @JsonProperty("acceptedDomain")
     private String acceptedDomain;
 
@@ -79,6 +81,9 @@ public class ManualTermsOfService {
         return acceptedUserAgent;
     }
 
+    /**
+     * The URL of the website or app where the terms of service were accepted.
+     */
     @JsonIgnore
     public String acceptedDomain() {
         return acceptedDomain;
@@ -116,6 +121,9 @@ public class ManualTermsOfService {
         return this;
     }
 
+    /**
+     * The URL of the website or app where the terms of service were accepted.
+     */
     public ManualTermsOfService withAcceptedDomain(String acceptedDomain) {
         Utils.checkNotNull(acceptedDomain, "acceptedDomain");
         this.acceptedDomain = acceptedDomain;
@@ -200,6 +208,9 @@ public class ManualTermsOfService {
         }
 
 
+        /**
+         * The URL of the website or app where the terms of service were accepted.
+         */
         public Builder acceptedDomain(String acceptedDomain) {
             Utils.checkNotNull(acceptedDomain, "acceptedDomain");
             this.acceptedDomain = acceptedDomain;

@@ -13,7 +13,11 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * AchDetails
+ * 
+ * <p>ACH-specific options to apply to scheduled transfers.
+ */
 public class AchDetails {
     /**
      * An optional override of the default NACHA company entry description for a transfer.

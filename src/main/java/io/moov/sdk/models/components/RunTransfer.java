@@ -14,7 +14,11 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * RunTransfer
+ * 
+ * <p>Details of the transfer to create when the occurrence runs.
+ */
 public class RunTransfer {
 
     @JsonProperty("amount")

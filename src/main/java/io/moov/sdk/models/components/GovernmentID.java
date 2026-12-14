@@ -16,12 +16,16 @@ import java.util.Optional;
 
 
 public class GovernmentID {
-
+    /**
+     * Social security number.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ssn")
     private Optional<? extends Ssn> ssn;
 
-
+    /**
+     * Individual taxpayer identification number.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("itin")
     private Optional<? extends Itin> itin;
@@ -40,12 +44,18 @@ public class GovernmentID {
         this(Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Social security number.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<Ssn> ssn() {
         return (Optional<Ssn>) ssn;
     }
 
+    /**
+     * Individual taxpayer identification number.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<Itin> itin() {
@@ -57,6 +67,9 @@ public class GovernmentID {
     }
 
 
+    /**
+     * Social security number.
+     */
     public GovernmentID withSsn(Ssn ssn) {
         Utils.checkNotNull(ssn, "ssn");
         this.ssn = Optional.ofNullable(ssn);
@@ -64,12 +77,18 @@ public class GovernmentID {
     }
 
 
+    /**
+     * Social security number.
+     */
     public GovernmentID withSsn(Optional<? extends Ssn> ssn) {
         Utils.checkNotNull(ssn, "ssn");
         this.ssn = ssn;
         return this;
     }
 
+    /**
+     * Individual taxpayer identification number.
+     */
     public GovernmentID withItin(Itin itin) {
         Utils.checkNotNull(itin, "itin");
         this.itin = Optional.ofNullable(itin);
@@ -77,6 +96,9 @@ public class GovernmentID {
     }
 
 
+    /**
+     * Individual taxpayer identification number.
+     */
     public GovernmentID withItin(Optional<? extends Itin> itin) {
         Utils.checkNotNull(itin, "itin");
         this.itin = itin;
@@ -122,12 +144,18 @@ public class GovernmentID {
         }
 
 
+        /**
+         * Social security number.
+         */
         public Builder ssn(Ssn ssn) {
             Utils.checkNotNull(ssn, "ssn");
             this.ssn = Optional.ofNullable(ssn);
             return this;
         }
 
+        /**
+         * Social security number.
+         */
         public Builder ssn(Optional<? extends Ssn> ssn) {
             Utils.checkNotNull(ssn, "ssn");
             this.ssn = ssn;
@@ -135,12 +163,18 @@ public class GovernmentID {
         }
 
 
+        /**
+         * Individual taxpayer identification number.
+         */
         public Builder itin(Itin itin) {
             Utils.checkNotNull(itin, "itin");
             this.itin = Optional.ofNullable(itin);
             return this;
         }
 
+        /**
+         * Individual taxpayer identification number.
+         */
         public Builder itin(Optional<? extends Itin> itin) {
             Utils.checkNotNull(itin, "itin");
             this.itin = itin;

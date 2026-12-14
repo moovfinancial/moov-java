@@ -25,7 +25,9 @@ public class RecurResponse {
     @JsonProperty("recurrenceRule")
     private String recurrenceRule;
 
-
+    /**
+     * Details of the transfer to create when the occurrence runs.
+     */
     @JsonProperty("runTransfer")
     private RunTransfer runTransfer;
 
@@ -74,6 +76,9 @@ public class RecurResponse {
         return recurrenceRule;
     }
 
+    /**
+     * Details of the transfer to create when the occurrence runs.
+     */
     @JsonIgnore
     public RunTransfer runTransfer() {
         return runTransfer;
@@ -108,6 +113,9 @@ public class RecurResponse {
         return this;
     }
 
+    /**
+     * Details of the transfer to create when the occurrence runs.
+     */
     public RecurResponse withRunTransfer(RunTransfer runTransfer) {
         Utils.checkNotNull(runTransfer, "runTransfer");
         this.runTransfer = runTransfer;
@@ -206,6 +214,9 @@ public class RecurResponse {
         }
 
 
+        /**
+         * Details of the transfer to create when the occurrence runs.
+         */
         public Builder runTransfer(RunTransfer runTransfer) {
             Utils.checkNotNull(runTransfer, "runTransfer");
             this.runTransfer = runTransfer;

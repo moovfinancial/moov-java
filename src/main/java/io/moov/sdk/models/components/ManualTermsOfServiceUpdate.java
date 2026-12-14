@@ -41,7 +41,9 @@ public class ManualTermsOfServiceUpdate {
     @JsonProperty("acceptedUserAgent")
     private Optional<String> acceptedUserAgent;
 
-
+    /**
+     * The URL of the website or app where the terms of service were accepted.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("acceptedDomain")
     private Optional<String> acceptedDomain;
@@ -91,6 +93,9 @@ public class ManualTermsOfServiceUpdate {
         return acceptedUserAgent;
     }
 
+    /**
+     * The URL of the website or app where the terms of service were accepted.
+     */
     @JsonIgnore
     public Optional<String> acceptedDomain() {
         return acceptedDomain;
@@ -158,6 +163,9 @@ public class ManualTermsOfServiceUpdate {
         return this;
     }
 
+    /**
+     * The URL of the website or app where the terms of service were accepted.
+     */
     public ManualTermsOfServiceUpdate withAcceptedDomain(String acceptedDomain) {
         Utils.checkNotNull(acceptedDomain, "acceptedDomain");
         this.acceptedDomain = Optional.ofNullable(acceptedDomain);
@@ -165,6 +173,9 @@ public class ManualTermsOfServiceUpdate {
     }
 
 
+    /**
+     * The URL of the website or app where the terms of service were accepted.
+     */
     public ManualTermsOfServiceUpdate withAcceptedDomain(Optional<String> acceptedDomain) {
         Utils.checkNotNull(acceptedDomain, "acceptedDomain");
         this.acceptedDomain = acceptedDomain;
@@ -276,12 +287,18 @@ public class ManualTermsOfServiceUpdate {
         }
 
 
+        /**
+         * The URL of the website or app where the terms of service were accepted.
+         */
         public Builder acceptedDomain(String acceptedDomain) {
             Utils.checkNotNull(acceptedDomain, "acceptedDomain");
             this.acceptedDomain = Optional.ofNullable(acceptedDomain);
             return this;
         }
 
+        /**
+         * The URL of the website or app where the terms of service were accepted.
+         */
         public Builder acceptedDomain(Optional<String> acceptedDomain) {
             Utils.checkNotNull(acceptedDomain, "acceptedDomain");
             this.acceptedDomain = acceptedDomain;

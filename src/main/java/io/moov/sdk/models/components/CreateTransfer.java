@@ -19,7 +19,7 @@ import java.util.Optional;
 public class CreateTransfer {
     /**
      * Where funds for a transfer originate. For the source, you must include exactly one of
-     * `paymentMethodID`, `paymentToken`, or `transferID`.
+     * `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
      */
     @JsonProperty("source")
     private CreateTransferSource source;
@@ -126,7 +126,7 @@ public class CreateTransfer {
 
     /**
      * Where funds for a transfer originate. For the source, you must include exactly one of
-     * `paymentMethodID`, `paymentToken`, or `transferID`.
+     * `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
      */
     @JsonIgnore
     public CreateTransferSource source() {
@@ -209,7 +209,7 @@ public class CreateTransfer {
 
     /**
      * Where funds for a transfer originate. For the source, you must include exactly one of
-     * `paymentMethodID`, `paymentToken`, or `transferID`.
+     * `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
      */
     public CreateTransfer withSource(CreateTransferSource source) {
         Utils.checkNotNull(source, "source");
@@ -431,7 +431,7 @@ public class CreateTransfer {
 
         /**
          * Where funds for a transfer originate. For the source, you must include exactly one of
-         * `paymentMethodID`, `paymentToken`, or `transferID`.
+         * `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
          */
         public Builder source(CreateTransferSource source) {
             Utils.checkNotNull(source, "source");

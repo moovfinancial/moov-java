@@ -19,6 +19,9 @@ import java.util.Optional;
  * InstantBankTransactionDetails
  * 
  * <p>Instant-bank specific details about the transaction.
+ * 
+ * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+ * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
  */
 public class InstantBankTransactionDetails {
     /**

@@ -79,8 +79,9 @@ public class TransferDestination {
     private Optional<? extends CardTransactionDetails> cardDetails;
 
     /**
-     * DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details
-     * about the transaction.
+     * DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+     * 
+     * <p>RTP specific details about the transaction.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -91,6 +92,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("instantBankDetails")
@@ -225,8 +229,9 @@ public class TransferDestination {
     }
 
     /**
-     * DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details
-     * about the transaction.
+     * DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+     * 
+     * <p>RTP specific details about the transaction.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -239,6 +244,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -400,8 +408,9 @@ public class TransferDestination {
     }
 
     /**
-     * DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details
-     * about the transaction.
+     * DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+     * 
+     * <p>RTP specific details about the transaction.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -414,8 +423,9 @@ public class TransferDestination {
 
 
     /**
-     * DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details
-     * about the transaction.
+     * DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+     * 
+     * <p>RTP specific details about the transaction.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
@@ -428,6 +438,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     public TransferDestination withInstantBankDetails(InstantBankTransactionDetails instantBankDetails) {
         Utils.checkNotNull(instantBankDetails, "instantBankDetails");
@@ -438,6 +451,9 @@ public class TransferDestination {
 
     /**
      * Instant-bank specific details about the transaction.
+     * 
+     * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+     * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
      */
     public TransferDestination withInstantBankDetails(Optional<? extends InstantBankTransactionDetails> instantBankDetails) {
         Utils.checkNotNull(instantBankDetails, "instantBankDetails");
@@ -680,8 +696,9 @@ public class TransferDestination {
 
 
         /**
-         * DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details
-         * about the transaction.
+         * DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+         * 
+         * <p>RTP specific details about the transaction.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
          */
@@ -693,8 +710,9 @@ public class TransferDestination {
         }
 
         /**
-         * DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details
-         * about the transaction.
+         * DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+         * 
+         * <p>RTP specific details about the transaction.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
          */
@@ -708,6 +726,9 @@ public class TransferDestination {
 
         /**
          * Instant-bank specific details about the transaction.
+         * 
+         * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+         * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
          */
         public Builder instantBankDetails(InstantBankTransactionDetails instantBankDetails) {
             Utils.checkNotNull(instantBankDetails, "instantBankDetails");
@@ -717,6 +738,9 @@ public class TransferDestination {
 
         /**
          * Instant-bank specific details about the transaction.
+         * 
+         * <p>WARNING: `instantBankDetails` is removed in all future API versions. Starting with API
+         * `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
          */
         public Builder instantBankDetails(Optional<? extends InstantBankTransactionDetails> instantBankDetails) {
             Utils.checkNotNull(instantBankDetails, "instantBankDetails");

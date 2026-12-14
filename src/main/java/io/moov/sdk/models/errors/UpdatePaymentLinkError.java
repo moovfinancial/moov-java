@@ -15,7 +15,9 @@ import io.moov.sdk.models.components.PaymentDetailsError;
 import io.moov.sdk.models.components.PayoutDetailsError;
 import io.moov.sdk.utils.Utils;
 import jakarta.annotation.Nullable;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.lang.Deprecated;
 import java.lang.Override;
 import java.lang.String;
@@ -53,6 +55,9 @@ public class UpdatePaymentLinkError extends MoovError {
         try {
             bytes = Utils.extractByteArrayFromBody(response);
         } catch (Exception e) {
+            if (Utils.isRequestTimeout(e)) {
+                throw new UncheckedIOException((IOException) e);
+            }
             return new UpdatePaymentLinkError(response.statusCode(), null, response, null, e);
         }
         try {

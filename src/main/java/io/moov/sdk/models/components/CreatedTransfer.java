@@ -122,7 +122,9 @@ public class CreatedTransfer {
     @JsonProperty("cancellations")
     private Optional<? extends List<Cancellation>> cancellations;
 
-
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("refundedAmount")
     private Optional<? extends Amount> refundedAmount;
@@ -132,7 +134,9 @@ public class CreatedTransfer {
     @JsonProperty("refunds")
     private Optional<? extends List<CardAcquiringRefund>> refunds;
 
-
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("disputedAmount")
     private Optional<? extends Amount> disputedAmount;
@@ -427,6 +431,9 @@ public class CreatedTransfer {
         return (Optional<List<Cancellation>>) cancellations;
     }
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<Amount> refundedAmount() {
@@ -439,6 +446,9 @@ public class CreatedTransfer {
         return (Optional<List<CardAcquiringRefund>>) refunds;
     }
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<Amount> disputedAmount() {
@@ -782,6 +792,9 @@ public class CreatedTransfer {
         return this;
     }
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     public CreatedTransfer withRefundedAmount(Amount refundedAmount) {
         Utils.checkNotNull(refundedAmount, "refundedAmount");
         this.refundedAmount = Optional.ofNullable(refundedAmount);
@@ -789,6 +802,9 @@ public class CreatedTransfer {
     }
 
 
+    /**
+     * Total amount of refunds initiated against the transfer.
+     */
     public CreatedTransfer withRefundedAmount(Optional<? extends Amount> refundedAmount) {
         Utils.checkNotNull(refundedAmount, "refundedAmount");
         this.refundedAmount = refundedAmount;
@@ -808,6 +824,9 @@ public class CreatedTransfer {
         return this;
     }
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     public CreatedTransfer withDisputedAmount(Amount disputedAmount) {
         Utils.checkNotNull(disputedAmount, "disputedAmount");
         this.disputedAmount = Optional.ofNullable(disputedAmount);
@@ -815,6 +834,9 @@ public class CreatedTransfer {
     }
 
 
+    /**
+     * Total amount of disputes initiated against the transfer.
+     */
     public CreatedTransfer withDisputedAmount(Optional<? extends Amount> disputedAmount) {
         Utils.checkNotNull(disputedAmount, "disputedAmount");
         this.disputedAmount = disputedAmount;
@@ -1403,12 +1425,18 @@ public class CreatedTransfer {
         }
 
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Builder refundedAmount(Amount refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = Optional.ofNullable(refundedAmount);
             return this;
         }
 
+        /**
+         * Total amount of refunds initiated against the transfer.
+         */
         public Builder refundedAmount(Optional<? extends Amount> refundedAmount) {
             Utils.checkNotNull(refundedAmount, "refundedAmount");
             this.refundedAmount = refundedAmount;
@@ -1429,12 +1457,18 @@ public class CreatedTransfer {
         }
 
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Builder disputedAmount(Amount disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = Optional.ofNullable(disputedAmount);
             return this;
         }
 
+        /**
+         * Total amount of disputes initiated against the transfer.
+         */
         public Builder disputedAmount(Optional<? extends Amount> disputedAmount) {
             Utils.checkNotNull(disputedAmount, "disputedAmount");
             this.disputedAmount = disputedAmount;

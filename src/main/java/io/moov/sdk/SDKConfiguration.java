@@ -17,8 +17,8 @@ public class SDKConfiguration {
 
     private static final String LANGUAGE = "java";
     public static final String OPENAPI_DOC_VERSION = "v2026.04.00";
-    public static final String SDK_VERSION = "26.6.8";
-    public static final String GEN_VERSION = "2.968.1";
+    public static final String SDK_VERSION = "26.6.9";
+    public static final String GEN_VERSION = "2.973.3";
     private static final String BASE_PACKAGE = "io.moov.sdk";
     public static final String USER_AGENT = 
             String.format("speakeasy-sdk/%s %s %s %s %s",

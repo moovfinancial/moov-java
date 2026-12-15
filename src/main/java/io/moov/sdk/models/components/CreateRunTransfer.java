@@ -17,7 +17,7 @@ import java.util.Optional;
 /**
  * CreateRunTransfer
  * 
- * <p>Defines the attributes of a transfer.
+ * <p>Details of the transfer to create when the occurrence runs.
  */
 public class CreateRunTransfer {
 

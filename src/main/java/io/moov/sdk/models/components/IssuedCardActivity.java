@@ -91,6 +91,13 @@ public class IssuedCardActivity {
     @JsonProperty("declineReason")
     private Optional<? extends IssuingDeclineReason> declineReason;
 
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("avsResult")
+    private Optional<? extends IssuingAVSResult> avsResult;
+
 
     @JsonProperty("createdOn")
     private OffsetDateTime createdOn;
@@ -110,6 +117,7 @@ public class IssuedCardActivity {
             @JsonProperty("authorizedAmount") Optional<String> authorizedAmount,
             @JsonProperty("clearedAmount") Optional<String> clearedAmount,
             @JsonProperty("declineReason") Optional<? extends IssuingDeclineReason> declineReason,
+            @JsonProperty("avsResult") Optional<? extends IssuingAVSResult> avsResult,
             @JsonProperty("createdOn") OffsetDateTime createdOn,
             @JsonProperty("merchantData") IssuingMerchantData merchantData) {
         Utils.checkNotNull(authorizationID, "authorizationID");
@@ -121,6 +129,7 @@ public class IssuedCardActivity {
         Utils.checkNotNull(authorizedAmount, "authorizedAmount");
         Utils.checkNotNull(clearedAmount, "clearedAmount");
         Utils.checkNotNull(declineReason, "declineReason");
+        Utils.checkNotNull(avsResult, "avsResult");
         Utils.checkNotNull(createdOn, "createdOn");
         Utils.checkNotNull(merchantData, "merchantData");
         this.authorizationID = authorizationID;
@@ -132,6 +141,7 @@ public class IssuedCardActivity {
         this.authorizedAmount = authorizedAmount;
         this.clearedAmount = clearedAmount;
         this.declineReason = declineReason;
+        this.avsResult = avsResult;
         this.createdOn = createdOn;
         this.merchantData = merchantData;
     }
@@ -144,7 +154,7 @@ public class IssuedCardActivity {
         this(Optional.empty(), Optional.empty(), status,
             issuedCardID, Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            createdOn, merchantData);
+            Optional.empty(), createdOn, merchantData);
     }
 
     /**
@@ -219,6 +229,15 @@ public class IssuedCardActivity {
     @JsonIgnore
     public Optional<IssuingDeclineReason> declineReason() {
         return (Optional<IssuingDeclineReason>) declineReason;
+    }
+
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<IssuingAVSResult> avsResult() {
+        return (Optional<IssuingAVSResult>) avsResult;
     }
 
     @JsonIgnore
@@ -392,6 +411,25 @@ public class IssuedCardActivity {
         return this;
     }
 
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    public IssuedCardActivity withAvsResult(IssuingAVSResult avsResult) {
+        Utils.checkNotNull(avsResult, "avsResult");
+        this.avsResult = Optional.ofNullable(avsResult);
+        return this;
+    }
+
+
+    /**
+     * The result of Moov's address verification (AVS) check.
+     */
+    public IssuedCardActivity withAvsResult(Optional<? extends IssuingAVSResult> avsResult) {
+        Utils.checkNotNull(avsResult, "avsResult");
+        this.avsResult = avsResult;
+        return this;
+    }
+
     public IssuedCardActivity withCreatedOn(OffsetDateTime createdOn) {
         Utils.checkNotNull(createdOn, "createdOn");
         this.createdOn = createdOn;
@@ -423,6 +461,7 @@ public class IssuedCardActivity {
             Utils.enhancedDeepEquals(this.authorizedAmount, other.authorizedAmount) &&
             Utils.enhancedDeepEquals(this.clearedAmount, other.clearedAmount) &&
             Utils.enhancedDeepEquals(this.declineReason, other.declineReason) &&
+            Utils.enhancedDeepEquals(this.avsResult, other.avsResult) &&
             Utils.enhancedDeepEquals(this.createdOn, other.createdOn) &&
             Utils.enhancedDeepEquals(this.merchantData, other.merchantData);
     }
@@ -433,7 +472,7 @@ public class IssuedCardActivity {
             authorizationID, cardTransactionID, status,
             issuedCardID, lastFourCardNumber, authorizedUserAccountID,
             authorizedAmount, clearedAmount, declineReason,
-            createdOn, merchantData);
+            avsResult, createdOn, merchantData);
     }
     
     @Override
@@ -448,6 +487,7 @@ public class IssuedCardActivity {
                 "authorizedAmount", authorizedAmount,
                 "clearedAmount", clearedAmount,
                 "declineReason", declineReason,
+                "avsResult", avsResult,
                 "createdOn", createdOn,
                 "merchantData", merchantData);
     }
@@ -472,6 +512,8 @@ public class IssuedCardActivity {
         private Optional<String> clearedAmount = Optional.empty();
 
         private Optional<? extends IssuingDeclineReason> declineReason = Optional.empty();
+
+        private Optional<? extends IssuingAVSResult> avsResult = Optional.empty();
 
         private OffsetDateTime createdOn;
 
@@ -640,6 +682,25 @@ public class IssuedCardActivity {
         }
 
 
+        /**
+         * The result of Moov's address verification (AVS) check.
+         */
+        public Builder avsResult(IssuingAVSResult avsResult) {
+            Utils.checkNotNull(avsResult, "avsResult");
+            this.avsResult = Optional.ofNullable(avsResult);
+            return this;
+        }
+
+        /**
+         * The result of Moov's address verification (AVS) check.
+         */
+        public Builder avsResult(Optional<? extends IssuingAVSResult> avsResult) {
+            Utils.checkNotNull(avsResult, "avsResult");
+            this.avsResult = avsResult;
+            return this;
+        }
+
+
         public Builder createdOn(OffsetDateTime createdOn) {
             Utils.checkNotNull(createdOn, "createdOn");
             this.createdOn = createdOn;
@@ -659,7 +720,7 @@ public class IssuedCardActivity {
                 authorizationID, cardTransactionID, status,
                 issuedCardID, lastFourCardNumber, authorizedUserAccountID,
                 authorizedAmount, clearedAmount, declineReason,
-                createdOn, merchantData);
+                avsResult, createdOn, merchantData);
         }
 
     }

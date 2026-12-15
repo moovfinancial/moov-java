@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.moov.sdk.utils.Utils;
+import java.lang.Deprecated;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
@@ -29,15 +30,21 @@ public class CreateTransferFacilitatorFee {
 
     /**
      * Markup facilitator fee. Only either `total` or `markup` can be set.
+     * 
+     * <p>Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total`
+     * instead.
+     * 
+     * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("markup")
-    private Optional<? extends AmountDecimal> markup;
+    @Deprecated
+    private Optional<? extends Markup> markup;
 
     @JsonCreator
     public CreateTransferFacilitatorFee(
             @JsonProperty("total") Optional<? extends AmountDecimal> total,
-            @JsonProperty("markup") Optional<? extends AmountDecimal> markup) {
+            @JsonProperty("markup") Optional<? extends Markup> markup) {
         Utils.checkNotNull(total, "total");
         Utils.checkNotNull(markup, "markup");
         this.total = total;
@@ -59,11 +66,17 @@ public class CreateTransferFacilitatorFee {
 
     /**
      * Markup facilitator fee. Only either `total` or `markup` can be set.
+     * 
+     * <p>Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total`
+     * instead.
+     * 
+     * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
+    @Deprecated
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<AmountDecimal> markup() {
-        return (Optional<AmountDecimal>) markup;
+    public Optional<Markup> markup() {
+        return (Optional<Markup>) markup;
     }
 
     public static Builder builder() {
@@ -92,8 +105,14 @@ public class CreateTransferFacilitatorFee {
 
     /**
      * Markup facilitator fee. Only either `total` or `markup` can be set.
+     * 
+     * <p>Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total`
+     * instead.
+     * 
+     * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
-    public CreateTransferFacilitatorFee withMarkup(AmountDecimal markup) {
+    @Deprecated
+    public CreateTransferFacilitatorFee withMarkup(Markup markup) {
         Utils.checkNotNull(markup, "markup");
         this.markup = Optional.ofNullable(markup);
         return this;
@@ -102,8 +121,14 @@ public class CreateTransferFacilitatorFee {
 
     /**
      * Markup facilitator fee. Only either `total` or `markup` can be set.
+     * 
+     * <p>Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total`
+     * instead.
+     * 
+     * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
-    public CreateTransferFacilitatorFee withMarkup(Optional<? extends AmountDecimal> markup) {
+    @Deprecated
+    public CreateTransferFacilitatorFee withMarkup(Optional<? extends Markup> markup) {
         Utils.checkNotNull(markup, "markup");
         this.markup = markup;
         return this;
@@ -141,7 +166,8 @@ public class CreateTransferFacilitatorFee {
 
         private Optional<? extends AmountDecimal> total = Optional.empty();
 
-        private Optional<? extends AmountDecimal> markup = Optional.empty();
+        @Deprecated
+        private Optional<? extends Markup> markup = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -169,8 +195,14 @@ public class CreateTransferFacilitatorFee {
 
         /**
          * Markup facilitator fee. Only either `total` or `markup` can be set.
+         * 
+         * <p>Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total`
+         * instead.
+         * 
+         * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
          */
-        public Builder markup(AmountDecimal markup) {
+        @Deprecated
+        public Builder markup(Markup markup) {
             Utils.checkNotNull(markup, "markup");
             this.markup = Optional.ofNullable(markup);
             return this;
@@ -178,8 +210,14 @@ public class CreateTransferFacilitatorFee {
 
         /**
          * Markup facilitator fee. Only either `total` or `markup` can be set.
+         * 
+         * <p>Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total`
+         * instead.
+         * 
+         * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
          */
-        public Builder markup(Optional<? extends AmountDecimal> markup) {
+        @Deprecated
+        public Builder markup(Optional<? extends Markup> markup) {
             Utils.checkNotNull(markup, "markup");
             this.markup = markup;
             return this;

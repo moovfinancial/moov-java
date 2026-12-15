@@ -5,6 +5,14 @@ package io.moov.sdk;
 
 import static io.moov.sdk.operations.Operations.RequestOperation;
 
+import io.moov.sdk.models.components.CreateRTAConfig;
+import io.moov.sdk.models.components.UpdateRTAConfig;
+import io.moov.sdk.models.operations.CreateRTAConfigRequest;
+import io.moov.sdk.models.operations.CreateRTAConfigRequestBuilder;
+import io.moov.sdk.models.operations.CreateRTAConfigResponse;
+import io.moov.sdk.models.operations.CreateRTASigningSecretRequest;
+import io.moov.sdk.models.operations.CreateRTASigningSecretRequestBuilder;
+import io.moov.sdk.models.operations.CreateRTASigningSecretResponse;
 import io.moov.sdk.models.operations.GetIssuedCardActivityRequest;
 import io.moov.sdk.models.operations.GetIssuedCardActivityRequestBuilder;
 import io.moov.sdk.models.operations.GetIssuedCardActivityResponse;
@@ -14,6 +22,9 @@ import io.moov.sdk.models.operations.GetIssuedCardAuthorizationResponse;
 import io.moov.sdk.models.operations.GetIssuedCardTransactionRequest;
 import io.moov.sdk.models.operations.GetIssuedCardTransactionRequestBuilder;
 import io.moov.sdk.models.operations.GetIssuedCardTransactionResponse;
+import io.moov.sdk.models.operations.GetRTAConfigRequest;
+import io.moov.sdk.models.operations.GetRTAConfigRequestBuilder;
+import io.moov.sdk.models.operations.GetRTAConfigResponse;
 import io.moov.sdk.models.operations.ListIssuedCardActivityRequest;
 import io.moov.sdk.models.operations.ListIssuedCardActivityRequestBuilder;
 import io.moov.sdk.models.operations.ListIssuedCardActivityResponse;
@@ -26,13 +37,26 @@ import io.moov.sdk.models.operations.ListIssuedCardAuthorizationsResponse;
 import io.moov.sdk.models.operations.ListIssuedCardTransactionsRequest;
 import io.moov.sdk.models.operations.ListIssuedCardTransactionsRequestBuilder;
 import io.moov.sdk.models.operations.ListIssuedCardTransactionsResponse;
+import io.moov.sdk.models.operations.ListRTASigningSecretsRequest;
+import io.moov.sdk.models.operations.ListRTASigningSecretsRequestBuilder;
+import io.moov.sdk.models.operations.ListRTASigningSecretsResponse;
+import io.moov.sdk.models.operations.RetireRTASigningSecretRequest;
+import io.moov.sdk.models.operations.RetireRTASigningSecretRequestBuilder;
+import io.moov.sdk.models.operations.RetireRTASigningSecretResponse;
+import io.moov.sdk.models.operations.UpdateRTAConfigRequest;
+import io.moov.sdk.models.operations.UpdateRTAConfigRequestBuilder;
+import io.moov.sdk.models.operations.UpdateRTAConfigResponse;
+import io.moov.sdk.operations.CreateRTASigningSecret;
 import io.moov.sdk.operations.GetIssuedCardActivity;
 import io.moov.sdk.operations.GetIssuedCardAuthorization;
 import io.moov.sdk.operations.GetIssuedCardTransaction;
+import io.moov.sdk.operations.GetRTAConfig;
 import io.moov.sdk.operations.ListIssuedCardActivity;
 import io.moov.sdk.operations.ListIssuedCardAuthorizationEvents;
 import io.moov.sdk.operations.ListIssuedCardAuthorizations;
 import io.moov.sdk.operations.ListIssuedCardTransactions;
+import io.moov.sdk.operations.ListRTASigningSecrets;
+import io.moov.sdk.operations.RetireRTASigningSecret;
 import io.moov.sdk.utils.Headers;
 import io.moov.sdk.utils.Options;
 import java.lang.Long;
@@ -46,6 +70,357 @@ public class IssuingTransactions {
 
     IssuingTransactions(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
+    }
+
+    /**
+     * Create the account's real-time authorization (RTA) configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @return The call builder
+     */
+    public CreateRTAConfigRequestBuilder createRTAConfig() {
+        return new CreateRTAConfigRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Create the account's real-time authorization (RTA) configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param createRTAConfig Request body to create an account's real-time authorization configuration. Unset fields use Moov's defaults where applicable.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateRTAConfigResponse createRTAConfig(String accountID, CreateRTAConfig createRTAConfig) {
+        return createRTAConfig(accountID, createRTAConfig, Optional.empty());
+    }
+
+    /**
+     * Create the account's real-time authorization (RTA) configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param createRTAConfig Request body to create an account's real-time authorization configuration. Unset fields use Moov's defaults where applicable.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateRTAConfigResponse createRTAConfig(
+            String accountID, CreateRTAConfig createRTAConfig,
+            Optional<Options> options) {
+        CreateRTAConfigRequest request =
+            CreateRTAConfigRequest
+                .builder()
+                .accountID(accountID)
+                .createRTAConfig(createRTAConfig)
+                .build();
+        RequestOperation<CreateRTAConfigRequest, CreateRTAConfigResponse> operation
+              = new io.moov.sdk.operations.CreateRTAConfig.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Retrieve the account's real-time authorization configuration, including Moov's defaults where
+     * applicable for unset values.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @return The call builder
+     */
+    public GetRTAConfigRequestBuilder getRTAConfig() {
+        return new GetRTAConfigRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Retrieve the account's real-time authorization configuration, including Moov's defaults where
+     * applicable for unset values.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetRTAConfigResponse getRTAConfig(String accountID) {
+        return getRTAConfig(accountID, Optional.empty());
+    }
+
+    /**
+     * Retrieve the account's real-time authorization configuration, including Moov's defaults where
+     * applicable for unset values.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetRTAConfigResponse getRTAConfig(String accountID, Optional<Options> options) {
+        GetRTAConfigRequest request =
+            GetRTAConfigRequest
+                .builder()
+                .accountID(accountID)
+                .build();
+        RequestOperation<GetRTAConfigRequest, GetRTAConfigResponse> operation
+              = new GetRTAConfig.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Update the account's real-time authorization configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @return The call builder
+     */
+    public UpdateRTAConfigRequestBuilder updateRTAConfig() {
+        return new UpdateRTAConfigRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Update the account's real-time authorization configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param updateRTAConfig Request body to update an account's real-time authorization configuration. Only the fields sent change. Send `null` to return a setting to Moov's default.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateRTAConfigResponse updateRTAConfig(String accountID, UpdateRTAConfig updateRTAConfig) {
+        return updateRTAConfig(accountID, updateRTAConfig, Optional.empty());
+    }
+
+    /**
+     * Update the account's real-time authorization configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param updateRTAConfig Request body to update an account's real-time authorization configuration. Only the fields sent change. Send `null` to return a setting to Moov's default.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateRTAConfigResponse updateRTAConfig(
+            String accountID, UpdateRTAConfig updateRTAConfig,
+            Optional<Options> options) {
+        UpdateRTAConfigRequest request =
+            UpdateRTAConfigRequest
+                .builder()
+                .accountID(accountID)
+                .updateRTAConfig(updateRTAConfig)
+                .build();
+        RequestOperation<UpdateRTAConfigRequest, UpdateRTAConfigResponse> operation
+              = new io.moov.sdk.operations.UpdateRTAConfig.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and
+     * any
+     * earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+     * 
+     * <p>Requires an existing configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @return The call builder
+     */
+    public CreateRTASigningSecretRequestBuilder createRTASigningSecret() {
+        return new CreateRTASigningSecretRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and
+     * any
+     * earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+     * 
+     * <p>Requires an existing configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateRTASigningSecretResponse createRTASigningSecret(String accountID) {
+        return createRTASigningSecret(accountID, Optional.empty());
+    }
+
+    /**
+     * Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and
+     * any
+     * earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+     * 
+     * <p>Requires an existing configuration.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateRTASigningSecretResponse createRTASigningSecret(String accountID, Optional<Options> options) {
+        CreateRTASigningSecretRequest request =
+            CreateRTASigningSecretRequest
+                .builder()
+                .accountID(accountID)
+                .build();
+        RequestOperation<CreateRTASigningSecretRequest, CreateRTASigningSecretResponse> operation
+              = new CreateRTASigningSecret.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * List the account's signing secrets. Secret values are not returned.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @return The call builder
+     */
+    public ListRTASigningSecretsRequestBuilder listRTASigningSecrets() {
+        return new ListRTASigningSecretsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List the account's signing secrets. Secret values are not returned.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListRTASigningSecretsResponse listRTASigningSecrets(String accountID) {
+        return listRTASigningSecrets(accountID, Optional.empty());
+    }
+
+    /**
+     * List the account's signing secrets. Secret values are not returned.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListRTASigningSecretsResponse listRTASigningSecrets(String accountID, Optional<Options> options) {
+        ListRTASigningSecretsRequest request =
+            ListRTASigningSecretsRequest
+                .builder()
+                .accountID(accountID)
+                .build();
+        RequestOperation<ListRTASigningSecretsRequest, ListRTASigningSecretsResponse> operation
+              = new ListRTASigningSecrets.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing
+     * with it.
+     * 
+     * <p>If you do not retire it, Moov retires it when you generate the next secret.
+     * 
+     * <p>You cannot retire the primary secret. Generate a new one instead.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @return The call builder
+     */
+    public RetireRTASigningSecretRequestBuilder retireRTASigningSecret() {
+        return new RetireRTASigningSecretRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing
+     * with it.
+     * 
+     * <p>If you do not retire it, Moov retires it when you generate the next secret.
+     * 
+     * <p>You cannot retire the primary secret. Generate a new one instead.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param signingSecretID 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public RetireRTASigningSecretResponse retireRTASigningSecret(String accountID, String signingSecretID) {
+        return retireRTASigningSecret(accountID, signingSecretID, Optional.empty());
+    }
+
+    /**
+     * Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing
+     * with it.
+     * 
+     * <p>If you do not retire it, Moov retires it when you generate the next secret.
+     * 
+     * <p>You cannot retire the primary secret. Generate a new one instead.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param signingSecretID 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public RetireRTASigningSecretResponse retireRTASigningSecret(
+            String accountID, String signingSecretID,
+            Optional<Options> options) {
+        RetireRTASigningSecretRequest request =
+            RetireRTASigningSecretRequest
+                .builder()
+                .accountID(accountID)
+                .signingSecretID(signingSecretID)
+                .build();
+        RequestOperation<RetireRTASigningSecretRequest, RetireRTASigningSecretResponse> operation
+              = new RetireRTASigningSecret.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
     }
 
     /**

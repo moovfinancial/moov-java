@@ -18,7 +18,7 @@ import java.util.Optional;
  * CreateTransferSource
  * 
  * <p>Where funds for a transfer originate. For the source, you must include exactly one of
- * `paymentMethodID`, `paymentToken`, or `transferID`.
+ * `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
  */
 public class CreateTransferSource {
     /**
@@ -30,15 +30,25 @@ public class CreateTransferSource {
     @JsonProperty("transferID")
     private Optional<String> transferID;
 
+    /**
+     * A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+     * As with `transferID`, the new transfer executes when the capture completes and is canceled if the
+     * capture fails.
+     * Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer
+     * with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer
+     * with `captureID` returns a `422`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("captureID")
+    private Optional<String> captureID;
+
 
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("paymentMethodID")
     private Optional<String> paymentMethodID;
 
     /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("paymentToken")
@@ -47,18 +57,22 @@ public class CreateTransferSource {
     @JsonCreator
     public CreateTransferSource(
             @JsonProperty("transferID") Optional<String> transferID,
+            @JsonProperty("captureID") Optional<String> captureID,
             @JsonProperty("paymentMethodID") Optional<String> paymentMethodID,
             @JsonProperty("paymentToken") Optional<? extends CreateTransferPaymentToken> paymentToken) {
         Utils.checkNotNull(transferID, "transferID");
+        Utils.checkNotNull(captureID, "captureID");
         Utils.checkNotNull(paymentMethodID, "paymentMethodID");
         Utils.checkNotNull(paymentToken, "paymentToken");
         this.transferID = transferID;
+        this.captureID = captureID;
         this.paymentMethodID = paymentMethodID;
         this.paymentToken = paymentToken;
     }
     
     public CreateTransferSource() {
-        this(Optional.empty(), Optional.empty(), Optional.empty());
+        this(Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -71,15 +85,26 @@ public class CreateTransferSource {
         return transferID;
     }
 
+    /**
+     * A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+     * As with `transferID`, the new transfer executes when the capture completes and is canceled if the
+     * capture fails.
+     * Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer
+     * with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer
+     * with `captureID` returns a `422`.
+     */
+    @JsonIgnore
+    public Optional<String> captureID() {
+        return captureID;
+    }
+
     @JsonIgnore
     public Optional<String> paymentMethodID() {
         return paymentMethodID;
     }
 
     /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -115,6 +140,35 @@ public class CreateTransferSource {
         return this;
     }
 
+    /**
+     * A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+     * As with `transferID`, the new transfer executes when the capture completes and is canceled if the
+     * capture fails.
+     * Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer
+     * with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer
+     * with `captureID` returns a `422`.
+     */
+    public CreateTransferSource withCaptureID(String captureID) {
+        Utils.checkNotNull(captureID, "captureID");
+        this.captureID = Optional.ofNullable(captureID);
+        return this;
+    }
+
+
+    /**
+     * A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+     * As with `transferID`, the new transfer executes when the capture completes and is canceled if the
+     * capture fails.
+     * Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer
+     * with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer
+     * with `captureID` returns a `422`.
+     */
+    public CreateTransferSource withCaptureID(Optional<String> captureID) {
+        Utils.checkNotNull(captureID, "captureID");
+        this.captureID = captureID;
+        return this;
+    }
+
     public CreateTransferSource withPaymentMethodID(String paymentMethodID) {
         Utils.checkNotNull(paymentMethodID, "paymentMethodID");
         this.paymentMethodID = Optional.ofNullable(paymentMethodID);
@@ -129,9 +183,7 @@ public class CreateTransferSource {
     }
 
     /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
      */
     public CreateTransferSource withPaymentToken(CreateTransferPaymentToken paymentToken) {
         Utils.checkNotNull(paymentToken, "paymentToken");
@@ -141,9 +193,7 @@ public class CreateTransferSource {
 
 
     /**
-     * A single-use payment token to use as the transfer's source.
-     * 
-     * <p>The payment is authorized when the transfer is created.
+     * A single-use token that can be used to fund a transfer instead of a saved payment method.
      */
     public CreateTransferSource withPaymentToken(Optional<? extends CreateTransferPaymentToken> paymentToken) {
         Utils.checkNotNull(paymentToken, "paymentToken");
@@ -162,6 +212,7 @@ public class CreateTransferSource {
         CreateTransferSource other = (CreateTransferSource) o;
         return 
             Utils.enhancedDeepEquals(this.transferID, other.transferID) &&
+            Utils.enhancedDeepEquals(this.captureID, other.captureID) &&
             Utils.enhancedDeepEquals(this.paymentMethodID, other.paymentMethodID) &&
             Utils.enhancedDeepEquals(this.paymentToken, other.paymentToken);
     }
@@ -169,13 +220,15 @@ public class CreateTransferSource {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            transferID, paymentMethodID, paymentToken);
+            transferID, captureID, paymentMethodID,
+            paymentToken);
     }
     
     @Override
     public String toString() {
         return Utils.toString(CreateTransferSource.class,
                 "transferID", transferID,
+                "captureID", captureID,
                 "paymentMethodID", paymentMethodID,
                 "paymentToken", paymentToken);
     }
@@ -184,6 +237,8 @@ public class CreateTransferSource {
     public final static class Builder {
 
         private Optional<String> transferID = Optional.empty();
+
+        private Optional<String> captureID = Optional.empty();
 
         private Optional<String> paymentMethodID = Optional.empty();
 
@@ -217,6 +272,35 @@ public class CreateTransferSource {
         }
 
 
+        /**
+         * A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+         * As with `transferID`, the new transfer executes when the capture completes and is canceled if the
+         * capture fails.
+         * Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer
+         * with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer
+         * with `captureID` returns a `422`.
+         */
+        public Builder captureID(String captureID) {
+            Utils.checkNotNull(captureID, "captureID");
+            this.captureID = Optional.ofNullable(captureID);
+            return this;
+        }
+
+        /**
+         * A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+         * As with `transferID`, the new transfer executes when the capture completes and is canceled if the
+         * capture fails.
+         * Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer
+         * with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer
+         * with `captureID` returns a `422`.
+         */
+        public Builder captureID(Optional<String> captureID) {
+            Utils.checkNotNull(captureID, "captureID");
+            this.captureID = captureID;
+            return this;
+        }
+
+
         public Builder paymentMethodID(String paymentMethodID) {
             Utils.checkNotNull(paymentMethodID, "paymentMethodID");
             this.paymentMethodID = Optional.ofNullable(paymentMethodID);
@@ -231,9 +315,7 @@ public class CreateTransferSource {
 
 
         /**
-         * A single-use payment token to use as the transfer's source.
-         * 
-         * <p>The payment is authorized when the transfer is created.
+         * A single-use token that can be used to fund a transfer instead of a saved payment method.
          */
         public Builder paymentToken(CreateTransferPaymentToken paymentToken) {
             Utils.checkNotNull(paymentToken, "paymentToken");
@@ -242,9 +324,7 @@ public class CreateTransferSource {
         }
 
         /**
-         * A single-use payment token to use as the transfer's source.
-         * 
-         * <p>The payment is authorized when the transfer is created.
+         * A single-use token that can be used to fund a transfer instead of a saved payment method.
          */
         public Builder paymentToken(Optional<? extends CreateTransferPaymentToken> paymentToken) {
             Utils.checkNotNull(paymentToken, "paymentToken");
@@ -255,7 +335,8 @@ public class CreateTransferSource {
         public CreateTransferSource build() {
 
             return new CreateTransferSource(
-                transferID, paymentMethodID, paymentToken);
+                transferID, captureID, paymentMethodID,
+                paymentToken);
         }
 
     }

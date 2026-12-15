@@ -44,7 +44,12 @@ public class CreateSweepConfig {
     @JsonProperty("statementDescriptor")
     private Optional<String> statementDescriptor;
 
-
+    /**
+     * A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money
+     * is pulled in.
+     * 
+     * <p>If there is excess money above the minimumBalance, the amount is pushed out.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("minimumBalance")
     private Optional<String> minimumBalance;
@@ -126,6 +131,12 @@ public class CreateSweepConfig {
         return statementDescriptor;
     }
 
+    /**
+     * A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money
+     * is pulled in.
+     * 
+     * <p>If there is excess money above the minimumBalance, the amount is pushed out.
+     */
     @JsonIgnore
     public Optional<String> minimumBalance() {
         return minimumBalance;
@@ -196,6 +207,12 @@ public class CreateSweepConfig {
         return this;
     }
 
+    /**
+     * A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money
+     * is pulled in.
+     * 
+     * <p>If there is excess money above the minimumBalance, the amount is pushed out.
+     */
     public CreateSweepConfig withMinimumBalance(String minimumBalance) {
         Utils.checkNotNull(minimumBalance, "minimumBalance");
         this.minimumBalance = Optional.ofNullable(minimumBalance);
@@ -203,6 +220,12 @@ public class CreateSweepConfig {
     }
 
 
+    /**
+     * A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money
+     * is pulled in.
+     * 
+     * <p>If there is excess money above the minimumBalance, the amount is pushed out.
+     */
     public CreateSweepConfig withMinimumBalance(Optional<String> minimumBalance) {
         Utils.checkNotNull(minimumBalance, "minimumBalance");
         this.minimumBalance = minimumBalance;
@@ -344,12 +367,24 @@ public class CreateSweepConfig {
         }
 
 
+        /**
+         * A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money
+         * is pulled in.
+         * 
+         * <p>If there is excess money above the minimumBalance, the amount is pushed out.
+         */
         public Builder minimumBalance(String minimumBalance) {
             Utils.checkNotNull(minimumBalance, "minimumBalance");
             this.minimumBalance = Optional.ofNullable(minimumBalance);
             return this;
         }
 
+        /**
+         * A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money
+         * is pulled in.
+         * 
+         * <p>If there is excess money above the minimumBalance, the amount is pushed out.
+         */
         public Builder minimumBalance(Optional<String> minimumBalance) {
             Utils.checkNotNull(minimumBalance, "minimumBalance");
             this.minimumBalance = minimumBalance;

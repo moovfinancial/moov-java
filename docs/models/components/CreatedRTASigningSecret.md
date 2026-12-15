@@ -1,0 +1,14 @@
+# CreatedRTASigningSecret
+
+A new signing secret, including its value. Moov returns the value only once when it is first created.
+
+
+## Fields
+
+| Field                                                                                     | Type                                                                                      | Required                                                                                  | Description                                                                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `signingSecretID`                                                                         | *String*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
+| `status`                                                                                  | [RTASigningSecretStatus](../../models/components/RTASigningSecretStatus.md)               | :heavy_check_mark:                                                                        | Where a signing secret is in its rotation.                                                |
+| `createdOn`                                                                               | [OffsetDateTime](https://docs.oracle.com/javase/8/docs/api/java/time/OffsetDateTime.html) | :heavy_check_mark:                                                                        | N/A                                                                                       |
+| `retiredOn`                                                                               | [OffsetDateTime](https://docs.oracle.com/javase/8/docs/api/java/time/OffsetDateTime.html) | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| `secret`                                                                                  | *String*                                                                                  | :heavy_check_mark:                                                                        | The secret value. Store it securely. Moov does not return it again.                       |

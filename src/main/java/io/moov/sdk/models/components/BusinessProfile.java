@@ -74,12 +74,20 @@ public class BusinessProfile {
     @JsonProperty("taxIDProvided")
     private Optional<Boolean> taxIDProvided;
 
-
+    /**
+     * Add representatives with the [add a representative
+     * endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("representatives")
     private Optional<? extends List<Representative>> representatives;
 
-
+    /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
+     * 
+     * <p>Once all representatives have been added, update `profile.business.ownersProvided` with the [update
+     * an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
+     */
     @JsonProperty("ownersProvided")
     private boolean ownersProvided;
 
@@ -220,12 +228,22 @@ public class BusinessProfile {
         return taxIDProvided;
     }
 
+    /**
+     * Add representatives with the [add a representative
+     * endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<List<Representative>> representatives() {
         return (Optional<List<Representative>>) representatives;
     }
 
+    /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
+     * 
+     * <p>Once all representatives have been added, update `profile.business.ownersProvided` with the [update
+     * an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
+     */
     @JsonIgnore
     public boolean ownersProvided() {
         return ownersProvided;
@@ -392,6 +410,10 @@ public class BusinessProfile {
         return this;
     }
 
+    /**
+     * Add representatives with the [add a representative
+     * endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
+     */
     public BusinessProfile withRepresentatives(List<Representative> representatives) {
         Utils.checkNotNull(representatives, "representatives");
         this.representatives = Optional.ofNullable(representatives);
@@ -399,12 +421,22 @@ public class BusinessProfile {
     }
 
 
+    /**
+     * Add representatives with the [add a representative
+     * endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
+     */
     public BusinessProfile withRepresentatives(Optional<? extends List<Representative>> representatives) {
         Utils.checkNotNull(representatives, "representatives");
         this.representatives = representatives;
         return this;
     }
 
+    /**
+     * Whether individuals who own 25% or more of the business have been identified within representatives.
+     * 
+     * <p>Once all representatives have been added, update `profile.business.ownersProvided` with the [update
+     * an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
+     */
     public BusinessProfile withOwnersProvided(boolean ownersProvided) {
         Utils.checkNotNull(ownersProvided, "ownersProvided");
         this.ownersProvided = ownersProvided;
@@ -689,12 +721,20 @@ public class BusinessProfile {
         }
 
 
+        /**
+         * Add representatives with the [add a representative
+         * endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
+         */
         public Builder representatives(List<Representative> representatives) {
             Utils.checkNotNull(representatives, "representatives");
             this.representatives = Optional.ofNullable(representatives);
             return this;
         }
 
+        /**
+         * Add representatives with the [add a representative
+         * endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/).
+         */
         public Builder representatives(Optional<? extends List<Representative>> representatives) {
             Utils.checkNotNull(representatives, "representatives");
             this.representatives = representatives;
@@ -702,6 +742,12 @@ public class BusinessProfile {
         }
 
 
+        /**
+         * Whether individuals who own 25% or more of the business have been identified within representatives.
+         * 
+         * <p>Once all representatives have been added, update `profile.business.ownersProvided` with the [update
+         * an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
+         */
         public Builder ownersProvided(boolean ownersProvided) {
             Utils.checkNotNull(ownersProvided, "ownersProvided");
             this.ownersProvided = ownersProvided;

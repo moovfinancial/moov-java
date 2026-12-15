@@ -1,0 +1,15 @@
+# RTAConfigError
+
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `notificationsEnabled`                                                     | *Optional\<String>*                                                        | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `notificationURL`                                                          | *Optional\<String>*                                                        | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `serverCAPEM`                                                              | *Optional\<String>*                                                        | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `decisionsEnabled`                                                         | *Optional\<String>*                                                        | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `decisionURL`                                                              | *Optional\<String>*                                                        | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `responseDeadlineMs`                                                       | *Optional\<String>*                                                        | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `fallback`                                                                 | [Optional\<RTAFallbackError>](../../models/components/RTAFallbackError.md) | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `ledgerType`                                                               | *Optional\<String>*                                                        | :heavy_minus_sign:                                                         | N/A                                                                        |

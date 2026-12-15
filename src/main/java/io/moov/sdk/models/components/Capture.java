@@ -94,6 +94,13 @@ public class Capture {
     @JsonProperty("failureCode")
     private Optional<? extends CardTransactionFailureCode> failureCode;
 
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("failureDescription")
+    private Optional<String> failureDescription;
+
     @JsonCreator
     public Capture(
             @JsonProperty("captureID") String captureID,
@@ -107,7 +114,8 @@ public class Capture {
             @JsonProperty("lineItems") Optional<? extends TransferLineItems> lineItems,
             @JsonProperty("amountDetails") Optional<? extends TransferAmountDetails> amountDetails,
             @JsonProperty("facilitatorFeeAmount") Optional<? extends AmountDecimal> facilitatorFeeAmount,
-            @JsonProperty("failureCode") Optional<? extends CardTransactionFailureCode> failureCode) {
+            @JsonProperty("failureCode") Optional<? extends CardTransactionFailureCode> failureCode,
+            @JsonProperty("failureDescription") Optional<String> failureDescription) {
         Utils.checkNotNull(captureID, "captureID");
         Utils.checkNotNull(amount, "amount");
         Utils.checkNotNull(isFinal, "isFinal");
@@ -120,6 +128,7 @@ public class Capture {
         Utils.checkNotNull(amountDetails, "amountDetails");
         Utils.checkNotNull(facilitatorFeeAmount, "facilitatorFeeAmount");
         Utils.checkNotNull(failureCode, "failureCode");
+        Utils.checkNotNull(failureDescription, "failureDescription");
         this.captureID = captureID;
         this.amount = amount;
         this.isFinal = isFinal;
@@ -132,6 +141,7 @@ public class Capture {
         this.amountDetails = amountDetails;
         this.facilitatorFeeAmount = facilitatorFeeAmount;
         this.failureCode = failureCode;
+        this.failureDescription = failureDescription;
     }
     
     public Capture(
@@ -143,7 +153,8 @@ public class Capture {
         this(captureID, amount, isFinal,
             status, createdOn, Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -232,6 +243,14 @@ public class Capture {
     @JsonIgnore
     public Optional<CardTransactionFailureCode> failureCode() {
         return (Optional<CardTransactionFailureCode>) failureCode;
+    }
+
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    @JsonIgnore
+    public Optional<String> failureDescription() {
+        return failureDescription;
     }
 
     public static Builder builder() {
@@ -400,6 +419,25 @@ public class Capture {
         return this;
     }
 
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    public Capture withFailureDescription(String failureDescription) {
+        Utils.checkNotNull(failureDescription, "failureDescription");
+        this.failureDescription = Optional.ofNullable(failureDescription);
+        return this;
+    }
+
+
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    public Capture withFailureDescription(Optional<String> failureDescription) {
+        Utils.checkNotNull(failureDescription, "failureDescription");
+        this.failureDescription = failureDescription;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -421,7 +459,8 @@ public class Capture {
             Utils.enhancedDeepEquals(this.lineItems, other.lineItems) &&
             Utils.enhancedDeepEquals(this.amountDetails, other.amountDetails) &&
             Utils.enhancedDeepEquals(this.facilitatorFeeAmount, other.facilitatorFeeAmount) &&
-            Utils.enhancedDeepEquals(this.failureCode, other.failureCode);
+            Utils.enhancedDeepEquals(this.failureCode, other.failureCode) &&
+            Utils.enhancedDeepEquals(this.failureDescription, other.failureDescription);
     }
     
     @Override
@@ -430,7 +469,8 @@ public class Capture {
             captureID, amount, isFinal,
             status, createdOn, description,
             metadata, foreignID, lineItems,
-            amountDetails, facilitatorFeeAmount, failureCode);
+            amountDetails, facilitatorFeeAmount, failureCode,
+            failureDescription);
     }
     
     @Override
@@ -447,7 +487,8 @@ public class Capture {
                 "lineItems", lineItems,
                 "amountDetails", amountDetails,
                 "facilitatorFeeAmount", facilitatorFeeAmount,
-                "failureCode", failureCode);
+                "failureCode", failureCode,
+                "failureDescription", failureDescription);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -476,6 +517,8 @@ public class Capture {
         private Optional<? extends AmountDecimal> facilitatorFeeAmount = Optional.empty();
 
         private Optional<? extends CardTransactionFailureCode> failureCode = Optional.empty();
+
+        private Optional<String> failureDescription = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -647,13 +690,33 @@ public class Capture {
             return this;
         }
 
+
+        /**
+         * A user-friendly description about the failure. Present only if failureCode is set.
+         */
+        public Builder failureDescription(String failureDescription) {
+            Utils.checkNotNull(failureDescription, "failureDescription");
+            this.failureDescription = Optional.ofNullable(failureDescription);
+            return this;
+        }
+
+        /**
+         * A user-friendly description about the failure. Present only if failureCode is set.
+         */
+        public Builder failureDescription(Optional<String> failureDescription) {
+            Utils.checkNotNull(failureDescription, "failureDescription");
+            this.failureDescription = failureDescription;
+            return this;
+        }
+
         public Capture build() {
 
             return new Capture(
                 captureID, amount, isFinal,
                 status, createdOn, description,
                 metadata, foreignID, lineItems,
-                amountDetails, facilitatorFeeAmount, failureCode);
+                amountDetails, facilitatorFeeAmount, failureCode,
+                failureDescription);
         }
 
     }

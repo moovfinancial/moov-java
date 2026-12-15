@@ -50,7 +50,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'io.moov:sdk:27.1.0-dev.1'
+implementation 'io.moov:sdk:27.1.0-dev.2'
 ```
 
 Maven:
@@ -58,7 +58,7 @@ Maven:
 <dependency>
     <groupId>io.moov</groupId>
     <artifactId>sdk</artifactId>
-    <version>27.1.0-dev.1</version>
+    <version>27.1.0-dev.2</version>
 </dependency>
 ```
 

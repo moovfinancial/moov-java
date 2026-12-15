@@ -39,6 +39,13 @@ public class CardPaymentTransferProcessingDetails {
     private Optional<? extends CardTransactionFailureCode> failureCode;
 
     /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("failureDescription")
+    private Optional<String> failureDescription;
+
+    /**
      * The retrieval reference number assigned by the card network to the card payment.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -51,22 +58,25 @@ public class CardPaymentTransferProcessingDetails {
             @JsonProperty("authorizationCode") Optional<String> authorizationCode,
             @JsonProperty("networkTransactionID") Optional<String> networkTransactionID,
             @JsonProperty("failureCode") Optional<? extends CardTransactionFailureCode> failureCode,
+            @JsonProperty("failureDescription") Optional<String> failureDescription,
             @JsonProperty("retrievalReferenceNumber") Optional<String> retrievalReferenceNumber) {
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(authorizationCode, "authorizationCode");
         Utils.checkNotNull(networkTransactionID, "networkTransactionID");
         Utils.checkNotNull(failureCode, "failureCode");
+        Utils.checkNotNull(failureDescription, "failureDescription");
         Utils.checkNotNull(retrievalReferenceNumber, "retrievalReferenceNumber");
         this.status = status;
         this.authorizationCode = authorizationCode;
         this.networkTransactionID = networkTransactionID;
         this.failureCode = failureCode;
+        this.failureDescription = failureDescription;
         this.retrievalReferenceNumber = retrievalReferenceNumber;
     }
     
     public CardPaymentTransferProcessingDetails() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -92,6 +102,14 @@ public class CardPaymentTransferProcessingDetails {
     @JsonIgnore
     public Optional<CardTransactionFailureCode> failureCode() {
         return (Optional<CardTransactionFailureCode>) failureCode;
+    }
+
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    @JsonIgnore
+    public Optional<String> failureDescription() {
+        return failureDescription;
     }
 
     /**
@@ -166,6 +184,25 @@ public class CardPaymentTransferProcessingDetails {
     }
 
     /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    public CardPaymentTransferProcessingDetails withFailureDescription(String failureDescription) {
+        Utils.checkNotNull(failureDescription, "failureDescription");
+        this.failureDescription = Optional.ofNullable(failureDescription);
+        return this;
+    }
+
+
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    public CardPaymentTransferProcessingDetails withFailureDescription(Optional<String> failureDescription) {
+        Utils.checkNotNull(failureDescription, "failureDescription");
+        this.failureDescription = failureDescription;
+        return this;
+    }
+
+    /**
      * The retrieval reference number assigned by the card network to the card payment.
      */
     public CardPaymentTransferProcessingDetails withRetrievalReferenceNumber(String retrievalReferenceNumber) {
@@ -198,6 +235,7 @@ public class CardPaymentTransferProcessingDetails {
             Utils.enhancedDeepEquals(this.authorizationCode, other.authorizationCode) &&
             Utils.enhancedDeepEquals(this.networkTransactionID, other.networkTransactionID) &&
             Utils.enhancedDeepEquals(this.failureCode, other.failureCode) &&
+            Utils.enhancedDeepEquals(this.failureDescription, other.failureDescription) &&
             Utils.enhancedDeepEquals(this.retrievalReferenceNumber, other.retrievalReferenceNumber);
     }
     
@@ -205,7 +243,7 @@ public class CardPaymentTransferProcessingDetails {
     public int hashCode() {
         return Utils.enhancedHash(
             status, authorizationCode, networkTransactionID,
-            failureCode, retrievalReferenceNumber);
+            failureCode, failureDescription, retrievalReferenceNumber);
     }
     
     @Override
@@ -215,6 +253,7 @@ public class CardPaymentTransferProcessingDetails {
                 "authorizationCode", authorizationCode,
                 "networkTransactionID", networkTransactionID,
                 "failureCode", failureCode,
+                "failureDescription", failureDescription,
                 "retrievalReferenceNumber", retrievalReferenceNumber);
     }
 
@@ -228,6 +267,8 @@ public class CardPaymentTransferProcessingDetails {
         private Optional<String> networkTransactionID = Optional.empty();
 
         private Optional<? extends CardTransactionFailureCode> failureCode = Optional.empty();
+
+        private Optional<String> failureDescription = Optional.empty();
 
         private Optional<String> retrievalReferenceNumber = Optional.empty();
 
@@ -295,6 +336,25 @@ public class CardPaymentTransferProcessingDetails {
 
 
         /**
+         * A user-friendly description about the failure. Present only if failureCode is set.
+         */
+        public Builder failureDescription(String failureDescription) {
+            Utils.checkNotNull(failureDescription, "failureDescription");
+            this.failureDescription = Optional.ofNullable(failureDescription);
+            return this;
+        }
+
+        /**
+         * A user-friendly description about the failure. Present only if failureCode is set.
+         */
+        public Builder failureDescription(Optional<String> failureDescription) {
+            Utils.checkNotNull(failureDescription, "failureDescription");
+            this.failureDescription = failureDescription;
+            return this;
+        }
+
+
+        /**
          * The retrieval reference number assigned by the card network to the card payment.
          */
         public Builder retrievalReferenceNumber(String retrievalReferenceNumber) {
@@ -316,7 +376,7 @@ public class CardPaymentTransferProcessingDetails {
 
             return new CardPaymentTransferProcessingDetails(
                 status, authorizationCode, networkTransactionID,
-                failureCode, retrievalReferenceNumber);
+                failureCode, failureDescription, retrievalReferenceNumber);
         }
 
     }

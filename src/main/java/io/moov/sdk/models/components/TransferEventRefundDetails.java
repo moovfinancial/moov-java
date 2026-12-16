@@ -40,27 +40,37 @@ public class TransferEventRefundDetails {
     @JsonProperty("failureCode")
     private Optional<? extends CardTransactionFailureCode> failureCode;
 
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("failureDescription")
+    private Optional<String> failureDescription;
+
     @JsonCreator
     public TransferEventRefundDetails(
             @JsonProperty("refundID") String refundID,
             @JsonProperty("captureID") Optional<String> captureID,
             @JsonProperty("status") RefundStatus status,
-            @JsonProperty("failureCode") Optional<? extends CardTransactionFailureCode> failureCode) {
+            @JsonProperty("failureCode") Optional<? extends CardTransactionFailureCode> failureCode,
+            @JsonProperty("failureDescription") Optional<String> failureDescription) {
         Utils.checkNotNull(refundID, "refundID");
         Utils.checkNotNull(captureID, "captureID");
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(failureCode, "failureCode");
+        Utils.checkNotNull(failureDescription, "failureDescription");
         this.refundID = refundID;
         this.captureID = captureID;
         this.status = status;
         this.failureCode = failureCode;
+        this.failureDescription = failureDescription;
     }
     
     public TransferEventRefundDetails(
             String refundID,
             RefundStatus status) {
         this(refundID, Optional.empty(), status,
-            Optional.empty());
+            Optional.empty(), Optional.empty());
     }
 
     /**
@@ -90,6 +100,14 @@ public class TransferEventRefundDetails {
     @JsonIgnore
     public Optional<CardTransactionFailureCode> failureCode() {
         return (Optional<CardTransactionFailureCode>) failureCode;
+    }
+
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    @JsonIgnore
+    public Optional<String> failureDescription() {
+        return failureDescription;
     }
 
     public static Builder builder() {
@@ -147,6 +165,25 @@ public class TransferEventRefundDetails {
         return this;
     }
 
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    public TransferEventRefundDetails withFailureDescription(String failureDescription) {
+        Utils.checkNotNull(failureDescription, "failureDescription");
+        this.failureDescription = Optional.ofNullable(failureDescription);
+        return this;
+    }
+
+
+    /**
+     * A user-friendly description about the failure. Present only if failureCode is set.
+     */
+    public TransferEventRefundDetails withFailureDescription(Optional<String> failureDescription) {
+        Utils.checkNotNull(failureDescription, "failureDescription");
+        this.failureDescription = failureDescription;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -160,14 +197,15 @@ public class TransferEventRefundDetails {
             Utils.enhancedDeepEquals(this.refundID, other.refundID) &&
             Utils.enhancedDeepEquals(this.captureID, other.captureID) &&
             Utils.enhancedDeepEquals(this.status, other.status) &&
-            Utils.enhancedDeepEquals(this.failureCode, other.failureCode);
+            Utils.enhancedDeepEquals(this.failureCode, other.failureCode) &&
+            Utils.enhancedDeepEquals(this.failureDescription, other.failureDescription);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             refundID, captureID, status,
-            failureCode);
+            failureCode, failureDescription);
     }
     
     @Override
@@ -176,7 +214,8 @@ public class TransferEventRefundDetails {
                 "refundID", refundID,
                 "captureID", captureID,
                 "status", status,
-                "failureCode", failureCode);
+                "failureCode", failureCode,
+                "failureDescription", failureDescription);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -189,6 +228,8 @@ public class TransferEventRefundDetails {
         private RefundStatus status;
 
         private Optional<? extends CardTransactionFailureCode> failureCode = Optional.empty();
+
+        private Optional<String> failureDescription = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -246,11 +287,30 @@ public class TransferEventRefundDetails {
             return this;
         }
 
+
+        /**
+         * A user-friendly description about the failure. Present only if failureCode is set.
+         */
+        public Builder failureDescription(String failureDescription) {
+            Utils.checkNotNull(failureDescription, "failureDescription");
+            this.failureDescription = Optional.ofNullable(failureDescription);
+            return this;
+        }
+
+        /**
+         * A user-friendly description about the failure. Present only if failureCode is set.
+         */
+        public Builder failureDescription(Optional<String> failureDescription) {
+            Utils.checkNotNull(failureDescription, "failureDescription");
+            this.failureDescription = failureDescription;
+            return this;
+        }
+
         public TransferEventRefundDetails build() {
 
             return new TransferEventRefundDetails(
                 refundID, captureID, status,
-                failureCode);
+                failureCode, failureDescription);
         }
 
     }

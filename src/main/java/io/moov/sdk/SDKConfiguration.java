@@ -17,7 +17,7 @@ public class SDKConfiguration {
 
     private static final String LANGUAGE = "java";
     public static final String OPENAPI_DOC_VERSION = "dev";
-    public static final String SDK_VERSION = "0.0.0-dev.35";
+    public static final String SDK_VERSION = "0.0.0-dev.36";
     public static final String GEN_VERSION = "2.973.3";
     private static final String BASE_PACKAGE = "io.moov.sdk";
     public static final String USER_AGENT = 

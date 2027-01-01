@@ -14,7 +14,11 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * CreateBusinessProfile
+ * 
+ * <p>Note - Sole proprietors need to be onboarded as business accounts.
+ */
 public class CreateBusinessProfile {
     /**
      * The legal name under which the entity is registered.
@@ -36,7 +40,9 @@ public class CreateBusinessProfile {
     @JsonProperty("businessType")
     private Optional<? extends BusinessType> businessType;
 
-
+    /**
+     * Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("address")
     private Optional<? extends Address> address;
@@ -56,7 +62,9 @@ public class CreateBusinessProfile {
     @JsonProperty("website")
     private Optional<String> website;
 
-
+    /**
+     * A short description of the business.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("description")
     private Optional<String> description;
@@ -163,6 +171,9 @@ public class CreateBusinessProfile {
         return (Optional<BusinessType>) businessType;
     }
 
+    /**
+     * Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<Address> address() {
@@ -185,6 +196,9 @@ public class CreateBusinessProfile {
         return website;
     }
 
+    /**
+     * A short description of the business.
+     */
     @JsonIgnore
     public Optional<String> description() {
         return description;
@@ -277,6 +291,9 @@ public class CreateBusinessProfile {
         return this;
     }
 
+    /**
+     * Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
+     */
     public CreateBusinessProfile withAddress(Address address) {
         Utils.checkNotNull(address, "address");
         this.address = Optional.ofNullable(address);
@@ -284,6 +301,9 @@ public class CreateBusinessProfile {
     }
 
 
+    /**
+     * Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
+     */
     public CreateBusinessProfile withAddress(Optional<? extends Address> address) {
         Utils.checkNotNull(address, "address");
         this.address = address;
@@ -329,6 +349,9 @@ public class CreateBusinessProfile {
         return this;
     }
 
+    /**
+     * A short description of the business.
+     */
     public CreateBusinessProfile withDescription(String description) {
         Utils.checkNotNull(description, "description");
         this.description = Optional.ofNullable(description);
@@ -336,6 +359,9 @@ public class CreateBusinessProfile {
     }
 
 
+    /**
+     * A short description of the business.
+     */
     public CreateBusinessProfile withDescription(Optional<String> description) {
         Utils.checkNotNull(description, "description");
         this.description = description;
@@ -548,12 +574,18 @@ public class CreateBusinessProfile {
         }
 
 
+        /**
+         * Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
+         */
         public Builder address(Address address) {
             Utils.checkNotNull(address, "address");
             this.address = Optional.ofNullable(address);
             return this;
         }
 
+        /**
+         * Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent.
+         */
         public Builder address(Optional<? extends Address> address) {
             Utils.checkNotNull(address, "address");
             this.address = address;
@@ -600,12 +632,18 @@ public class CreateBusinessProfile {
         }
 
 
+        /**
+         * A short description of the business.
+         */
         public Builder description(String description) {
             Utils.checkNotNull(description, "description");
             this.description = Optional.ofNullable(description);
             return this;
         }
 
+        /**
+         * A short description of the business.
+         */
         public Builder description(Optional<String> description) {
             Utils.checkNotNull(description, "description");
             this.description = description;

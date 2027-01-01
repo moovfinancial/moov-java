@@ -43,9 +43,7 @@ public class FeePlan {
     @JsonProperty("cardAcquiringModel")
     private CardAcquiringModel cardAcquiringModel;
 
-    /**
-     * Additional usage-based fees for this plan.
-     */
+
     @JsonProperty("billableFees")
     private List<BillableFee> billableFees;
 
@@ -140,9 +138,6 @@ public class FeePlan {
         return cardAcquiringModel;
     }
 
-    /**
-     * Additional usage-based fees for this plan.
-     */
     @JsonIgnore
     public List<BillableFee> billableFees() {
         return billableFees;
@@ -222,9 +217,6 @@ public class FeePlan {
         return this;
     }
 
-    /**
-     * Additional usage-based fees for this plan.
-     */
     public FeePlan withBillableFees(List<BillableFee> billableFees) {
         Utils.checkNotNull(billableFees, "billableFees");
         this.billableFees = billableFees;
@@ -371,9 +363,6 @@ public class FeePlan {
         }
 
 
-        /**
-         * Additional usage-based fees for this plan.
-         */
         public Builder billableFees(List<BillableFee> billableFees) {
             Utils.checkNotNull(billableFees, "billableFees");
             this.billableFees = billableFees;

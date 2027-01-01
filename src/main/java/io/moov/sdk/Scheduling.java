@@ -141,8 +141,8 @@ public class Scheduling {
      * token](https://docs.moov.io/api/authentication/access-tokens/)
      * you'll need to specify the `/accounts/{accountID}/transfers.read` scope.
      * 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @param hydrate 
      * @param accountID 
      * @return The response from the API call
@@ -163,8 +163,8 @@ public class Scheduling {
      * token](https://docs.moov.io/api/authentication/access-tokens/)
      * you'll need to specify the `/accounts/{accountID}/transfers.read` scope.
      * 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @param hydrate 
      * @param accountID 
      * @param options additional options

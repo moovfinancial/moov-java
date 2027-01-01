@@ -14,19 +14,29 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * VolumeShareByCustomerType
+ * 
+ * <p>The percentage of transactions by customer type. The percentages should total 100.
+ */
 public class VolumeShareByCustomerType {
-
+    /**
+     * Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("business")
     private Optional<Integer> business;
 
-
+    /**
+     * Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("consumer")
     private Optional<Integer> consumer;
 
-
+    /**
+     * Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("p2p")
     private Optional<Integer> p2p;
@@ -48,16 +58,25 @@ public class VolumeShareByCustomerType {
         this(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
+     */
     @JsonIgnore
     public Optional<Integer> business() {
         return business;
     }
 
+    /**
+     * Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
+     */
     @JsonIgnore
     public Optional<Integer> consumer() {
         return consumer;
     }
 
+    /**
+     * Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
+     */
     @JsonIgnore
     public Optional<Integer> p2p() {
         return p2p;
@@ -68,6 +87,9 @@ public class VolumeShareByCustomerType {
     }
 
 
+    /**
+     * Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
+     */
     public VolumeShareByCustomerType withBusiness(int business) {
         Utils.checkNotNull(business, "business");
         this.business = Optional.ofNullable(business);
@@ -75,12 +97,18 @@ public class VolumeShareByCustomerType {
     }
 
 
+    /**
+     * Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
+     */
     public VolumeShareByCustomerType withBusiness(Optional<Integer> business) {
         Utils.checkNotNull(business, "business");
         this.business = business;
         return this;
     }
 
+    /**
+     * Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
+     */
     public VolumeShareByCustomerType withConsumer(int consumer) {
         Utils.checkNotNull(consumer, "consumer");
         this.consumer = Optional.ofNullable(consumer);
@@ -88,12 +116,18 @@ public class VolumeShareByCustomerType {
     }
 
 
+    /**
+     * Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
+     */
     public VolumeShareByCustomerType withConsumer(Optional<Integer> consumer) {
         Utils.checkNotNull(consumer, "consumer");
         this.consumer = consumer;
         return this;
     }
 
+    /**
+     * Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
+     */
     public VolumeShareByCustomerType withP2p(int p2p) {
         Utils.checkNotNull(p2p, "p2p");
         this.p2p = Optional.ofNullable(p2p);
@@ -101,6 +135,9 @@ public class VolumeShareByCustomerType {
     }
 
 
+    /**
+     * Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
+     */
     public VolumeShareByCustomerType withP2p(Optional<Integer> p2p) {
         Utils.checkNotNull(p2p, "p2p");
         this.p2p = p2p;
@@ -150,12 +187,18 @@ public class VolumeShareByCustomerType {
         }
 
 
+        /**
+         * Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
+         */
         public Builder business(int business) {
             Utils.checkNotNull(business, "business");
             this.business = Optional.ofNullable(business);
             return this;
         }
 
+        /**
+         * Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100.
+         */
         public Builder business(Optional<Integer> business) {
             Utils.checkNotNull(business, "business");
             this.business = business;
@@ -163,12 +206,18 @@ public class VolumeShareByCustomerType {
         }
 
 
+        /**
+         * Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
+         */
         public Builder consumer(int consumer) {
             Utils.checkNotNull(consumer, "consumer");
             this.consumer = Optional.ofNullable(consumer);
             return this;
         }
 
+        /**
+         * Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100.
+         */
         public Builder consumer(Optional<Integer> consumer) {
             Utils.checkNotNull(consumer, "consumer");
             this.consumer = consumer;
@@ -176,12 +225,18 @@ public class VolumeShareByCustomerType {
         }
 
 
+        /**
+         * Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
+         */
         public Builder p2p(int p2p) {
             Utils.checkNotNull(p2p, "p2p");
             this.p2p = Optional.ofNullable(p2p);
             return this;
         }
 
+        /**
+         * Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100.
+         */
         public Builder p2p(Optional<Integer> p2p) {
             Utils.checkNotNull(p2p, "p2p");
             this.p2p = p2p;

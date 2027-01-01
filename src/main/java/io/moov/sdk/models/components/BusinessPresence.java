@@ -18,6 +18,11 @@ import java.util.Optional;
  * without runtime errors. Instances are immutable singletons with reference equality.
  * Use {@code asEnum()} for switch expressions.
  */
+/**
+ * BusinessPresence
+ * 
+ * <p>How the business operates and interacts with its customers.
+ */
 public class BusinessPresence {
 
     public static final BusinessPresence COMMERCIAL_OFFICE = new BusinessPresence("commercial-office");

@@ -33,7 +33,10 @@ public class CreateAccount {
     @JsonProperty("metadata")
     private Optional<? extends Map<String, String>> metadata;
 
-
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("termsOfService")
     private Optional<? extends TermsOfServicePayload> termsOfService;
@@ -140,6 +143,10 @@ public class CreateAccount {
         return (Optional<Map<String, String>>) metadata;
     }
 
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<TermsOfServicePayload> termsOfService() {
@@ -235,6 +242,10 @@ public class CreateAccount {
         return this;
     }
 
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     public CreateAccount withTermsOfService(TermsOfServicePayload termsOfService) {
         Utils.checkNotNull(termsOfService, "termsOfService");
         this.termsOfService = Optional.ofNullable(termsOfService);
@@ -242,6 +253,10 @@ public class CreateAccount {
     }
 
 
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     public CreateAccount withTermsOfService(Optional<? extends TermsOfServicePayload> termsOfService) {
         Utils.checkNotNull(termsOfService, "termsOfService");
         this.termsOfService = termsOfService;
@@ -463,12 +478,20 @@ public class CreateAccount {
         }
 
 
+        /**
+         * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+         * collect-funds capabilities.
+         */
         public Builder termsOfService(TermsOfServicePayload termsOfService) {
             Utils.checkNotNull(termsOfService, "termsOfService");
             this.termsOfService = Optional.ofNullable(termsOfService);
             return this;
         }
 
+        /**
+         * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+         * collect-funds capabilities.
+         */
         public Builder termsOfService(Optional<? extends TermsOfServicePayload> termsOfService) {
             Utils.checkNotNull(termsOfService, "termsOfService");
             this.termsOfService = termsOfService;

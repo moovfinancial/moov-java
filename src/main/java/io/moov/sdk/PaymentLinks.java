@@ -148,8 +148,8 @@ public class PaymentLinks {
      * token](https://docs.moov.io/api/authentication/access-tokens/)
      * you'll need to specify the `/accounts/{accountID}/transfers.read` scope.
      * 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @param types A comma-separated list of payment link types to filter results.
      * @param accountID The merchant account ID.
      * @return The response from the API call
@@ -169,8 +169,8 @@ public class PaymentLinks {
      * token](https://docs.moov.io/api/authentication/access-tokens/)
      * you'll need to specify the `/accounts/{accountID}/transfers.read` scope.
      * 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @param types A comma-separated list of payment link types to filter results.
      * @param accountID The merchant account ID.
      * @param options additional options

@@ -22,17 +22,23 @@ import java.util.Optional;
  * <p>Describes underwriting values (in USD) used for card payment acceptance.
  */
 public class Underwriting {
-
+    /**
+     * The average transaction amount, in whole US dollars.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("averageTransactionSize")
     private Optional<Long> averageTransactionSize;
 
-
+    /**
+     * The largest single transaction amount, in whole US dollars.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("maxTransactionSize")
     private Optional<Long> maxTransactionSize;
 
-
+    /**
+     * The average total transaction volume per month, in whole US dollars.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("averageMonthlyTransactionVolume")
     private Optional<Long> averageMonthlyTransactionVolume;
@@ -46,27 +52,37 @@ public class Underwriting {
     @Deprecated
     private Optional<? extends UnderwritingStatus> status;
 
-
+    /**
+     * The percentage of transactions by customer type. Should total 100.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("volumeByCustomerType")
     private Optional<? extends VolumeByCustomerType> volumeByCustomerType;
 
-
+    /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("cardVolumeDistribution")
     private Optional<? extends CardVolumeDistribution> cardVolumeDistribution;
 
-
+    /**
+     * Details about how the business fulfills orders.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("fulfillment")
     private Optional<? extends FulfillmentDetails> fulfillment;
 
-
+    /**
+     * Where the business's customers are located.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("geographicReach")
     private Optional<? extends GeographicReach> geographicReach;
 
-
+    /**
+     * How the business operates and interacts with its customers.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("businessPresence")
     private Optional<? extends BusinessPresence> businessPresence;
@@ -76,22 +92,31 @@ public class Underwriting {
     @JsonProperty("pendingLitigation")
     private Optional<? extends PendingLitigation> pendingLitigation;
 
-
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("volumeShareByCustomerType")
     private Optional<? extends VolumeShareByCustomerType> volumeShareByCustomerType;
 
-
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("collectFunds")
     private Optional<? extends CollectFunds> collectFunds;
 
-
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("moneyTransfer")
     private Optional<? extends MoneyTransfer> moneyTransfer;
 
-
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("sendFunds")
     private Optional<? extends SendFunds> sendFunds;
@@ -150,16 +175,25 @@ public class Underwriting {
             Optional.empty(), Optional.empty());
     }
 
+    /**
+     * The average transaction amount, in whole US dollars.
+     */
     @JsonIgnore
     public Optional<Long> averageTransactionSize() {
         return averageTransactionSize;
     }
 
+    /**
+     * The largest single transaction amount, in whole US dollars.
+     */
     @JsonIgnore
     public Optional<Long> maxTransactionSize() {
         return maxTransactionSize;
     }
 
+    /**
+     * The average total transaction volume per month, in whole US dollars.
+     */
     @JsonIgnore
     public Optional<Long> averageMonthlyTransactionVolume() {
         return averageMonthlyTransactionVolume;
@@ -176,30 +210,45 @@ public class Underwriting {
         return (Optional<UnderwritingStatus>) status;
     }
 
+    /**
+     * The percentage of transactions by customer type. Should total 100.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<VolumeByCustomerType> volumeByCustomerType() {
         return (Optional<VolumeByCustomerType>) volumeByCustomerType;
     }
 
+    /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CardVolumeDistribution> cardVolumeDistribution() {
         return (Optional<CardVolumeDistribution>) cardVolumeDistribution;
     }
 
+    /**
+     * Details about how the business fulfills orders.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<FulfillmentDetails> fulfillment() {
         return (Optional<FulfillmentDetails>) fulfillment;
     }
 
+    /**
+     * Where the business's customers are located.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<GeographicReach> geographicReach() {
         return (Optional<GeographicReach>) geographicReach;
     }
 
+    /**
+     * How the business operates and interacts with its customers.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<BusinessPresence> businessPresence() {
@@ -212,24 +261,37 @@ public class Underwriting {
         return (Optional<PendingLitigation>) pendingLitigation;
     }
 
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<VolumeShareByCustomerType> volumeShareByCustomerType() {
         return (Optional<VolumeShareByCustomerType>) volumeShareByCustomerType;
     }
 
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CollectFunds> collectFunds() {
         return (Optional<CollectFunds>) collectFunds;
     }
 
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<MoneyTransfer> moneyTransfer() {
         return (Optional<MoneyTransfer>) moneyTransfer;
     }
 
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<SendFunds> sendFunds() {
@@ -241,6 +303,9 @@ public class Underwriting {
     }
 
 
+    /**
+     * The average transaction amount, in whole US dollars.
+     */
     public Underwriting withAverageTransactionSize(long averageTransactionSize) {
         Utils.checkNotNull(averageTransactionSize, "averageTransactionSize");
         this.averageTransactionSize = Optional.ofNullable(averageTransactionSize);
@@ -248,12 +313,18 @@ public class Underwriting {
     }
 
 
+    /**
+     * The average transaction amount, in whole US dollars.
+     */
     public Underwriting withAverageTransactionSize(Optional<Long> averageTransactionSize) {
         Utils.checkNotNull(averageTransactionSize, "averageTransactionSize");
         this.averageTransactionSize = averageTransactionSize;
         return this;
     }
 
+    /**
+     * The largest single transaction amount, in whole US dollars.
+     */
     public Underwriting withMaxTransactionSize(long maxTransactionSize) {
         Utils.checkNotNull(maxTransactionSize, "maxTransactionSize");
         this.maxTransactionSize = Optional.ofNullable(maxTransactionSize);
@@ -261,12 +332,18 @@ public class Underwriting {
     }
 
 
+    /**
+     * The largest single transaction amount, in whole US dollars.
+     */
     public Underwriting withMaxTransactionSize(Optional<Long> maxTransactionSize) {
         Utils.checkNotNull(maxTransactionSize, "maxTransactionSize");
         this.maxTransactionSize = maxTransactionSize;
         return this;
     }
 
+    /**
+     * The average total transaction volume per month, in whole US dollars.
+     */
     public Underwriting withAverageMonthlyTransactionVolume(long averageMonthlyTransactionVolume) {
         Utils.checkNotNull(averageMonthlyTransactionVolume, "averageMonthlyTransactionVolume");
         this.averageMonthlyTransactionVolume = Optional.ofNullable(averageMonthlyTransactionVolume);
@@ -274,6 +351,9 @@ public class Underwriting {
     }
 
 
+    /**
+     * The average total transaction volume per month, in whole US dollars.
+     */
     public Underwriting withAverageMonthlyTransactionVolume(Optional<Long> averageMonthlyTransactionVolume) {
         Utils.checkNotNull(averageMonthlyTransactionVolume, "averageMonthlyTransactionVolume");
         this.averageMonthlyTransactionVolume = averageMonthlyTransactionVolume;
@@ -303,6 +383,9 @@ public class Underwriting {
         return this;
     }
 
+    /**
+     * The percentage of transactions by customer type. Should total 100.
+     */
     public Underwriting withVolumeByCustomerType(VolumeByCustomerType volumeByCustomerType) {
         Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
         this.volumeByCustomerType = Optional.ofNullable(volumeByCustomerType);
@@ -310,12 +393,18 @@ public class Underwriting {
     }
 
 
+    /**
+     * The percentage of transactions by customer type. Should total 100.
+     */
     public Underwriting withVolumeByCustomerType(Optional<? extends VolumeByCustomerType> volumeByCustomerType) {
         Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
         this.volumeByCustomerType = volumeByCustomerType;
         return this;
     }
 
+    /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
+     */
     public Underwriting withCardVolumeDistribution(CardVolumeDistribution cardVolumeDistribution) {
         Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
         this.cardVolumeDistribution = Optional.ofNullable(cardVolumeDistribution);
@@ -323,12 +412,18 @@ public class Underwriting {
     }
 
 
+    /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
+     */
     public Underwriting withCardVolumeDistribution(Optional<? extends CardVolumeDistribution> cardVolumeDistribution) {
         Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
         this.cardVolumeDistribution = cardVolumeDistribution;
         return this;
     }
 
+    /**
+     * Details about how the business fulfills orders.
+     */
     public Underwriting withFulfillment(FulfillmentDetails fulfillment) {
         Utils.checkNotNull(fulfillment, "fulfillment");
         this.fulfillment = Optional.ofNullable(fulfillment);
@@ -336,12 +431,18 @@ public class Underwriting {
     }
 
 
+    /**
+     * Details about how the business fulfills orders.
+     */
     public Underwriting withFulfillment(Optional<? extends FulfillmentDetails> fulfillment) {
         Utils.checkNotNull(fulfillment, "fulfillment");
         this.fulfillment = fulfillment;
         return this;
     }
 
+    /**
+     * Where the business's customers are located.
+     */
     public Underwriting withGeographicReach(GeographicReach geographicReach) {
         Utils.checkNotNull(geographicReach, "geographicReach");
         this.geographicReach = Optional.ofNullable(geographicReach);
@@ -349,12 +450,18 @@ public class Underwriting {
     }
 
 
+    /**
+     * Where the business's customers are located.
+     */
     public Underwriting withGeographicReach(Optional<? extends GeographicReach> geographicReach) {
         Utils.checkNotNull(geographicReach, "geographicReach");
         this.geographicReach = geographicReach;
         return this;
     }
 
+    /**
+     * How the business operates and interacts with its customers.
+     */
     public Underwriting withBusinessPresence(BusinessPresence businessPresence) {
         Utils.checkNotNull(businessPresence, "businessPresence");
         this.businessPresence = Optional.ofNullable(businessPresence);
@@ -362,6 +469,9 @@ public class Underwriting {
     }
 
 
+    /**
+     * How the business operates and interacts with its customers.
+     */
     public Underwriting withBusinessPresence(Optional<? extends BusinessPresence> businessPresence) {
         Utils.checkNotNull(businessPresence, "businessPresence");
         this.businessPresence = businessPresence;
@@ -381,6 +491,9 @@ public class Underwriting {
         return this;
     }
 
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     public Underwriting withVolumeShareByCustomerType(VolumeShareByCustomerType volumeShareByCustomerType) {
         Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
         this.volumeShareByCustomerType = Optional.ofNullable(volumeShareByCustomerType);
@@ -388,12 +501,18 @@ public class Underwriting {
     }
 
 
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     public Underwriting withVolumeShareByCustomerType(Optional<? extends VolumeShareByCustomerType> volumeShareByCustomerType) {
         Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
         this.volumeShareByCustomerType = volumeShareByCustomerType;
         return this;
     }
 
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     public Underwriting withCollectFunds(CollectFunds collectFunds) {
         Utils.checkNotNull(collectFunds, "collectFunds");
         this.collectFunds = Optional.ofNullable(collectFunds);
@@ -401,12 +520,19 @@ public class Underwriting {
     }
 
 
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     public Underwriting withCollectFunds(Optional<? extends CollectFunds> collectFunds) {
         Utils.checkNotNull(collectFunds, "collectFunds");
         this.collectFunds = collectFunds;
         return this;
     }
 
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     public Underwriting withMoneyTransfer(MoneyTransfer moneyTransfer) {
         Utils.checkNotNull(moneyTransfer, "moneyTransfer");
         this.moneyTransfer = Optional.ofNullable(moneyTransfer);
@@ -414,12 +540,19 @@ public class Underwriting {
     }
 
 
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     public Underwriting withMoneyTransfer(Optional<? extends MoneyTransfer> moneyTransfer) {
         Utils.checkNotNull(moneyTransfer, "moneyTransfer");
         this.moneyTransfer = moneyTransfer;
         return this;
     }
 
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     public Underwriting withSendFunds(SendFunds sendFunds) {
         Utils.checkNotNull(sendFunds, "sendFunds");
         this.sendFunds = Optional.ofNullable(sendFunds);
@@ -427,6 +560,9 @@ public class Underwriting {
     }
 
 
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     public Underwriting withSendFunds(Optional<? extends SendFunds> sendFunds) {
         Utils.checkNotNull(sendFunds, "sendFunds");
         this.sendFunds = sendFunds;
@@ -525,12 +661,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * The average transaction amount, in whole US dollars.
+         */
         public Builder averageTransactionSize(long averageTransactionSize) {
             Utils.checkNotNull(averageTransactionSize, "averageTransactionSize");
             this.averageTransactionSize = Optional.ofNullable(averageTransactionSize);
             return this;
         }
 
+        /**
+         * The average transaction amount, in whole US dollars.
+         */
         public Builder averageTransactionSize(Optional<Long> averageTransactionSize) {
             Utils.checkNotNull(averageTransactionSize, "averageTransactionSize");
             this.averageTransactionSize = averageTransactionSize;
@@ -538,12 +680,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * The largest single transaction amount, in whole US dollars.
+         */
         public Builder maxTransactionSize(long maxTransactionSize) {
             Utils.checkNotNull(maxTransactionSize, "maxTransactionSize");
             this.maxTransactionSize = Optional.ofNullable(maxTransactionSize);
             return this;
         }
 
+        /**
+         * The largest single transaction amount, in whole US dollars.
+         */
         public Builder maxTransactionSize(Optional<Long> maxTransactionSize) {
             Utils.checkNotNull(maxTransactionSize, "maxTransactionSize");
             this.maxTransactionSize = maxTransactionSize;
@@ -551,12 +699,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * The average total transaction volume per month, in whole US dollars.
+         */
         public Builder averageMonthlyTransactionVolume(long averageMonthlyTransactionVolume) {
             Utils.checkNotNull(averageMonthlyTransactionVolume, "averageMonthlyTransactionVolume");
             this.averageMonthlyTransactionVolume = Optional.ofNullable(averageMonthlyTransactionVolume);
             return this;
         }
 
+        /**
+         * The average total transaction volume per month, in whole US dollars.
+         */
         public Builder averageMonthlyTransactionVolume(Optional<Long> averageMonthlyTransactionVolume) {
             Utils.checkNotNull(averageMonthlyTransactionVolume, "averageMonthlyTransactionVolume");
             this.averageMonthlyTransactionVolume = averageMonthlyTransactionVolume;
@@ -587,12 +741,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * The percentage of transactions by customer type. Should total 100.
+         */
         public Builder volumeByCustomerType(VolumeByCustomerType volumeByCustomerType) {
             Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
             this.volumeByCustomerType = Optional.ofNullable(volumeByCustomerType);
             return this;
         }
 
+        /**
+         * The percentage of transactions by customer type. Should total 100.
+         */
         public Builder volumeByCustomerType(Optional<? extends VolumeByCustomerType> volumeByCustomerType) {
             Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
             this.volumeByCustomerType = volumeByCustomerType;
@@ -600,12 +760,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * Describes the distribution of card transactions by payment type. Should total 100.
+         */
         public Builder cardVolumeDistribution(CardVolumeDistribution cardVolumeDistribution) {
             Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
             this.cardVolumeDistribution = Optional.ofNullable(cardVolumeDistribution);
             return this;
         }
 
+        /**
+         * Describes the distribution of card transactions by payment type. Should total 100.
+         */
         public Builder cardVolumeDistribution(Optional<? extends CardVolumeDistribution> cardVolumeDistribution) {
             Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
             this.cardVolumeDistribution = cardVolumeDistribution;
@@ -613,12 +779,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * Details about how the business fulfills orders.
+         */
         public Builder fulfillment(FulfillmentDetails fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = Optional.ofNullable(fulfillment);
             return this;
         }
 
+        /**
+         * Details about how the business fulfills orders.
+         */
         public Builder fulfillment(Optional<? extends FulfillmentDetails> fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = fulfillment;
@@ -626,12 +798,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * Where the business's customers are located.
+         */
         public Builder geographicReach(GeographicReach geographicReach) {
             Utils.checkNotNull(geographicReach, "geographicReach");
             this.geographicReach = Optional.ofNullable(geographicReach);
             return this;
         }
 
+        /**
+         * Where the business's customers are located.
+         */
         public Builder geographicReach(Optional<? extends GeographicReach> geographicReach) {
             Utils.checkNotNull(geographicReach, "geographicReach");
             this.geographicReach = geographicReach;
@@ -639,12 +817,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * How the business operates and interacts with its customers.
+         */
         public Builder businessPresence(BusinessPresence businessPresence) {
             Utils.checkNotNull(businessPresence, "businessPresence");
             this.businessPresence = Optional.ofNullable(businessPresence);
             return this;
         }
 
+        /**
+         * How the business operates and interacts with its customers.
+         */
         public Builder businessPresence(Optional<? extends BusinessPresence> businessPresence) {
             Utils.checkNotNull(businessPresence, "businessPresence");
             this.businessPresence = businessPresence;
@@ -665,12 +849,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * The percentage of transactions by customer type. The percentages should total 100.
+         */
         public Builder volumeShareByCustomerType(VolumeShareByCustomerType volumeShareByCustomerType) {
             Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
             this.volumeShareByCustomerType = Optional.ofNullable(volumeShareByCustomerType);
             return this;
         }
 
+        /**
+         * The percentage of transactions by customer type. The percentages should total 100.
+         */
         public Builder volumeShareByCustomerType(Optional<? extends VolumeShareByCustomerType> volumeShareByCustomerType) {
             Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
             this.volumeShareByCustomerType = volumeShareByCustomerType;
@@ -678,12 +868,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * Underwriting data for the collect-funds capabilities, grouped by payment method.
+         */
         public Builder collectFunds(CollectFunds collectFunds) {
             Utils.checkNotNull(collectFunds, "collectFunds");
             this.collectFunds = Optional.ofNullable(collectFunds);
             return this;
         }
 
+        /**
+         * Underwriting data for the collect-funds capabilities, grouped by payment method.
+         */
         public Builder collectFunds(Optional<? extends CollectFunds> collectFunds) {
             Utils.checkNotNull(collectFunds, "collectFunds");
             this.collectFunds = collectFunds;
@@ -691,12 +887,20 @@ public class Underwriting {
         }
 
 
+        /**
+         * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+         * capabilities.
+         */
         public Builder moneyTransfer(MoneyTransfer moneyTransfer) {
             Utils.checkNotNull(moneyTransfer, "moneyTransfer");
             this.moneyTransfer = Optional.ofNullable(moneyTransfer);
             return this;
         }
 
+        /**
+         * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+         * capabilities.
+         */
         public Builder moneyTransfer(Optional<? extends MoneyTransfer> moneyTransfer) {
             Utils.checkNotNull(moneyTransfer, "moneyTransfer");
             this.moneyTransfer = moneyTransfer;
@@ -704,12 +908,18 @@ public class Underwriting {
         }
 
 
+        /**
+         * Underwriting data for the send-funds capabilities, grouped by payment method.
+         */
         public Builder sendFunds(SendFunds sendFunds) {
             Utils.checkNotNull(sendFunds, "sendFunds");
             this.sendFunds = Optional.ofNullable(sendFunds);
             return this;
         }
 
+        /**
+         * Underwriting data for the send-funds capabilities, grouped by payment method.
+         */
         public Builder sendFunds(Optional<? extends SendFunds> sendFunds) {
             Utils.checkNotNull(sendFunds, "sendFunds");
             this.sendFunds = sendFunds;

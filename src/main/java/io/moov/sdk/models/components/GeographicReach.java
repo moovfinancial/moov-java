@@ -18,6 +18,11 @@ import java.util.Optional;
  * without runtime errors. Instances are immutable singletons with reference equality.
  * Use {@code asEnum()} for switch expressions.
  */
+/**
+ * GeographicReach
+ * 
+ * <p>Where the business's customers are located.
+ */
 public class GeographicReach {
 
     public static final GeographicReach INTERNATIONAL_ONLY = new GeographicReach("international-only");

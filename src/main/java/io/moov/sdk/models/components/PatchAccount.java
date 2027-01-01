@@ -35,12 +35,17 @@ public class PatchAccount {
     @JsonProperty("metadata")
     private JsonNullable<? extends Map<String, String>> metadata;
 
-
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("termsOfService")
     private Optional<? extends TermsOfServicePayloadUpdate> termsOfService;
 
-
+    /**
+     * Optional alias from a foreign/external system which can be used to reference this resource.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("foreignID")
     private Optional<String> foreignID;
@@ -98,12 +103,19 @@ public class PatchAccount {
         return (JsonNullable<Map<String, String>>) metadata;
     }
 
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<TermsOfServicePayloadUpdate> termsOfService() {
         return (Optional<TermsOfServicePayloadUpdate>) termsOfService;
     }
 
+    /**
+     * Optional alias from a foreign/external system which can be used to reference this resource.
+     */
     @JsonIgnore
     public Optional<String> foreignID() {
         return foreignID;
@@ -159,6 +171,10 @@ public class PatchAccount {
         return this;
     }
 
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     public PatchAccount withTermsOfService(TermsOfServicePayloadUpdate termsOfService) {
         Utils.checkNotNull(termsOfService, "termsOfService");
         this.termsOfService = Optional.ofNullable(termsOfService);
@@ -166,12 +182,19 @@ public class PatchAccount {
     }
 
 
+    /**
+     * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+     * collect-funds capabilities.
+     */
     public PatchAccount withTermsOfService(Optional<? extends TermsOfServicePayloadUpdate> termsOfService) {
         Utils.checkNotNull(termsOfService, "termsOfService");
         this.termsOfService = termsOfService;
         return this;
     }
 
+    /**
+     * Optional alias from a foreign/external system which can be used to reference this resource.
+     */
     public PatchAccount withForeignID(String foreignID) {
         Utils.checkNotNull(foreignID, "foreignID");
         this.foreignID = Optional.ofNullable(foreignID);
@@ -179,6 +202,9 @@ public class PatchAccount {
     }
 
 
+    /**
+     * Optional alias from a foreign/external system which can be used to reference this resource.
+     */
     public PatchAccount withForeignID(Optional<String> foreignID) {
         Utils.checkNotNull(foreignID, "foreignID");
         this.foreignID = foreignID;
@@ -300,12 +326,20 @@ public class PatchAccount {
         }
 
 
+        /**
+         * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+         * collect-funds capabilities.
+         */
         public Builder termsOfService(TermsOfServicePayloadUpdate termsOfService) {
             Utils.checkNotNull(termsOfService, "termsOfService");
             this.termsOfService = Optional.ofNullable(termsOfService);
             return this;
         }
 
+        /**
+         * Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+         * collect-funds capabilities.
+         */
         public Builder termsOfService(Optional<? extends TermsOfServicePayloadUpdate> termsOfService) {
             Utils.checkNotNull(termsOfService, "termsOfService");
             this.termsOfService = termsOfService;
@@ -313,12 +347,18 @@ public class PatchAccount {
         }
 
 
+        /**
+         * Optional alias from a foreign/external system which can be used to reference this resource.
+         */
         public Builder foreignID(String foreignID) {
             Utils.checkNotNull(foreignID, "foreignID");
             this.foreignID = Optional.ofNullable(foreignID);
             return this;
         }
 
+        /**
+         * Optional alias from a foreign/external system which can be used to reference this resource.
+         */
         public Builder foreignID(Optional<String> foreignID) {
             Utils.checkNotNull(foreignID, "foreignID");
             this.foreignID = foreignID;

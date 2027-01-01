@@ -14,7 +14,11 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * UpdateRepresentativeGovernmentID
+ * 
+ * <p>A government ID, such as an SSN or ITIN.
+ */
 public class UpdateRepresentativeGovernmentID {
     /**
      * Social security number.

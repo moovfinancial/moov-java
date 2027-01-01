@@ -11,21 +11,35 @@ import java.lang.Integer;
 import java.lang.Override;
 import java.lang.String;
 
-
+/**
+ * CardVolumeDistribution
+ * 
+ * <p>Describes the distribution of card transactions by payment type. Should total 100.
+ */
 public class CardVolumeDistribution {
-
+    /**
+     * Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum
+     * is 100.
+     */
     @JsonProperty("ecommercePercentage")
     private int ecommercePercentage;
 
-
+    /**
+     * Percentage of card transactions that are in-person payments with the card present. Minimum value is
+     * 0, maximum is 100.
+     */
     @JsonProperty("cardPresentPercentage")
     private int cardPresentPercentage;
 
-
+    /**
+     * Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100.
+     */
     @JsonProperty("mailOrPhonePercentage")
     private int mailOrPhonePercentage;
 
-
+    /**
+     * Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100.
+     */
     @JsonProperty("debtRepaymentPercentage")
     private int debtRepaymentPercentage;
 
@@ -45,21 +59,35 @@ public class CardVolumeDistribution {
         this.debtRepaymentPercentage = debtRepaymentPercentage;
     }
 
+    /**
+     * Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum
+     * is 100.
+     */
     @JsonIgnore
     public int ecommercePercentage() {
         return ecommercePercentage;
     }
 
+    /**
+     * Percentage of card transactions that are in-person payments with the card present. Minimum value is
+     * 0, maximum is 100.
+     */
     @JsonIgnore
     public int cardPresentPercentage() {
         return cardPresentPercentage;
     }
 
+    /**
+     * Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100.
+     */
     @JsonIgnore
     public int mailOrPhonePercentage() {
         return mailOrPhonePercentage;
     }
 
+    /**
+     * Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100.
+     */
     @JsonIgnore
     public int debtRepaymentPercentage() {
         return debtRepaymentPercentage;
@@ -70,24 +98,38 @@ public class CardVolumeDistribution {
     }
 
 
+    /**
+     * Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum
+     * is 100.
+     */
     public CardVolumeDistribution withEcommercePercentage(int ecommercePercentage) {
         Utils.checkNotNull(ecommercePercentage, "ecommercePercentage");
         this.ecommercePercentage = ecommercePercentage;
         return this;
     }
 
+    /**
+     * Percentage of card transactions that are in-person payments with the card present. Minimum value is
+     * 0, maximum is 100.
+     */
     public CardVolumeDistribution withCardPresentPercentage(int cardPresentPercentage) {
         Utils.checkNotNull(cardPresentPercentage, "cardPresentPercentage");
         this.cardPresentPercentage = cardPresentPercentage;
         return this;
     }
 
+    /**
+     * Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100.
+     */
     public CardVolumeDistribution withMailOrPhonePercentage(int mailOrPhonePercentage) {
         Utils.checkNotNull(mailOrPhonePercentage, "mailOrPhonePercentage");
         this.mailOrPhonePercentage = mailOrPhonePercentage;
         return this;
     }
 
+    /**
+     * Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100.
+     */
     public CardVolumeDistribution withDebtRepaymentPercentage(int debtRepaymentPercentage) {
         Utils.checkNotNull(debtRepaymentPercentage, "debtRepaymentPercentage");
         this.debtRepaymentPercentage = debtRepaymentPercentage;
@@ -142,6 +184,10 @@ public class CardVolumeDistribution {
         }
 
 
+        /**
+         * Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum
+         * is 100.
+         */
         public Builder ecommercePercentage(int ecommercePercentage) {
             Utils.checkNotNull(ecommercePercentage, "ecommercePercentage");
             this.ecommercePercentage = ecommercePercentage;
@@ -149,6 +195,10 @@ public class CardVolumeDistribution {
         }
 
 
+        /**
+         * Percentage of card transactions that are in-person payments with the card present. Minimum value is
+         * 0, maximum is 100.
+         */
         public Builder cardPresentPercentage(int cardPresentPercentage) {
             Utils.checkNotNull(cardPresentPercentage, "cardPresentPercentage");
             this.cardPresentPercentage = cardPresentPercentage;
@@ -156,6 +206,9 @@ public class CardVolumeDistribution {
         }
 
 
+        /**
+         * Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100.
+         */
         public Builder mailOrPhonePercentage(int mailOrPhonePercentage) {
             Utils.checkNotNull(mailOrPhonePercentage, "mailOrPhonePercentage");
             this.mailOrPhonePercentage = mailOrPhonePercentage;
@@ -163,6 +216,9 @@ public class CardVolumeDistribution {
         }
 
 
+        /**
+         * Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100.
+         */
         public Builder debtRepaymentPercentage(int debtRepaymentPercentage) {
             Utils.checkNotNull(debtRepaymentPercentage, "debtRepaymentPercentage");
             this.debtRepaymentPercentage = debtRepaymentPercentage;

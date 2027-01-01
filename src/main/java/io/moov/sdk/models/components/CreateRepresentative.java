@@ -44,7 +44,9 @@ public class CreateRepresentative {
     @JsonProperty("birthDate")
     private Optional<? extends BirthDate> birthDate;
 
-
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("governmentID")
     private Optional<? extends GovernmentID> governmentID;
@@ -116,6 +118,9 @@ public class CreateRepresentative {
         return (Optional<BirthDate>) birthDate;
     }
 
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<GovernmentID> governmentID() {
@@ -194,6 +199,9 @@ public class CreateRepresentative {
         return this;
     }
 
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     public CreateRepresentative withGovernmentID(GovernmentID governmentID) {
         Utils.checkNotNull(governmentID, "governmentID");
         this.governmentID = Optional.ofNullable(governmentID);
@@ -201,6 +209,9 @@ public class CreateRepresentative {
     }
 
 
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     public CreateRepresentative withGovernmentID(Optional<? extends GovernmentID> governmentID) {
         Utils.checkNotNull(governmentID, "governmentID");
         this.governmentID = governmentID;
@@ -346,12 +357,18 @@ public class CreateRepresentative {
         }
 
 
+        /**
+         * A government ID, such as an SSN or ITIN.
+         */
         public Builder governmentID(GovernmentID governmentID) {
             Utils.checkNotNull(governmentID, "governmentID");
             this.governmentID = Optional.ofNullable(governmentID);
             return this;
         }
 
+        /**
+         * A government ID, such as an SSN or ITIN.
+         */
         public Builder governmentID(Optional<? extends GovernmentID> governmentID) {
             Utils.checkNotNull(governmentID, "governmentID");
             this.governmentID = governmentID;

@@ -21,7 +21,7 @@ public class ListTicketsRequest {
     private Optional<String> cursor;
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=count")
     private Optional<Long> count;
@@ -69,7 +69,7 @@ public class ListTicketsRequest {
     }
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     @JsonIgnore
     public Optional<Long> count() {
@@ -111,7 +111,7 @@ public class ListTicketsRequest {
     }
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     public ListTicketsRequest withCount(long count) {
         Utils.checkNotNull(count, "count");
@@ -121,7 +121,7 @@ public class ListTicketsRequest {
 
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     public ListTicketsRequest withCount(Optional<Long> count) {
         Utils.checkNotNull(count, "count");
@@ -227,7 +227,7 @@ public class ListTicketsRequest {
 
 
         /**
-         * Page size. When omitted, the server defaults to `200`.
+         * Maximum number of results to return per page. When omitted, the server defaults to `200`.
          */
         public Builder count(long count) {
             Utils.checkNotNull(count, "count");
@@ -236,7 +236,7 @@ public class ListTicketsRequest {
         }
 
         /**
-         * Page size. When omitted, the server defaults to `200`.
+         * Maximum number of results to return per page. When omitted, the server defaults to `200`.
          */
         public Builder count(Optional<Long> count) {
             Utils.checkNotNull(count, "count");

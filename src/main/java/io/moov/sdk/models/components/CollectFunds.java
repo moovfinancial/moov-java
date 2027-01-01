@@ -14,14 +14,22 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * CollectFunds
+ * 
+ * <p>Underwriting data for the collect-funds capabilities, grouped by payment method.
+ */
 public class CollectFunds {
-
+    /**
+     * Underwriting data for the `collect-funds.ach` capability.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ach")
     private Optional<? extends CollectFundsAch> ach;
 
-
+    /**
+     * Underwriting data for the `collect-funds.card-payments` capability.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("cardPayments")
     private Optional<? extends CollectFundsCardPayments> cardPayments;
@@ -40,12 +48,18 @@ public class CollectFunds {
         this(Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Underwriting data for the `collect-funds.ach` capability.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CollectFundsAch> ach() {
         return (Optional<CollectFundsAch>) ach;
     }
 
+    /**
+     * Underwriting data for the `collect-funds.card-payments` capability.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CollectFundsCardPayments> cardPayments() {
@@ -57,6 +71,9 @@ public class CollectFunds {
     }
 
 
+    /**
+     * Underwriting data for the `collect-funds.ach` capability.
+     */
     public CollectFunds withAch(CollectFundsAch ach) {
         Utils.checkNotNull(ach, "ach");
         this.ach = Optional.ofNullable(ach);
@@ -64,12 +81,18 @@ public class CollectFunds {
     }
 
 
+    /**
+     * Underwriting data for the `collect-funds.ach` capability.
+     */
     public CollectFunds withAch(Optional<? extends CollectFundsAch> ach) {
         Utils.checkNotNull(ach, "ach");
         this.ach = ach;
         return this;
     }
 
+    /**
+     * Underwriting data for the `collect-funds.card-payments` capability.
+     */
     public CollectFunds withCardPayments(CollectFundsCardPayments cardPayments) {
         Utils.checkNotNull(cardPayments, "cardPayments");
         this.cardPayments = Optional.ofNullable(cardPayments);
@@ -77,6 +100,9 @@ public class CollectFunds {
     }
 
 
+    /**
+     * Underwriting data for the `collect-funds.card-payments` capability.
+     */
     public CollectFunds withCardPayments(Optional<? extends CollectFundsCardPayments> cardPayments) {
         Utils.checkNotNull(cardPayments, "cardPayments");
         this.cardPayments = cardPayments;
@@ -122,12 +148,18 @@ public class CollectFunds {
         }
 
 
+        /**
+         * Underwriting data for the `collect-funds.ach` capability.
+         */
         public Builder ach(CollectFundsAch ach) {
             Utils.checkNotNull(ach, "ach");
             this.ach = Optional.ofNullable(ach);
             return this;
         }
 
+        /**
+         * Underwriting data for the `collect-funds.ach` capability.
+         */
         public Builder ach(Optional<? extends CollectFundsAch> ach) {
             Utils.checkNotNull(ach, "ach");
             this.ach = ach;
@@ -135,12 +167,18 @@ public class CollectFunds {
         }
 
 
+        /**
+         * Underwriting data for the `collect-funds.card-payments` capability.
+         */
         public Builder cardPayments(CollectFundsCardPayments cardPayments) {
             Utils.checkNotNull(cardPayments, "cardPayments");
             this.cardPayments = Optional.ofNullable(cardPayments);
             return this;
         }
 
+        /**
+         * Underwriting data for the `collect-funds.card-payments` capability.
+         */
         public Builder cardPayments(Optional<? extends CollectFundsCardPayments> cardPayments) {
             Utils.checkNotNull(cardPayments, "cardPayments");
             this.cardPayments = cardPayments;

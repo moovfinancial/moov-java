@@ -21,7 +21,9 @@ public class CreateProfile {
     @JsonProperty("individual")
     private Optional<? extends CreateIndividualProfile> individual;
 
-
+    /**
+     * Note - Sole proprietors need to be onboarded as business accounts.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("business")
     private Optional<? extends CreateBusinessProfile> business;
@@ -46,6 +48,9 @@ public class CreateProfile {
         return (Optional<CreateIndividualProfile>) individual;
     }
 
+    /**
+     * Note - Sole proprietors need to be onboarded as business accounts.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CreateBusinessProfile> business() {
@@ -70,6 +75,9 @@ public class CreateProfile {
         return this;
     }
 
+    /**
+     * Note - Sole proprietors need to be onboarded as business accounts.
+     */
     public CreateProfile withBusiness(CreateBusinessProfile business) {
         Utils.checkNotNull(business, "business");
         this.business = Optional.ofNullable(business);
@@ -77,6 +85,9 @@ public class CreateProfile {
     }
 
 
+    /**
+     * Note - Sole proprietors need to be onboarded as business accounts.
+     */
     public CreateProfile withBusiness(Optional<? extends CreateBusinessProfile> business) {
         Utils.checkNotNull(business, "business");
         this.business = business;
@@ -135,12 +146,18 @@ public class CreateProfile {
         }
 
 
+        /**
+         * Note - Sole proprietors need to be onboarded as business accounts.
+         */
         public Builder business(CreateBusinessProfile business) {
             Utils.checkNotNull(business, "business");
             this.business = Optional.ofNullable(business);
             return this;
         }
 
+        /**
+         * Note - Sole proprietors need to be onboarded as business accounts.
+         */
         public Builder business(Optional<? extends CreateBusinessProfile> business) {
             Utils.checkNotNull(business, "business");
             this.business = business;

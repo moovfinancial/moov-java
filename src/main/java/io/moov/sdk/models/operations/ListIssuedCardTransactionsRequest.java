@@ -21,12 +21,15 @@ public class ListIssuedCardTransactionsRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=accountID")
     private String accountID;
 
-
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=skip")
     private Optional<Long> skip;
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=count")
     private Optional<Long> count;
@@ -104,13 +107,17 @@ public class ListIssuedCardTransactionsRequest {
         return accountID;
     }
 
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     @JsonIgnore
     public Optional<Long> skip() {
         return skip;
     }
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     @JsonIgnore
     public Optional<Long> count() {
@@ -171,6 +178,10 @@ public class ListIssuedCardTransactionsRequest {
         return this;
     }
 
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     public ListIssuedCardTransactionsRequest withSkip(long skip) {
         Utils.checkNotNull(skip, "skip");
         this.skip = Optional.ofNullable(skip);
@@ -178,6 +189,10 @@ public class ListIssuedCardTransactionsRequest {
     }
 
 
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     public ListIssuedCardTransactionsRequest withSkip(Optional<Long> skip) {
         Utils.checkNotNull(skip, "skip");
         this.skip = skip;
@@ -185,7 +200,7 @@ public class ListIssuedCardTransactionsRequest {
     }
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     public ListIssuedCardTransactionsRequest withCount(long count) {
         Utils.checkNotNull(count, "count");
@@ -195,7 +210,7 @@ public class ListIssuedCardTransactionsRequest {
 
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     public ListIssuedCardTransactionsRequest withCount(Optional<Long> count) {
         Utils.checkNotNull(count, "count");
@@ -373,12 +388,20 @@ public class ListIssuedCardTransactionsRequest {
         }
 
 
+        /**
+         * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+         * to `0`.
+         */
         public Builder skip(long skip) {
             Utils.checkNotNull(skip, "skip");
             this.skip = Optional.ofNullable(skip);
             return this;
         }
 
+        /**
+         * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+         * to `0`.
+         */
         public Builder skip(Optional<Long> skip) {
             Utils.checkNotNull(skip, "skip");
             this.skip = skip;
@@ -387,7 +410,7 @@ public class ListIssuedCardTransactionsRequest {
 
 
         /**
-         * Page size. When omitted, the server defaults to `200`.
+         * Maximum number of results to return per page. When omitted, the server defaults to `200`.
          */
         public Builder count(long count) {
             Utils.checkNotNull(count, "count");
@@ -396,7 +419,7 @@ public class ListIssuedCardTransactionsRequest {
         }
 
         /**
-         * Page size. When omitted, the server defaults to `200`.
+         * Maximum number of results to return per page. When omitted, the server defaults to `200`.
          */
         public Builder count(Optional<Long> count) {
             Utils.checkNotNull(count, "count");

@@ -29,7 +29,9 @@ public class FileDetails {
     @JsonProperty("fileName")
     private String fileName;
 
-
+    /**
+     * The ID of the account the file belongs to.
+     */
     @JsonProperty("accountID")
     private String accountID;
 
@@ -39,22 +41,26 @@ public class FileDetails {
     @JsonProperty("filePurpose")
     private FilePurpose filePurpose;
 
-    /**
-     * The file's status.
-     */
+
     @JsonProperty("fileStatus")
     private FileStatus fileStatus;
 
-
+    /**
+     * Additional metadata stored with the file, as a JSON-encoded string.
+     */
     @JsonProperty("metadata")
     private String metadata;
 
-
+    /**
+     * The reason for the review decision on the file, such as why it was rejected.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("decisionReason")
     private Optional<String> decisionReason;
 
-
+    /**
+     * The size of the file in bytes.
+     */
     @JsonProperty("fileSizeBytes")
     private long fileSizeBytes;
 
@@ -126,6 +132,9 @@ public class FileDetails {
         return fileName;
     }
 
+    /**
+     * The ID of the account the file belongs to.
+     */
     @JsonIgnore
     public String accountID() {
         return accountID;
@@ -139,24 +148,30 @@ public class FileDetails {
         return filePurpose;
     }
 
-    /**
-     * The file's status.
-     */
     @JsonIgnore
     public FileStatus fileStatus() {
         return fileStatus;
     }
 
+    /**
+     * Additional metadata stored with the file, as a JSON-encoded string.
+     */
     @JsonIgnore
     public String metadata() {
         return metadata;
     }
 
+    /**
+     * The reason for the review decision on the file, such as why it was rejected.
+     */
     @JsonIgnore
     public Optional<String> decisionReason() {
         return decisionReason;
     }
 
+    /**
+     * The size of the file in bytes.
+     */
     @JsonIgnore
     public long fileSizeBytes() {
         return fileSizeBytes;
@@ -189,6 +204,9 @@ public class FileDetails {
         return this;
     }
 
+    /**
+     * The ID of the account the file belongs to.
+     */
     public FileDetails withAccountID(String accountID) {
         Utils.checkNotNull(accountID, "accountID");
         this.accountID = accountID;
@@ -204,21 +222,24 @@ public class FileDetails {
         return this;
     }
 
-    /**
-     * The file's status.
-     */
     public FileDetails withFileStatus(FileStatus fileStatus) {
         Utils.checkNotNull(fileStatus, "fileStatus");
         this.fileStatus = fileStatus;
         return this;
     }
 
+    /**
+     * Additional metadata stored with the file, as a JSON-encoded string.
+     */
     public FileDetails withMetadata(String metadata) {
         Utils.checkNotNull(metadata, "metadata");
         this.metadata = metadata;
         return this;
     }
 
+    /**
+     * The reason for the review decision on the file, such as why it was rejected.
+     */
     public FileDetails withDecisionReason(String decisionReason) {
         Utils.checkNotNull(decisionReason, "decisionReason");
         this.decisionReason = Optional.ofNullable(decisionReason);
@@ -226,12 +247,18 @@ public class FileDetails {
     }
 
 
+    /**
+     * The reason for the review decision on the file, such as why it was rejected.
+     */
     public FileDetails withDecisionReason(Optional<String> decisionReason) {
         Utils.checkNotNull(decisionReason, "decisionReason");
         this.decisionReason = decisionReason;
         return this;
     }
 
+    /**
+     * The size of the file in bytes.
+     */
     public FileDetails withFileSizeBytes(long fileSizeBytes) {
         Utils.checkNotNull(fileSizeBytes, "fileSizeBytes");
         this.fileSizeBytes = fileSizeBytes;
@@ -338,6 +365,9 @@ public class FileDetails {
         }
 
 
+        /**
+         * The ID of the account the file belongs to.
+         */
         public Builder accountID(String accountID) {
             Utils.checkNotNull(accountID, "accountID");
             this.accountID = accountID;
@@ -355,9 +385,6 @@ public class FileDetails {
         }
 
 
-        /**
-         * The file's status.
-         */
         public Builder fileStatus(FileStatus fileStatus) {
             Utils.checkNotNull(fileStatus, "fileStatus");
             this.fileStatus = fileStatus;
@@ -365,6 +392,9 @@ public class FileDetails {
         }
 
 
+        /**
+         * Additional metadata stored with the file, as a JSON-encoded string.
+         */
         public Builder metadata(String metadata) {
             Utils.checkNotNull(metadata, "metadata");
             this.metadata = metadata;
@@ -372,12 +402,18 @@ public class FileDetails {
         }
 
 
+        /**
+         * The reason for the review decision on the file, such as why it was rejected.
+         */
         public Builder decisionReason(String decisionReason) {
             Utils.checkNotNull(decisionReason, "decisionReason");
             this.decisionReason = Optional.ofNullable(decisionReason);
             return this;
         }
 
+        /**
+         * The reason for the review decision on the file, such as why it was rejected.
+         */
         public Builder decisionReason(Optional<String> decisionReason) {
             Utils.checkNotNull(decisionReason, "decisionReason");
             this.decisionReason = decisionReason;
@@ -385,6 +421,9 @@ public class FileDetails {
         }
 
 
+        /**
+         * The size of the file in bytes.
+         */
         public Builder fileSizeBytes(long fileSizeBytes) {
             Utils.checkNotNull(fileSizeBytes, "fileSizeBytes");
             this.fileSizeBytes = fileSizeBytes;

@@ -16,7 +16,8 @@ import java.util.Optional;
 /**
  * GeneratedBy
  * 
- * <p>The entity that generated the fee.
+ * <p>Object indicating what generated the fee (TransferID, CardID, DisputeID, AccountID, or
+ * BankAccountID).
  */
 public class GeneratedBy {
     /**

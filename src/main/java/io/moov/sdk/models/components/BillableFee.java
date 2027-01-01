@@ -16,7 +16,11 @@ import java.lang.SuppressWarnings;
 import java.util.Map;
 import java.util.Optional;
 
-
+/**
+ * BillableFee
+ * 
+ * <p>A usage-based fee charged when a specific billable event occurs.
+ */
 public class BillableFee {
     /**
      * A unique identifier for a Moov resource. Supports UUID format (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)

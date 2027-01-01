@@ -98,12 +98,15 @@ public class ListTransfersRequest {
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=captureIDs")
     private Optional<? extends List<String>> captureIDs;
 
-
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=skip")
     private Optional<Long> skip;
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=count")
     private Optional<Long> count;
@@ -295,13 +298,17 @@ public class ListTransfersRequest {
         return (Optional<List<String>>) captureIDs;
     }
 
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     @JsonIgnore
     public Optional<Long> skip() {
         return skip;
     }
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     @JsonIgnore
     public Optional<Long> count() {
@@ -577,6 +584,10 @@ public class ListTransfersRequest {
         return this;
     }
 
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     public ListTransfersRequest withSkip(long skip) {
         Utils.checkNotNull(skip, "skip");
         this.skip = Optional.ofNullable(skip);
@@ -584,6 +595,10 @@ public class ListTransfersRequest {
     }
 
 
+    /**
+     * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+     * to `0`.
+     */
     public ListTransfersRequest withSkip(Optional<Long> skip) {
         Utils.checkNotNull(skip, "skip");
         this.skip = skip;
@@ -591,7 +606,7 @@ public class ListTransfersRequest {
     }
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     public ListTransfersRequest withCount(long count) {
         Utils.checkNotNull(count, "count");
@@ -601,7 +616,7 @@ public class ListTransfersRequest {
 
 
     /**
-     * Page size. When omitted, the server defaults to `200`.
+     * Maximum number of results to return per page. When omitted, the server defaults to `200`.
      */
     public ListTransfersRequest withCount(Optional<Long> count) {
         Utils.checkNotNull(count, "count");
@@ -991,12 +1006,20 @@ public class ListTransfersRequest {
         }
 
 
+        /**
+         * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+         * to `0`.
+         */
         public Builder skip(long skip) {
             Utils.checkNotNull(skip, "skip");
             this.skip = Optional.ofNullable(skip);
             return this;
         }
 
+        /**
+         * The number of entries to skip when paginating a large result set. When omitted, the server defaults
+         * to `0`.
+         */
         public Builder skip(Optional<Long> skip) {
             Utils.checkNotNull(skip, "skip");
             this.skip = skip;
@@ -1005,7 +1028,7 @@ public class ListTransfersRequest {
 
 
         /**
-         * Page size. When omitted, the server defaults to `200`.
+         * Maximum number of results to return per page. When omitted, the server defaults to `200`.
          */
         public Builder count(long count) {
             Utils.checkNotNull(count, "count");
@@ -1014,7 +1037,7 @@ public class ListTransfersRequest {
         }
 
         /**
-         * Page size. When omitted, the server defaults to `200`.
+         * Maximum number of results to return per page. When omitted, the server defaults to `200`.
          */
         public Builder count(Optional<Long> count) {
             Utils.checkNotNull(count, "count");

@@ -32,7 +32,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 java:
-  version: 24.4.9
+  version: 24.4.10
   additionalDependencies: []
   additionalPlugins: []
   artifactID: sdk

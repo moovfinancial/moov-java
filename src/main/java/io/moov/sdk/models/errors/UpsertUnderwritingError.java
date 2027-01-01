@@ -70,11 +70,17 @@ public class UpsertUnderwritingError extends MoovError {
         }
     }
 
+    /**
+     * Error message for `geographicReach`.
+     */
     @Deprecated
     public Optional<String> geographicReach() {
         return data().flatMap(Data::geographicReach);
     }
 
+    /**
+     * Error message for `businessPresence`.
+     */
     @Deprecated
     public Optional<String> businessPresence() {
         return data().flatMap(Data::businessPresence);
@@ -85,6 +91,9 @@ public class UpsertUnderwritingError extends MoovError {
         return data().flatMap(Data::pendingLitigation);
     }
 
+    /**
+     * Validation errors for `volumeShareByCustomerType`.
+     */
     @Deprecated
     public Optional<VolumeShareByCustomerTypeError> volumeShareByCustomerType() {
         return data().flatMap(Data::volumeShareByCustomerType);
@@ -95,6 +104,9 @@ public class UpsertUnderwritingError extends MoovError {
         return data().flatMap(Data::collectFunds);
     }
 
+    /**
+     * Validation errors for `moneyTransfer`.
+     */
     @Deprecated
     public Optional<MoneyTransferError> moneyTransfer() {
         return data().flatMap(Data::moneyTransfer);
@@ -125,16 +137,25 @@ public class UpsertUnderwritingError extends MoovError {
         return data().flatMap(Data::maxTransactionSize);
     }
 
+    /**
+     * Validation errors for `volumeByCustomerType`.
+     */
     @Deprecated
     public Optional<VolumeByCustomerTypeError> volumeByCustomerType() {
         return data().flatMap(Data::volumeByCustomerType);
     }
 
+    /**
+     * Validation errors for `cardVolumeDistribution`.
+     */
     @Deprecated
     public Optional<CardVolumeDistributionError> cardVolumeDistribution() {
         return data().flatMap(Data::cardVolumeDistribution);
     }
 
+    /**
+     * Validation errors for `fulfillment`.
+     */
     @Deprecated
     public Optional<FulfillmentDetailsError> fulfillment() {
         return data().flatMap(Data::fulfillment);
@@ -152,12 +173,16 @@ public class UpsertUnderwritingError extends MoovError {
     }
 
     public static class Data {
-
+        /**
+         * Error message for `geographicReach`.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("geographicReach")
         private Optional<String> geographicReach;
 
-
+        /**
+         * Error message for `businessPresence`.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("businessPresence")
         private Optional<String> businessPresence;
@@ -167,7 +192,9 @@ public class UpsertUnderwritingError extends MoovError {
         @JsonProperty("pendingLitigation")
         private Optional<String> pendingLitigation;
 
-
+        /**
+         * Validation errors for `volumeShareByCustomerType`.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("volumeShareByCustomerType")
         private Optional<? extends VolumeShareByCustomerTypeError> volumeShareByCustomerType;
@@ -177,7 +204,9 @@ public class UpsertUnderwritingError extends MoovError {
         @JsonProperty("collectFunds")
         private Optional<? extends CollectFundsError> collectFunds;
 
-
+        /**
+         * Validation errors for `moneyTransfer`.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("moneyTransfer")
         private Optional<? extends MoneyTransferError> moneyTransfer;
@@ -207,17 +236,23 @@ public class UpsertUnderwritingError extends MoovError {
         @JsonProperty("maxTransactionSize")
         private Optional<String> maxTransactionSize;
 
-
+        /**
+         * Validation errors for `volumeByCustomerType`.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("volumeByCustomerType")
         private Optional<? extends VolumeByCustomerTypeError> volumeByCustomerType;
 
-
+        /**
+         * Validation errors for `cardVolumeDistribution`.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("cardVolumeDistribution")
         private Optional<? extends CardVolumeDistributionError> cardVolumeDistribution;
 
-
+        /**
+         * Validation errors for `fulfillment`.
+         */
         @JsonInclude(Include.NON_ABSENT)
         @JsonProperty("fulfillment")
         private Optional<? extends FulfillmentDetailsError> fulfillment;
@@ -276,11 +311,17 @@ public class UpsertUnderwritingError extends MoovError {
                 Optional.empty(), Optional.empty());
         }
 
+        /**
+         * Error message for `geographicReach`.
+         */
         @JsonIgnore
         public Optional<String> geographicReach() {
             return geographicReach;
         }
 
+        /**
+         * Error message for `businessPresence`.
+         */
         @JsonIgnore
         public Optional<String> businessPresence() {
             return businessPresence;
@@ -291,6 +332,9 @@ public class UpsertUnderwritingError extends MoovError {
             return pendingLitigation;
         }
 
+        /**
+         * Validation errors for `volumeShareByCustomerType`.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<VolumeShareByCustomerTypeError> volumeShareByCustomerType() {
@@ -303,6 +347,9 @@ public class UpsertUnderwritingError extends MoovError {
             return (Optional<CollectFundsError>) collectFunds;
         }
 
+        /**
+         * Validation errors for `moneyTransfer`.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<MoneyTransferError> moneyTransfer() {
@@ -335,18 +382,27 @@ public class UpsertUnderwritingError extends MoovError {
             return maxTransactionSize;
         }
 
+        /**
+         * Validation errors for `volumeByCustomerType`.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<VolumeByCustomerTypeError> volumeByCustomerType() {
             return (Optional<VolumeByCustomerTypeError>) volumeByCustomerType;
         }
 
+        /**
+         * Validation errors for `cardVolumeDistribution`.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<CardVolumeDistributionError> cardVolumeDistribution() {
             return (Optional<CardVolumeDistributionError>) cardVolumeDistribution;
         }
 
+        /**
+         * Validation errors for `fulfillment`.
+         */
         @SuppressWarnings("unchecked")
         @JsonIgnore
         public Optional<FulfillmentDetailsError> fulfillment() {
@@ -358,6 +414,9 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Error message for `geographicReach`.
+         */
         public Data withGeographicReach(String geographicReach) {
             Utils.checkNotNull(geographicReach, "geographicReach");
             this.geographicReach = Optional.ofNullable(geographicReach);
@@ -365,12 +424,18 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Error message for `geographicReach`.
+         */
         public Data withGeographicReach(Optional<String> geographicReach) {
             Utils.checkNotNull(geographicReach, "geographicReach");
             this.geographicReach = geographicReach;
             return this;
         }
 
+        /**
+         * Error message for `businessPresence`.
+         */
         public Data withBusinessPresence(String businessPresence) {
             Utils.checkNotNull(businessPresence, "businessPresence");
             this.businessPresence = Optional.ofNullable(businessPresence);
@@ -378,6 +443,9 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Error message for `businessPresence`.
+         */
         public Data withBusinessPresence(Optional<String> businessPresence) {
             Utils.checkNotNull(businessPresence, "businessPresence");
             this.businessPresence = businessPresence;
@@ -397,6 +465,9 @@ public class UpsertUnderwritingError extends MoovError {
             return this;
         }
 
+        /**
+         * Validation errors for `volumeShareByCustomerType`.
+         */
         public Data withVolumeShareByCustomerType(VolumeShareByCustomerTypeError volumeShareByCustomerType) {
             Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
             this.volumeShareByCustomerType = Optional.ofNullable(volumeShareByCustomerType);
@@ -404,6 +475,9 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Validation errors for `volumeShareByCustomerType`.
+         */
         public Data withVolumeShareByCustomerType(Optional<? extends VolumeShareByCustomerTypeError> volumeShareByCustomerType) {
             Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
             this.volumeShareByCustomerType = volumeShareByCustomerType;
@@ -423,6 +497,9 @@ public class UpsertUnderwritingError extends MoovError {
             return this;
         }
 
+        /**
+         * Validation errors for `moneyTransfer`.
+         */
         public Data withMoneyTransfer(MoneyTransferError moneyTransfer) {
             Utils.checkNotNull(moneyTransfer, "moneyTransfer");
             this.moneyTransfer = Optional.ofNullable(moneyTransfer);
@@ -430,6 +507,9 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Validation errors for `moneyTransfer`.
+         */
         public Data withMoneyTransfer(Optional<? extends MoneyTransferError> moneyTransfer) {
             Utils.checkNotNull(moneyTransfer, "moneyTransfer");
             this.moneyTransfer = moneyTransfer;
@@ -501,6 +581,9 @@ public class UpsertUnderwritingError extends MoovError {
             return this;
         }
 
+        /**
+         * Validation errors for `volumeByCustomerType`.
+         */
         public Data withVolumeByCustomerType(VolumeByCustomerTypeError volumeByCustomerType) {
             Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
             this.volumeByCustomerType = Optional.ofNullable(volumeByCustomerType);
@@ -508,12 +591,18 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Validation errors for `volumeByCustomerType`.
+         */
         public Data withVolumeByCustomerType(Optional<? extends VolumeByCustomerTypeError> volumeByCustomerType) {
             Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
             this.volumeByCustomerType = volumeByCustomerType;
             return this;
         }
 
+        /**
+         * Validation errors for `cardVolumeDistribution`.
+         */
         public Data withCardVolumeDistribution(CardVolumeDistributionError cardVolumeDistribution) {
             Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
             this.cardVolumeDistribution = Optional.ofNullable(cardVolumeDistribution);
@@ -521,12 +610,18 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Validation errors for `cardVolumeDistribution`.
+         */
         public Data withCardVolumeDistribution(Optional<? extends CardVolumeDistributionError> cardVolumeDistribution) {
             Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
             this.cardVolumeDistribution = cardVolumeDistribution;
             return this;
         }
 
+        /**
+         * Validation errors for `fulfillment`.
+         */
         public Data withFulfillment(FulfillmentDetailsError fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = Optional.ofNullable(fulfillment);
@@ -534,6 +629,9 @@ public class UpsertUnderwritingError extends MoovError {
         }
 
 
+        /**
+         * Validation errors for `fulfillment`.
+         */
         public Data withFulfillment(Optional<? extends FulfillmentDetailsError> fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = fulfillment;
@@ -631,12 +729,18 @@ public class UpsertUnderwritingError extends MoovError {
             }
 
 
+            /**
+             * Error message for `geographicReach`.
+             */
             public Builder geographicReach(String geographicReach) {
                 Utils.checkNotNull(geographicReach, "geographicReach");
                 this.geographicReach = Optional.ofNullable(geographicReach);
                 return this;
             }
 
+            /**
+             * Error message for `geographicReach`.
+             */
             public Builder geographicReach(Optional<String> geographicReach) {
                 Utils.checkNotNull(geographicReach, "geographicReach");
                 this.geographicReach = geographicReach;
@@ -644,12 +748,18 @@ public class UpsertUnderwritingError extends MoovError {
             }
 
 
+            /**
+             * Error message for `businessPresence`.
+             */
             public Builder businessPresence(String businessPresence) {
                 Utils.checkNotNull(businessPresence, "businessPresence");
                 this.businessPresence = Optional.ofNullable(businessPresence);
                 return this;
             }
 
+            /**
+             * Error message for `businessPresence`.
+             */
             public Builder businessPresence(Optional<String> businessPresence) {
                 Utils.checkNotNull(businessPresence, "businessPresence");
                 this.businessPresence = businessPresence;
@@ -670,12 +780,18 @@ public class UpsertUnderwritingError extends MoovError {
             }
 
 
+            /**
+             * Validation errors for `volumeShareByCustomerType`.
+             */
             public Builder volumeShareByCustomerType(VolumeShareByCustomerTypeError volumeShareByCustomerType) {
                 Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
                 this.volumeShareByCustomerType = Optional.ofNullable(volumeShareByCustomerType);
                 return this;
             }
 
+            /**
+             * Validation errors for `volumeShareByCustomerType`.
+             */
             public Builder volumeShareByCustomerType(Optional<? extends VolumeShareByCustomerTypeError> volumeShareByCustomerType) {
                 Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
                 this.volumeShareByCustomerType = volumeShareByCustomerType;
@@ -696,12 +812,18 @@ public class UpsertUnderwritingError extends MoovError {
             }
 
 
+            /**
+             * Validation errors for `moneyTransfer`.
+             */
             public Builder moneyTransfer(MoneyTransferError moneyTransfer) {
                 Utils.checkNotNull(moneyTransfer, "moneyTransfer");
                 this.moneyTransfer = Optional.ofNullable(moneyTransfer);
                 return this;
             }
 
+            /**
+             * Validation errors for `moneyTransfer`.
+             */
             public Builder moneyTransfer(Optional<? extends MoneyTransferError> moneyTransfer) {
                 Utils.checkNotNull(moneyTransfer, "moneyTransfer");
                 this.moneyTransfer = moneyTransfer;
@@ -774,12 +896,18 @@ public class UpsertUnderwritingError extends MoovError {
             }
 
 
+            /**
+             * Validation errors for `volumeByCustomerType`.
+             */
             public Builder volumeByCustomerType(VolumeByCustomerTypeError volumeByCustomerType) {
                 Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
                 this.volumeByCustomerType = Optional.ofNullable(volumeByCustomerType);
                 return this;
             }
 
+            /**
+             * Validation errors for `volumeByCustomerType`.
+             */
             public Builder volumeByCustomerType(Optional<? extends VolumeByCustomerTypeError> volumeByCustomerType) {
                 Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
                 this.volumeByCustomerType = volumeByCustomerType;
@@ -787,12 +915,18 @@ public class UpsertUnderwritingError extends MoovError {
             }
 
 
+            /**
+             * Validation errors for `cardVolumeDistribution`.
+             */
             public Builder cardVolumeDistribution(CardVolumeDistributionError cardVolumeDistribution) {
                 Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
                 this.cardVolumeDistribution = Optional.ofNullable(cardVolumeDistribution);
                 return this;
             }
 
+            /**
+             * Validation errors for `cardVolumeDistribution`.
+             */
             public Builder cardVolumeDistribution(Optional<? extends CardVolumeDistributionError> cardVolumeDistribution) {
                 Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
                 this.cardVolumeDistribution = cardVolumeDistribution;
@@ -800,12 +934,18 @@ public class UpsertUnderwritingError extends MoovError {
             }
 
 
+            /**
+             * Validation errors for `fulfillment`.
+             */
             public Builder fulfillment(FulfillmentDetailsError fulfillment) {
                 Utils.checkNotNull(fulfillment, "fulfillment");
                 this.fulfillment = Optional.ofNullable(fulfillment);
                 return this;
             }
 
+            /**
+             * Validation errors for `fulfillment`.
+             */
             public Builder fulfillment(Optional<? extends FulfillmentDetailsError> fulfillment) {
                 Utils.checkNotNull(fulfillment, "fulfillment");
                 this.fulfillment = fulfillment;

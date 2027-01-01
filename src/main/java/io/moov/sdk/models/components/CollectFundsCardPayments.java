@@ -15,31 +15,46 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * CollectFundsCardPayments
+ * 
+ * <p>Underwriting data for the `collect-funds.card-payments` capability.
+ */
 public class CollectFundsCardPayments {
     /**
-     * Describes the distribution of card transactions by payment method.
+     * How the business's card transactions are split across in-person, mail or phone, and online payments.
+     * The percentages must total 100.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("cardAcceptanceMethods")
     private Optional<? extends CardAcceptanceMethods> cardAcceptanceMethods;
 
-
+    /**
+     * Whether the business currently accepts card payments.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("currentlyAcceptsCards")
     private Optional<Boolean> currentlyAcceptsCards;
 
-
+    /**
+     * Estimated transaction activity for accepting card payments.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("estimatedActivity")
     private Optional<? extends EstimatedActivity> estimatedActivity;
 
-
+    /**
+     * How and when customers receive what they purchase. May be required when
+     * `cardAcceptanceMethods.inPersonPercentage` is less than 80.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("fulfillment")
     private Optional<? extends Fulfillment> fulfillment;
 
-
+    /**
+     * The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is
+     * less than 80.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("refundPolicy")
     private Optional<? extends RefundPolicy> refundPolicy;
@@ -69,7 +84,8 @@ public class CollectFundsCardPayments {
     }
 
     /**
-     * Describes the distribution of card transactions by payment method.
+     * How the business's card transactions are split across in-person, mail or phone, and online payments.
+     * The percentages must total 100.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -77,23 +93,37 @@ public class CollectFundsCardPayments {
         return (Optional<CardAcceptanceMethods>) cardAcceptanceMethods;
     }
 
+    /**
+     * Whether the business currently accepts card payments.
+     */
     @JsonIgnore
     public Optional<Boolean> currentlyAcceptsCards() {
         return currentlyAcceptsCards;
     }
 
+    /**
+     * Estimated transaction activity for accepting card payments.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<EstimatedActivity> estimatedActivity() {
         return (Optional<EstimatedActivity>) estimatedActivity;
     }
 
+    /**
+     * How and when customers receive what they purchase. May be required when
+     * `cardAcceptanceMethods.inPersonPercentage` is less than 80.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<Fulfillment> fulfillment() {
         return (Optional<Fulfillment>) fulfillment;
     }
 
+    /**
+     * The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is
+     * less than 80.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<RefundPolicy> refundPolicy() {
@@ -106,7 +136,8 @@ public class CollectFundsCardPayments {
 
 
     /**
-     * Describes the distribution of card transactions by payment method.
+     * How the business's card transactions are split across in-person, mail or phone, and online payments.
+     * The percentages must total 100.
      */
     public CollectFundsCardPayments withCardAcceptanceMethods(CardAcceptanceMethods cardAcceptanceMethods) {
         Utils.checkNotNull(cardAcceptanceMethods, "cardAcceptanceMethods");
@@ -116,7 +147,8 @@ public class CollectFundsCardPayments {
 
 
     /**
-     * Describes the distribution of card transactions by payment method.
+     * How the business's card transactions are split across in-person, mail or phone, and online payments.
+     * The percentages must total 100.
      */
     public CollectFundsCardPayments withCardAcceptanceMethods(Optional<? extends CardAcceptanceMethods> cardAcceptanceMethods) {
         Utils.checkNotNull(cardAcceptanceMethods, "cardAcceptanceMethods");
@@ -124,6 +156,9 @@ public class CollectFundsCardPayments {
         return this;
     }
 
+    /**
+     * Whether the business currently accepts card payments.
+     */
     public CollectFundsCardPayments withCurrentlyAcceptsCards(boolean currentlyAcceptsCards) {
         Utils.checkNotNull(currentlyAcceptsCards, "currentlyAcceptsCards");
         this.currentlyAcceptsCards = Optional.ofNullable(currentlyAcceptsCards);
@@ -131,12 +166,18 @@ public class CollectFundsCardPayments {
     }
 
 
+    /**
+     * Whether the business currently accepts card payments.
+     */
     public CollectFundsCardPayments withCurrentlyAcceptsCards(Optional<Boolean> currentlyAcceptsCards) {
         Utils.checkNotNull(currentlyAcceptsCards, "currentlyAcceptsCards");
         this.currentlyAcceptsCards = currentlyAcceptsCards;
         return this;
     }
 
+    /**
+     * Estimated transaction activity for accepting card payments.
+     */
     public CollectFundsCardPayments withEstimatedActivity(EstimatedActivity estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = Optional.ofNullable(estimatedActivity);
@@ -144,12 +185,19 @@ public class CollectFundsCardPayments {
     }
 
 
+    /**
+     * Estimated transaction activity for accepting card payments.
+     */
     public CollectFundsCardPayments withEstimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = estimatedActivity;
         return this;
     }
 
+    /**
+     * How and when customers receive what they purchase. May be required when
+     * `cardAcceptanceMethods.inPersonPercentage` is less than 80.
+     */
     public CollectFundsCardPayments withFulfillment(Fulfillment fulfillment) {
         Utils.checkNotNull(fulfillment, "fulfillment");
         this.fulfillment = Optional.ofNullable(fulfillment);
@@ -157,12 +205,20 @@ public class CollectFundsCardPayments {
     }
 
 
+    /**
+     * How and when customers receive what they purchase. May be required when
+     * `cardAcceptanceMethods.inPersonPercentage` is less than 80.
+     */
     public CollectFundsCardPayments withFulfillment(Optional<? extends Fulfillment> fulfillment) {
         Utils.checkNotNull(fulfillment, "fulfillment");
         this.fulfillment = fulfillment;
         return this;
     }
 
+    /**
+     * The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is
+     * less than 80.
+     */
     public CollectFundsCardPayments withRefundPolicy(RefundPolicy refundPolicy) {
         Utils.checkNotNull(refundPolicy, "refundPolicy");
         this.refundPolicy = Optional.ofNullable(refundPolicy);
@@ -170,6 +226,10 @@ public class CollectFundsCardPayments {
     }
 
 
+    /**
+     * The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is
+     * less than 80.
+     */
     public CollectFundsCardPayments withRefundPolicy(Optional<? extends RefundPolicy> refundPolicy) {
         Utils.checkNotNull(refundPolicy, "refundPolicy");
         this.refundPolicy = refundPolicy;
@@ -229,7 +289,8 @@ public class CollectFundsCardPayments {
 
 
         /**
-         * Describes the distribution of card transactions by payment method.
+         * How the business's card transactions are split across in-person, mail or phone, and online payments.
+         * The percentages must total 100.
          */
         public Builder cardAcceptanceMethods(CardAcceptanceMethods cardAcceptanceMethods) {
             Utils.checkNotNull(cardAcceptanceMethods, "cardAcceptanceMethods");
@@ -238,7 +299,8 @@ public class CollectFundsCardPayments {
         }
 
         /**
-         * Describes the distribution of card transactions by payment method.
+         * How the business's card transactions are split across in-person, mail or phone, and online payments.
+         * The percentages must total 100.
          */
         public Builder cardAcceptanceMethods(Optional<? extends CardAcceptanceMethods> cardAcceptanceMethods) {
             Utils.checkNotNull(cardAcceptanceMethods, "cardAcceptanceMethods");
@@ -247,12 +309,18 @@ public class CollectFundsCardPayments {
         }
 
 
+        /**
+         * Whether the business currently accepts card payments.
+         */
         public Builder currentlyAcceptsCards(boolean currentlyAcceptsCards) {
             Utils.checkNotNull(currentlyAcceptsCards, "currentlyAcceptsCards");
             this.currentlyAcceptsCards = Optional.ofNullable(currentlyAcceptsCards);
             return this;
         }
 
+        /**
+         * Whether the business currently accepts card payments.
+         */
         public Builder currentlyAcceptsCards(Optional<Boolean> currentlyAcceptsCards) {
             Utils.checkNotNull(currentlyAcceptsCards, "currentlyAcceptsCards");
             this.currentlyAcceptsCards = currentlyAcceptsCards;
@@ -260,12 +328,18 @@ public class CollectFundsCardPayments {
         }
 
 
+        /**
+         * Estimated transaction activity for accepting card payments.
+         */
         public Builder estimatedActivity(EstimatedActivity estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = Optional.ofNullable(estimatedActivity);
             return this;
         }
 
+        /**
+         * Estimated transaction activity for accepting card payments.
+         */
         public Builder estimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = estimatedActivity;
@@ -273,12 +347,20 @@ public class CollectFundsCardPayments {
         }
 
 
+        /**
+         * How and when customers receive what they purchase. May be required when
+         * `cardAcceptanceMethods.inPersonPercentage` is less than 80.
+         */
         public Builder fulfillment(Fulfillment fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = Optional.ofNullable(fulfillment);
             return this;
         }
 
+        /**
+         * How and when customers receive what they purchase. May be required when
+         * `cardAcceptanceMethods.inPersonPercentage` is less than 80.
+         */
         public Builder fulfillment(Optional<? extends Fulfillment> fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = fulfillment;
@@ -286,12 +368,20 @@ public class CollectFundsCardPayments {
         }
 
 
+        /**
+         * The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is
+         * less than 80.
+         */
         public Builder refundPolicy(RefundPolicy refundPolicy) {
             Utils.checkNotNull(refundPolicy, "refundPolicy");
             this.refundPolicy = Optional.ofNullable(refundPolicy);
             return this;
         }
 
+        /**
+         * The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is
+         * less than 80.
+         */
         public Builder refundPolicy(Optional<? extends RefundPolicy> refundPolicy) {
             Utils.checkNotNull(refundPolicy, "refundPolicy");
             this.refundPolicy = refundPolicy;

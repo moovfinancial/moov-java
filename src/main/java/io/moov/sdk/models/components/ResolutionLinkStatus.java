@@ -18,11 +18,6 @@ import java.util.Optional;
  * without runtime errors. Instances are immutable singletons with reference equality.
  * Use {@code asEnum()} for switch expressions.
  */
-/**
- * ResolutionLinkStatus
- * 
- * <p>The status of a resolution link.
- */
 public class ResolutionLinkStatus {
 
     public static final ResolutionLinkStatus ACTIVE = new ResolutionLinkStatus("active");

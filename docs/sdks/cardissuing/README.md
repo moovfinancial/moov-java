@@ -20,8 +20,18 @@ guide for more information.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [createIncremental](#createincremental) - Create a simulated incremental authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+guide for more information.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [createReversal](#createreversal) - Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
 guide for more information.
+
+To reverse part of the authorization, send an `amount`:
+- With an `amount` less than the authorized amount, the reversal is partial and the authorization stays `pending`.
+- If `amount` is omitted or equal to the authorized amount, the reversal is full and the status becomes `canceled`.
+- An amount greater than the authorized amount or less than or equal to zero returns an error.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
@@ -242,9 +252,9 @@ public class Application {
 | models/errors/ClearingSimulationValidationError | 422                                             | application/json                                |
 | models/errors/APIException                      | 4XX, 5XX                                        | \*/\*                                           |
 
-## createReversal
+## createIncremental
 
-Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+Create a simulated incremental authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
 guide for more information.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
@@ -252,19 +262,21 @@ you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 
 ### Example Usage
 
-<!-- UsageSnippet language="java" operationID="createReversalSimulation" method="post" path="/issuing/simulations/{accountID}/authorizations/{authorizationID}/reversals" -->
+<!-- UsageSnippet language="java" operationID="createIncrementalSimulation" method="post" path="/issuing/simulations/{accountID}/authorizations/{authorizationID}/increments" -->
 ```java
 package hello.world;
 
 import io.moov.sdk.Moov;
+import io.moov.sdk.models.components.CreateIncrementalAuthorizationSimulation;
 import io.moov.sdk.models.components.Security;
 import io.moov.sdk.models.errors.GenericError;
-import io.moov.sdk.models.operations.CreateReversalSimulationResponse;
+import io.moov.sdk.models.errors.IncrementalAuthorizationSimulationValidationError;
+import io.moov.sdk.models.operations.CreateIncrementalSimulationResponse;
 import java.lang.Exception;
 
 public class Application {
 
-    public static void main(String[] args) throws GenericError, Exception {
+    public static void main(String[] args) throws GenericError, IncrementalAuthorizationSimulationValidationError, Exception {
 
         Moov sdk = Moov.builder()
                 .security(Security.builder()
@@ -273,9 +285,12 @@ public class Application {
                     .build())
             .build();
 
-        CreateReversalSimulationResponse res = sdk.cardIssuing().createReversal()
+        CreateIncrementalSimulationResponse res = sdk.cardIssuing().createIncremental()
                 .accountID("<id>")
                 .authorizationID("<id>")
+                .createIncrementalAuthorizationSimulation(CreateIncrementalAuthorizationSimulation.builder()
+                    .amount("-14.89")
+                    .build())
                 .call();
 
         if (res.issuedCardAuthorization().isPresent()) {
@@ -287,10 +302,84 @@ public class Application {
 
 ### Parameters
 
-| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `accountID`                                              | *String*                                                 | :heavy_check_mark:                                       | The Moov business account for which the card was issued. |
-| `authorizationID`                                        | *String*                                                 | :heavy_check_mark:                                       | The ID of the authorization to reverse.                  |
+| Parameter                                                                                                       | Type                                                                                                            | Required                                                                                                        | Description                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `accountID`                                                                                                     | *String*                                                                                                        | :heavy_check_mark:                                                                                              | The Moov business account for which the card was issued.                                                        |
+| `authorizationID`                                                                                               | *String*                                                                                                        | :heavy_check_mark:                                                                                              | The ID of the authorization to increment.                                                                       |
+| `createIncrementalAuthorizationSimulation`                                                                      | [CreateIncrementalAuthorizationSimulation](../../models/components/CreateIncrementalAuthorizationSimulation.md) | :heavy_check_mark:                                                                                              | N/A                                                                                                             |
+
+### Response
+
+**[CreateIncrementalSimulationResponse](../../models/operations/CreateIncrementalSimulationResponse.md)**
+
+### Errors
+
+| Error Type                                                      | Status Code                                                     | Content Type                                                    |
+| --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| models/errors/GenericError                                      | 400, 409                                                        | application/json                                                |
+| models/errors/IncrementalAuthorizationSimulationValidationError | 422                                                             | application/json                                                |
+| models/errors/APIException                                      | 4XX, 5XX                                                        | \*/\*                                                           |
+
+## createReversal
+
+Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+guide for more information.
+
+To reverse part of the authorization, send an `amount`:
+- With an `amount` less than the authorized amount, the reversal is partial and the authorization stays `pending`.
+- If `amount` is omitted or equal to the authorized amount, the reversal is full and the status becomes `canceled`.
+- An amount greater than the authorized amount or less than or equal to zero returns an error.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="createReversalSimulation" method="post" path="/issuing/simulations/{accountID}/authorizations/{authorizationID}/reversals" -->
+```java
+package hello.world;
+
+import io.moov.sdk.Moov;
+import io.moov.sdk.models.components.CreateReversalSimulation;
+import io.moov.sdk.models.components.Security;
+import io.moov.sdk.models.errors.GenericError;
+import io.moov.sdk.models.errors.ReversalSimulationValidationError;
+import io.moov.sdk.models.operations.CreateReversalSimulationResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws GenericError, ReversalSimulationValidationError, Exception {
+
+        Moov sdk = Moov.builder()
+                .security(Security.builder()
+                    .username("")
+                    .password("")
+                    .build())
+            .build();
+
+        CreateReversalSimulationResponse res = sdk.cardIssuing().createReversal()
+                .accountID("<id>")
+                .authorizationID("<id>")
+                .createReversalSimulation(CreateReversalSimulation.builder()
+                    .amount("-14.89")
+                    .build())
+                .call();
+
+        if (res.issuedCardAuthorization().isPresent()) {
+            System.out.println(res.issuedCardAuthorization().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `accountID`                                                                                | *String*                                                                                   | :heavy_check_mark:                                                                         | The Moov business account for which the card was issued.                                   |
+| `authorizationID`                                                                          | *String*                                                                                   | :heavy_check_mark:                                                                         | The ID of the authorization to reverse.                                                    |
+| `createReversalSimulation`                                                                 | [Optional\<CreateReversalSimulation>](../../models/components/CreateReversalSimulation.md) | :heavy_minus_sign:                                                                         | N/A                                                                                        |
 
 ### Response
 
@@ -298,10 +387,11 @@ public class Application {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| models/errors/GenericError | 400, 409                   | application/json           |
-| models/errors/APIException | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                      | Status Code                                     | Content Type                                    |
+| ----------------------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
+| models/errors/GenericError                      | 400, 409                                        | application/json                                |
+| models/errors/ReversalSimulationValidationError | 422                                             | application/json                                |
+| models/errors/APIException                      | 4XX, 5XX                                        | \*/\*                                           |
 
 ## request
 

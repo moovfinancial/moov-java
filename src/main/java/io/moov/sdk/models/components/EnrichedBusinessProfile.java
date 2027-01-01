@@ -31,7 +31,9 @@ public class EnrichedBusinessProfile {
     @JsonProperty("industryCodes")
     private Optional<? extends EnrichedIndustryCodes> industryCodes;
 
-
+    /**
+     * The legal name under which the entity is registered.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("legalBusinessName")
     private Optional<String> legalBusinessName;
@@ -90,6 +92,9 @@ public class EnrichedBusinessProfile {
         return (Optional<EnrichedIndustryCodes>) industryCodes;
     }
 
+    /**
+     * The legal name under which the entity is registered.
+     */
     @JsonIgnore
     public Optional<String> legalBusinessName() {
         return legalBusinessName;
@@ -150,6 +155,9 @@ public class EnrichedBusinessProfile {
         return this;
     }
 
+    /**
+     * The legal name under which the entity is registered.
+     */
     public EnrichedBusinessProfile withLegalBusinessName(String legalBusinessName) {
         Utils.checkNotNull(legalBusinessName, "legalBusinessName");
         this.legalBusinessName = Optional.ofNullable(legalBusinessName);
@@ -157,6 +165,9 @@ public class EnrichedBusinessProfile {
     }
 
 
+    /**
+     * The legal name under which the entity is registered.
+     */
     public EnrichedBusinessProfile withLegalBusinessName(Optional<String> legalBusinessName) {
         Utils.checkNotNull(legalBusinessName, "legalBusinessName");
         this.legalBusinessName = legalBusinessName;
@@ -284,12 +295,18 @@ public class EnrichedBusinessProfile {
         }
 
 
+        /**
+         * The legal name under which the entity is registered.
+         */
         public Builder legalBusinessName(String legalBusinessName) {
             Utils.checkNotNull(legalBusinessName, "legalBusinessName");
             this.legalBusinessName = Optional.ofNullable(legalBusinessName);
             return this;
         }
 
+        /**
+         * The legal name under which the entity is registered.
+         */
         public Builder legalBusinessName(Optional<String> legalBusinessName) {
             Utils.checkNotNull(legalBusinessName, "legalBusinessName");
             this.legalBusinessName = legalBusinessName;

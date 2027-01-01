@@ -13,14 +13,22 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * VolumeByCustomerTypeError
+ * 
+ * <p>Validation errors for `volumeByCustomerType`.
+ */
 public class VolumeByCustomerTypeError {
-
+    /**
+     * Error message for `businessToBusinessPercentage`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("businessToBusinessPercentage")
     private Optional<String> businessToBusinessPercentage;
 
-
+    /**
+     * Error message for `consumerToBusinessPercentage`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("consumerToBusinessPercentage")
     private Optional<String> consumerToBusinessPercentage;
@@ -39,11 +47,17 @@ public class VolumeByCustomerTypeError {
         this(Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Error message for `businessToBusinessPercentage`.
+     */
     @JsonIgnore
     public Optional<String> businessToBusinessPercentage() {
         return businessToBusinessPercentage;
     }
 
+    /**
+     * Error message for `consumerToBusinessPercentage`.
+     */
     @JsonIgnore
     public Optional<String> consumerToBusinessPercentage() {
         return consumerToBusinessPercentage;
@@ -54,6 +68,9 @@ public class VolumeByCustomerTypeError {
     }
 
 
+    /**
+     * Error message for `businessToBusinessPercentage`.
+     */
     public VolumeByCustomerTypeError withBusinessToBusinessPercentage(String businessToBusinessPercentage) {
         Utils.checkNotNull(businessToBusinessPercentage, "businessToBusinessPercentage");
         this.businessToBusinessPercentage = Optional.ofNullable(businessToBusinessPercentage);
@@ -61,12 +78,18 @@ public class VolumeByCustomerTypeError {
     }
 
 
+    /**
+     * Error message for `businessToBusinessPercentage`.
+     */
     public VolumeByCustomerTypeError withBusinessToBusinessPercentage(Optional<String> businessToBusinessPercentage) {
         Utils.checkNotNull(businessToBusinessPercentage, "businessToBusinessPercentage");
         this.businessToBusinessPercentage = businessToBusinessPercentage;
         return this;
     }
 
+    /**
+     * Error message for `consumerToBusinessPercentage`.
+     */
     public VolumeByCustomerTypeError withConsumerToBusinessPercentage(String consumerToBusinessPercentage) {
         Utils.checkNotNull(consumerToBusinessPercentage, "consumerToBusinessPercentage");
         this.consumerToBusinessPercentage = Optional.ofNullable(consumerToBusinessPercentage);
@@ -74,6 +97,9 @@ public class VolumeByCustomerTypeError {
     }
 
 
+    /**
+     * Error message for `consumerToBusinessPercentage`.
+     */
     public VolumeByCustomerTypeError withConsumerToBusinessPercentage(Optional<String> consumerToBusinessPercentage) {
         Utils.checkNotNull(consumerToBusinessPercentage, "consumerToBusinessPercentage");
         this.consumerToBusinessPercentage = consumerToBusinessPercentage;
@@ -119,12 +145,18 @@ public class VolumeByCustomerTypeError {
         }
 
 
+        /**
+         * Error message for `businessToBusinessPercentage`.
+         */
         public Builder businessToBusinessPercentage(String businessToBusinessPercentage) {
             Utils.checkNotNull(businessToBusinessPercentage, "businessToBusinessPercentage");
             this.businessToBusinessPercentage = Optional.ofNullable(businessToBusinessPercentage);
             return this;
         }
 
+        /**
+         * Error message for `businessToBusinessPercentage`.
+         */
         public Builder businessToBusinessPercentage(Optional<String> businessToBusinessPercentage) {
             Utils.checkNotNull(businessToBusinessPercentage, "businessToBusinessPercentage");
             this.businessToBusinessPercentage = businessToBusinessPercentage;
@@ -132,12 +164,18 @@ public class VolumeByCustomerTypeError {
         }
 
 
+        /**
+         * Error message for `consumerToBusinessPercentage`.
+         */
         public Builder consumerToBusinessPercentage(String consumerToBusinessPercentage) {
             Utils.checkNotNull(consumerToBusinessPercentage, "consumerToBusinessPercentage");
             this.consumerToBusinessPercentage = Optional.ofNullable(consumerToBusinessPercentage);
             return this;
         }
 
+        /**
+         * Error message for `consumerToBusinessPercentage`.
+         */
         public Builder consumerToBusinessPercentage(Optional<String> consumerToBusinessPercentage) {
             Utils.checkNotNull(consumerToBusinessPercentage, "consumerToBusinessPercentage");
             this.consumerToBusinessPercentage = consumerToBusinessPercentage;

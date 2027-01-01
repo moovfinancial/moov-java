@@ -6,7 +6,7 @@ package io.moov.sdk.models.operations;
 import static io.moov.sdk.operations.Operations.RequestOperation;
 
 import io.moov.sdk.SDKConfiguration;
-import io.moov.sdk.operations.CreateReversalSimulation;
+import io.moov.sdk.models.components.CreateReversalSimulation;
 import io.moov.sdk.utils.Headers;
 import io.moov.sdk.utils.Options;
 import io.moov.sdk.utils.Utils;
@@ -18,6 +18,7 @@ public class CreateReversalSimulationRequestBuilder {
 
     private String accountID;
     private String authorizationID;
+    private Optional<? extends CreateReversalSimulation> createReversalSimulation = Optional.empty();
     private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
@@ -38,6 +39,18 @@ public class CreateReversalSimulationRequestBuilder {
         return this;
     }
                 
+    public CreateReversalSimulationRequestBuilder createReversalSimulation(CreateReversalSimulation createReversalSimulation) {
+        Utils.checkNotNull(createReversalSimulation, "createReversalSimulation");
+        this.createReversalSimulation = Optional.of(createReversalSimulation);
+        return this;
+    }
+
+    public CreateReversalSimulationRequestBuilder createReversalSimulation(Optional<? extends CreateReversalSimulation> createReversalSimulation) {
+        Utils.checkNotNull(createReversalSimulation, "createReversalSimulation");
+        this.createReversalSimulation = createReversalSimulation;
+        return this;
+    }
+                
     public CreateReversalSimulationRequestBuilder timeout(Duration timeout) {
         Utils.checkNotNull(timeout, "timeout");
         this.timeout = Optional.of(timeout);
@@ -54,7 +67,8 @@ public class CreateReversalSimulationRequestBuilder {
     private CreateReversalSimulationRequest buildRequest() {
 
         CreateReversalSimulationRequest request = new CreateReversalSimulationRequest(accountID,
-            authorizationID);
+            authorizationID,
+            createReversalSimulation);
 
         return request;
     }
@@ -65,7 +79,7 @@ public class CreateReversalSimulationRequestBuilder {
             .build());
 
         RequestOperation<CreateReversalSimulationRequest, CreateReversalSimulationResponse> operation
-              = new CreateReversalSimulation.Sync(sdkConfiguration, options, _headers);
+              = new io.moov.sdk.operations.CreateReversalSimulation.Sync(sdkConfiguration, options, _headers);
         CreateReversalSimulationRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

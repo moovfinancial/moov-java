@@ -14,9 +14,15 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * SendFundsPushToCard
+ * 
+ * <p>Underwriting data for the `send-funds.push-to-card` capability.
+ */
 public class SendFundsPushToCard {
-
+    /**
+     * Estimated transaction activity for sending funds through push-to-card transfers.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("estimatedActivity")
     private Optional<? extends EstimatedActivity> estimatedActivity;
@@ -32,6 +38,9 @@ public class SendFundsPushToCard {
         this(Optional.empty());
     }
 
+    /**
+     * Estimated transaction activity for sending funds through push-to-card transfers.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<EstimatedActivity> estimatedActivity() {
@@ -43,6 +52,9 @@ public class SendFundsPushToCard {
     }
 
 
+    /**
+     * Estimated transaction activity for sending funds through push-to-card transfers.
+     */
     public SendFundsPushToCard withEstimatedActivity(EstimatedActivity estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = Optional.ofNullable(estimatedActivity);
@@ -50,6 +62,9 @@ public class SendFundsPushToCard {
     }
 
 
+    /**
+     * Estimated transaction activity for sending funds through push-to-card transfers.
+     */
     public SendFundsPushToCard withEstimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = estimatedActivity;
@@ -91,12 +106,18 @@ public class SendFundsPushToCard {
         }
 
 
+        /**
+         * Estimated transaction activity for sending funds through push-to-card transfers.
+         */
         public Builder estimatedActivity(EstimatedActivity estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = Optional.ofNullable(estimatedActivity);
             return this;
         }
 
+        /**
+         * Estimated transaction activity for sending funds through push-to-card transfers.
+         */
         public Builder estimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = estimatedActivity;

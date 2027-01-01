@@ -8,6 +8,8 @@ import static io.moov.sdk.operations.Operations.RequestOperation;
 
 import io.moov.sdk.models.components.CreateAuthorizationSimulation;
 import io.moov.sdk.models.components.CreateClearingSimulation;
+import io.moov.sdk.models.components.CreateIncrementalAuthorizationSimulation;
+import io.moov.sdk.models.components.CreateReversalSimulation;
 import io.moov.sdk.models.components.RequestCard;
 import io.moov.sdk.models.components.UpdateIssuedCard;
 import io.moov.sdk.models.operations.CreateAuthorizationSimulationRequest;
@@ -16,6 +18,9 @@ import io.moov.sdk.models.operations.CreateAuthorizationSimulationResponse;
 import io.moov.sdk.models.operations.CreateClearingSimulationRequest;
 import io.moov.sdk.models.operations.CreateClearingSimulationRequestBuilder;
 import io.moov.sdk.models.operations.CreateClearingSimulationResponse;
+import io.moov.sdk.models.operations.CreateIncrementalSimulationRequest;
+import io.moov.sdk.models.operations.CreateIncrementalSimulationRequestBuilder;
+import io.moov.sdk.models.operations.CreateIncrementalSimulationResponse;
 import io.moov.sdk.models.operations.CreateReversalSimulationRequest;
 import io.moov.sdk.models.operations.CreateReversalSimulationRequestBuilder;
 import io.moov.sdk.models.operations.CreateReversalSimulationResponse;
@@ -36,7 +41,7 @@ import io.moov.sdk.models.operations.RequestCardResponse;
 import io.moov.sdk.models.operations.UpdateIssuedCardRequest;
 import io.moov.sdk.models.operations.UpdateIssuedCardRequestBuilder;
 import io.moov.sdk.models.operations.UpdateIssuedCardResponse;
-import io.moov.sdk.operations.CreateReversalSimulation;
+import io.moov.sdk.operations.CreateIncrementalSimulation;
 import io.moov.sdk.operations.GetFullIssuedCard;
 import io.moov.sdk.operations.GetIssuedCard;
 import io.moov.sdk.operations.ListIssuedCards;
@@ -236,9 +241,84 @@ public class CardIssuing {
     }
 
     /**
+     * Create a simulated incremental authorization on an issued card in test mode. See our [test
+     * mode](https://docs.moov.io/guides/get-started/test-mode)
+     * guide for more information.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @return The call builder
+     */
+    public CreateIncrementalSimulationRequestBuilder createIncremental() {
+        return new CreateIncrementalSimulationRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Create a simulated incremental authorization on an issued card in test mode. See our [test
+     * mode](https://docs.moov.io/guides/get-started/test-mode)
+     * guide for more information.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov business account for which the card was issued.
+     * @param authorizationID The ID of the authorization to increment.
+     * @param createIncrementalAuthorizationSimulation 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateIncrementalSimulationResponse createIncremental(
+            String accountID, String authorizationID,
+            CreateIncrementalAuthorizationSimulation createIncrementalAuthorizationSimulation) {
+        return createIncremental(accountID, authorizationID, createIncrementalAuthorizationSimulation,
+            Optional.empty());
+    }
+
+    /**
+     * Create a simulated incremental authorization on an issued card in test mode. See our [test
+     * mode](https://docs.moov.io/guides/get-started/test-mode)
+     * guide for more information.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov business account for which the card was issued.
+     * @param authorizationID The ID of the authorization to increment.
+     * @param createIncrementalAuthorizationSimulation 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateIncrementalSimulationResponse createIncremental(
+            String accountID, String authorizationID,
+            CreateIncrementalAuthorizationSimulation createIncrementalAuthorizationSimulation, Optional<Options> options) {
+        CreateIncrementalSimulationRequest request =
+            CreateIncrementalSimulationRequest
+                .builder()
+                .accountID(accountID)
+                .authorizationID(authorizationID)
+                .createIncrementalAuthorizationSimulation(createIncrementalAuthorizationSimulation)
+                .build();
+        RequestOperation<CreateIncrementalSimulationRequest, CreateIncrementalSimulationResponse> operation
+              = new CreateIncrementalSimulation.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
      * Create a simulated reversal for an authorization on an issued card in test mode. See our [test
      * mode](https://docs.moov.io/guides/get-started/test-mode)
      * guide for more information.
+     * 
+     * <p>To reverse part of the authorization, send an `amount`:
+     * - With an `amount` less than the authorized amount, the reversal is partial and the authorization
+     * stays `pending`.
+     * - If `amount` is omitted or equal to the authorized amount, the reversal is full and the status
+     * becomes `canceled`.
+     * - An amount greater than the authorized amount or less than or equal to zero returns an error.
      * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/)
@@ -255,6 +335,13 @@ public class CardIssuing {
      * mode](https://docs.moov.io/guides/get-started/test-mode)
      * guide for more information.
      * 
+     * <p>To reverse part of the authorization, send an `amount`:
+     * - With an `amount` less than the authorized amount, the reversal is partial and the authorization
+     * stays `pending`.
+     * - If `amount` is omitted or equal to the authorized amount, the reversal is full and the status
+     * becomes `canceled`.
+     * - An amount greater than the authorized amount or less than or equal to zero returns an error.
+     * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/)
      * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
@@ -265,7 +352,8 @@ public class CardIssuing {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateReversalSimulationResponse createReversal(String accountID, String authorizationID) {
-        return createReversal(accountID, authorizationID, Optional.empty());
+        return createReversal(accountID, authorizationID, Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -273,27 +361,65 @@ public class CardIssuing {
      * mode](https://docs.moov.io/guides/get-started/test-mode)
      * guide for more information.
      * 
+     * <p>To reverse part of the authorization, send an `amount`:
+     * - With an `amount` less than the authorized amount, the reversal is partial and the authorization
+     * stays `pending`.
+     * - If `amount` is omitted or equal to the authorized amount, the reversal is full and the status
+     * becomes `canceled`.
+     * - An amount greater than the authorized amount or less than or equal to zero returns an error.
+     * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/)
      * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
      * 
      * @param accountID The Moov business account for which the card was issued.
      * @param authorizationID The ID of the authorization to reverse.
+     * @param createReversalSimulation 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateReversalSimulationResponse createReversal(
+            String accountID, String authorizationID,
+            Optional<? extends CreateReversalSimulation> createReversalSimulation) {
+        return createReversal(accountID, authorizationID, createReversalSimulation,
+            Optional.empty());
+    }
+
+    /**
+     * Create a simulated reversal for an authorization on an issued card in test mode. See our [test
+     * mode](https://docs.moov.io/guides/get-started/test-mode)
+     * guide for more information.
+     * 
+     * <p>To reverse part of the authorization, send an `amount`:
+     * - With an `amount` less than the authorized amount, the reversal is partial and the authorization
+     * stays `pending`.
+     * - If `amount` is omitted or equal to the authorized amount, the reversal is full and the status
+     * becomes `canceled`.
+     * - An amount greater than the authorized amount or less than or equal to zero returns an error.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov business account for which the card was issued.
+     * @param authorizationID The ID of the authorization to reverse.
+     * @param createReversalSimulation 
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateReversalSimulationResponse createReversal(
             String accountID, String authorizationID,
-            Optional<Options> options) {
+            Optional<? extends CreateReversalSimulation> createReversalSimulation, Optional<Options> options) {
         CreateReversalSimulationRequest request =
             CreateReversalSimulationRequest
                 .builder()
                 .accountID(accountID)
                 .authorizationID(authorizationID)
+                .createReversalSimulation(createReversalSimulation)
                 .build();
         RequestOperation<CreateReversalSimulationRequest, CreateReversalSimulationResponse> operation
-              = new CreateReversalSimulation.Sync(sdkConfiguration, options, _headers);
+              = new io.moov.sdk.operations.CreateReversalSimulation.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

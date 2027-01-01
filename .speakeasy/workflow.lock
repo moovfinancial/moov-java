@@ -1,4 +1,4 @@
-speakeasyVersion: 1.814.4
+speakeasyVersion: 1.814.8
 sources:
     dev:
         sourceNamespace: api-dev
@@ -8,18 +8,18 @@ sources:
             - latest
     latest:
         sourceNamespace: api-v2026.10.00
-        sourceRevisionDigest: sha256:3f7fdd0328d7d70163deaff07ef6ba2c902655928dd6a97022213a6b83ddef18
-        sourceBlobDigest: sha256:4121ad130b162ff490f6ea4426a52f9bf6fd0254ac61bfb4d847ea9d9638313e
+        sourceRevisionDigest: sha256:cfd4c9c530b4a6a6971c9a7a91fc9b23f58018b099901a72a1c80e898fc1fbca
+        sourceBlobDigest: sha256:610fa36384f037f6a215c7806fe124cfa5107da455f4f519280490e6abb2d8dd
         tags:
             - latest
 targets:
     latest:
         source: latest
         sourceNamespace: api-v2026.10.00
-        sourceRevisionDigest: sha256:3f7fdd0328d7d70163deaff07ef6ba2c902655928dd6a97022213a6b83ddef18
-        sourceBlobDigest: sha256:4121ad130b162ff490f6ea4426a52f9bf6fd0254ac61bfb4d847ea9d9638313e
+        sourceRevisionDigest: sha256:cfd4c9c530b4a6a6971c9a7a91fc9b23f58018b099901a72a1c80e898fc1fbca
+        sourceBlobDigest: sha256:610fa36384f037f6a215c7806fe124cfa5107da455f4f519280490e6abb2d8dd
         codeSamplesNamespace: v2026.10.00-java-code-samples
-        codeSamplesRevisionDigest: sha256:808c212b69415d8c74c0a6813a480daa2ba083a6252ceb8bc2f95a9b403355ea
+        codeSamplesRevisionDigest: sha256:86fe029b56d0afe0cb35a6b71802d1e82f56b220aa52c050eed8321f92f66c81
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

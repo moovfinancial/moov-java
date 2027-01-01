@@ -17,18 +17,26 @@ import java.util.Optional;
 
 
 public class EstimatedActivity {
-
+    /**
+     * The expected average transaction amount, in whole US dollars.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("averageTransactionAmount")
     private Optional<Long> averageTransactionAmount;
 
-
+    /**
+     * The expected largest single transaction amount, in whole US dollars.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("maximumTransactionAmount")
     private Optional<Long> maximumTransactionAmount;
 
     /**
-     * The low value in each range is included. The high value in each range is excluded.
+     * The expected total dollar amount of transactions a business will process in a typical month,
+     * expressed as a range in US dollars.
+     * 
+     * <p>Each range includes its lower bound and excludes its upper bound. For example, `10k-50k` covers
+     * monthly volume of at least $10,000 and less than $50,000.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("monthlyVolumeRange")
@@ -51,18 +59,28 @@ public class EstimatedActivity {
         this(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
+    /**
+     * The expected average transaction amount, in whole US dollars.
+     */
     @JsonIgnore
     public Optional<Long> averageTransactionAmount() {
         return averageTransactionAmount;
     }
 
+    /**
+     * The expected largest single transaction amount, in whole US dollars.
+     */
     @JsonIgnore
     public Optional<Long> maximumTransactionAmount() {
         return maximumTransactionAmount;
     }
 
     /**
-     * The low value in each range is included. The high value in each range is excluded.
+     * The expected total dollar amount of transactions a business will process in a typical month,
+     * expressed as a range in US dollars.
+     * 
+     * <p>Each range includes its lower bound and excludes its upper bound. For example, `10k-50k` covers
+     * monthly volume of at least $10,000 and less than $50,000.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -75,6 +93,9 @@ public class EstimatedActivity {
     }
 
 
+    /**
+     * The expected average transaction amount, in whole US dollars.
+     */
     public EstimatedActivity withAverageTransactionAmount(long averageTransactionAmount) {
         Utils.checkNotNull(averageTransactionAmount, "averageTransactionAmount");
         this.averageTransactionAmount = Optional.ofNullable(averageTransactionAmount);
@@ -82,12 +103,18 @@ public class EstimatedActivity {
     }
 
 
+    /**
+     * The expected average transaction amount, in whole US dollars.
+     */
     public EstimatedActivity withAverageTransactionAmount(Optional<Long> averageTransactionAmount) {
         Utils.checkNotNull(averageTransactionAmount, "averageTransactionAmount");
         this.averageTransactionAmount = averageTransactionAmount;
         return this;
     }
 
+    /**
+     * The expected largest single transaction amount, in whole US dollars.
+     */
     public EstimatedActivity withMaximumTransactionAmount(long maximumTransactionAmount) {
         Utils.checkNotNull(maximumTransactionAmount, "maximumTransactionAmount");
         this.maximumTransactionAmount = Optional.ofNullable(maximumTransactionAmount);
@@ -95,6 +122,9 @@ public class EstimatedActivity {
     }
 
 
+    /**
+     * The expected largest single transaction amount, in whole US dollars.
+     */
     public EstimatedActivity withMaximumTransactionAmount(Optional<Long> maximumTransactionAmount) {
         Utils.checkNotNull(maximumTransactionAmount, "maximumTransactionAmount");
         this.maximumTransactionAmount = maximumTransactionAmount;
@@ -102,7 +132,11 @@ public class EstimatedActivity {
     }
 
     /**
-     * The low value in each range is included. The high value in each range is excluded.
+     * The expected total dollar amount of transactions a business will process in a typical month,
+     * expressed as a range in US dollars.
+     * 
+     * <p>Each range includes its lower bound and excludes its upper bound. For example, `10k-50k` covers
+     * monthly volume of at least $10,000 and less than $50,000.
      */
     public EstimatedActivity withMonthlyVolumeRange(MonthlyVolumeRange monthlyVolumeRange) {
         Utils.checkNotNull(monthlyVolumeRange, "monthlyVolumeRange");
@@ -112,7 +146,11 @@ public class EstimatedActivity {
 
 
     /**
-     * The low value in each range is included. The high value in each range is excluded.
+     * The expected total dollar amount of transactions a business will process in a typical month,
+     * expressed as a range in US dollars.
+     * 
+     * <p>Each range includes its lower bound and excludes its upper bound. For example, `10k-50k` covers
+     * monthly volume of at least $10,000 and less than $50,000.
      */
     public EstimatedActivity withMonthlyVolumeRange(Optional<? extends MonthlyVolumeRange> monthlyVolumeRange) {
         Utils.checkNotNull(monthlyVolumeRange, "monthlyVolumeRange");
@@ -163,12 +201,18 @@ public class EstimatedActivity {
         }
 
 
+        /**
+         * The expected average transaction amount, in whole US dollars.
+         */
         public Builder averageTransactionAmount(long averageTransactionAmount) {
             Utils.checkNotNull(averageTransactionAmount, "averageTransactionAmount");
             this.averageTransactionAmount = Optional.ofNullable(averageTransactionAmount);
             return this;
         }
 
+        /**
+         * The expected average transaction amount, in whole US dollars.
+         */
         public Builder averageTransactionAmount(Optional<Long> averageTransactionAmount) {
             Utils.checkNotNull(averageTransactionAmount, "averageTransactionAmount");
             this.averageTransactionAmount = averageTransactionAmount;
@@ -176,12 +220,18 @@ public class EstimatedActivity {
         }
 
 
+        /**
+         * The expected largest single transaction amount, in whole US dollars.
+         */
         public Builder maximumTransactionAmount(long maximumTransactionAmount) {
             Utils.checkNotNull(maximumTransactionAmount, "maximumTransactionAmount");
             this.maximumTransactionAmount = Optional.ofNullable(maximumTransactionAmount);
             return this;
         }
 
+        /**
+         * The expected largest single transaction amount, in whole US dollars.
+         */
         public Builder maximumTransactionAmount(Optional<Long> maximumTransactionAmount) {
             Utils.checkNotNull(maximumTransactionAmount, "maximumTransactionAmount");
             this.maximumTransactionAmount = maximumTransactionAmount;
@@ -190,7 +240,11 @@ public class EstimatedActivity {
 
 
         /**
-         * The low value in each range is included. The high value in each range is excluded.
+         * The expected total dollar amount of transactions a business will process in a typical month,
+         * expressed as a range in US dollars.
+         * 
+         * <p>Each range includes its lower bound and excludes its upper bound. For example, `10k-50k` covers
+         * monthly volume of at least $10,000 and less than $50,000.
          */
         public Builder monthlyVolumeRange(MonthlyVolumeRange monthlyVolumeRange) {
             Utils.checkNotNull(monthlyVolumeRange, "monthlyVolumeRange");
@@ -199,7 +253,11 @@ public class EstimatedActivity {
         }
 
         /**
-         * The low value in each range is included. The high value in each range is excluded.
+         * The expected total dollar amount of transactions a business will process in a typical month,
+         * expressed as a range in US dollars.
+         * 
+         * <p>Each range includes its lower bound and excludes its upper bound. For example, `10k-50k` covers
+         * monthly volume of at least $10,000 and less than $50,000.
          */
         public Builder monthlyVolumeRange(Optional<? extends MonthlyVolumeRange> monthlyVolumeRange) {
             Utils.checkNotNull(monthlyVolumeRange, "monthlyVolumeRange");

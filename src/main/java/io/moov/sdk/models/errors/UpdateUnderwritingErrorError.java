@@ -34,17 +34,23 @@ public class UpdateUnderwritingErrorError {
     @JsonProperty("maxTransactionSize")
     private Optional<String> maxTransactionSize;
 
-
+    /**
+     * Validation errors for `volumeByCustomerType`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("volumeByCustomerType")
     private Optional<? extends VolumeByCustomerTypeError> volumeByCustomerType;
 
-
+    /**
+     * Validation errors for `cardVolumeDistribution`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("cardVolumeDistribution")
     private Optional<? extends CardVolumeDistributionError> cardVolumeDistribution;
 
-
+    /**
+     * Validation errors for `fulfillment`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("fulfillment")
     private Optional<? extends FulfillmentDetailsError> fulfillment;
@@ -91,18 +97,27 @@ public class UpdateUnderwritingErrorError {
         return maxTransactionSize;
     }
 
+    /**
+     * Validation errors for `volumeByCustomerType`.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<VolumeByCustomerTypeError> volumeByCustomerType() {
         return (Optional<VolumeByCustomerTypeError>) volumeByCustomerType;
     }
 
+    /**
+     * Validation errors for `cardVolumeDistribution`.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CardVolumeDistributionError> cardVolumeDistribution() {
         return (Optional<CardVolumeDistributionError>) cardVolumeDistribution;
     }
 
+    /**
+     * Validation errors for `fulfillment`.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<FulfillmentDetailsError> fulfillment() {
@@ -153,6 +168,9 @@ public class UpdateUnderwritingErrorError {
         return this;
     }
 
+    /**
+     * Validation errors for `volumeByCustomerType`.
+     */
     public UpdateUnderwritingErrorError withVolumeByCustomerType(VolumeByCustomerTypeError volumeByCustomerType) {
         Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
         this.volumeByCustomerType = Optional.ofNullable(volumeByCustomerType);
@@ -160,12 +178,18 @@ public class UpdateUnderwritingErrorError {
     }
 
 
+    /**
+     * Validation errors for `volumeByCustomerType`.
+     */
     public UpdateUnderwritingErrorError withVolumeByCustomerType(Optional<? extends VolumeByCustomerTypeError> volumeByCustomerType) {
         Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
         this.volumeByCustomerType = volumeByCustomerType;
         return this;
     }
 
+    /**
+     * Validation errors for `cardVolumeDistribution`.
+     */
     public UpdateUnderwritingErrorError withCardVolumeDistribution(CardVolumeDistributionError cardVolumeDistribution) {
         Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
         this.cardVolumeDistribution = Optional.ofNullable(cardVolumeDistribution);
@@ -173,12 +197,18 @@ public class UpdateUnderwritingErrorError {
     }
 
 
+    /**
+     * Validation errors for `cardVolumeDistribution`.
+     */
     public UpdateUnderwritingErrorError withCardVolumeDistribution(Optional<? extends CardVolumeDistributionError> cardVolumeDistribution) {
         Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
         this.cardVolumeDistribution = cardVolumeDistribution;
         return this;
     }
 
+    /**
+     * Validation errors for `fulfillment`.
+     */
     public UpdateUnderwritingErrorError withFulfillment(FulfillmentDetailsError fulfillment) {
         Utils.checkNotNull(fulfillment, "fulfillment");
         this.fulfillment = Optional.ofNullable(fulfillment);
@@ -186,6 +216,9 @@ public class UpdateUnderwritingErrorError {
     }
 
 
+    /**
+     * Validation errors for `fulfillment`.
+     */
     public UpdateUnderwritingErrorError withFulfillment(Optional<? extends FulfillmentDetailsError> fulfillment) {
         Utils.checkNotNull(fulfillment, "fulfillment");
         this.fulfillment = fulfillment;
@@ -287,12 +320,18 @@ public class UpdateUnderwritingErrorError {
         }
 
 
+        /**
+         * Validation errors for `volumeByCustomerType`.
+         */
         public Builder volumeByCustomerType(VolumeByCustomerTypeError volumeByCustomerType) {
             Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
             this.volumeByCustomerType = Optional.ofNullable(volumeByCustomerType);
             return this;
         }
 
+        /**
+         * Validation errors for `volumeByCustomerType`.
+         */
         public Builder volumeByCustomerType(Optional<? extends VolumeByCustomerTypeError> volumeByCustomerType) {
             Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
             this.volumeByCustomerType = volumeByCustomerType;
@@ -300,12 +339,18 @@ public class UpdateUnderwritingErrorError {
         }
 
 
+        /**
+         * Validation errors for `cardVolumeDistribution`.
+         */
         public Builder cardVolumeDistribution(CardVolumeDistributionError cardVolumeDistribution) {
             Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
             this.cardVolumeDistribution = Optional.ofNullable(cardVolumeDistribution);
             return this;
         }
 
+        /**
+         * Validation errors for `cardVolumeDistribution`.
+         */
         public Builder cardVolumeDistribution(Optional<? extends CardVolumeDistributionError> cardVolumeDistribution) {
             Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
             this.cardVolumeDistribution = cardVolumeDistribution;
@@ -313,12 +358,18 @@ public class UpdateUnderwritingErrorError {
         }
 
 
+        /**
+         * Validation errors for `fulfillment`.
+         */
         public Builder fulfillment(FulfillmentDetailsError fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = Optional.ofNullable(fulfillment);
             return this;
         }
 
+        /**
+         * Validation errors for `fulfillment`.
+         */
         public Builder fulfillment(Optional<? extends FulfillmentDetailsError> fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = fulfillment;

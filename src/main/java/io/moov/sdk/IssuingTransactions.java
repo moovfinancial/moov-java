@@ -300,8 +300,8 @@ public class IssuingTransactions {
      * 
      * @param accountID The Moov business account for which cards have been issued.
      * @param authorizationID 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
@@ -322,8 +322,8 @@ public class IssuingTransactions {
      * 
      * @param accountID The Moov business account for which cards have been issued.
      * @param authorizationID 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails

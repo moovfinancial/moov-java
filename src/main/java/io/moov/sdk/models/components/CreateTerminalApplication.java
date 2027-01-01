@@ -40,7 +40,19 @@ public class CreateTerminalApplication {
     private Optional<String> packageName;
 
     /**
-     * The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+     * The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint
+     * that Play Console lists for the Play app signing key. Do not register the upload key fingerprint,
+     * SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool
+     * -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must
+     * include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov
+     * stores that digest.
+     * 
+     * <p>If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest.
+     * If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+     * 
+     * <p>This field continues to work. In v2027.01 and later, use `sha256Digests`.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("sha256Digest")
@@ -103,7 +115,19 @@ public class CreateTerminalApplication {
     }
 
     /**
-     * The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+     * The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint
+     * that Play Console lists for the Play app signing key. Do not register the upload key fingerprint,
+     * SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool
+     * -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must
+     * include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov
+     * stores that digest.
+     * 
+     * <p>If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest.
+     * If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+     * 
+     * <p>This field continues to work. In v2027.01 and later, use `sha256Digests`.
      */
     @JsonIgnore
     public Optional<String> sha256Digest() {
@@ -171,7 +195,19 @@ public class CreateTerminalApplication {
     }
 
     /**
-     * The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+     * The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint
+     * that Play Console lists for the Play app signing key. Do not register the upload key fingerprint,
+     * SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool
+     * -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must
+     * include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov
+     * stores that digest.
+     * 
+     * <p>If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest.
+     * If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+     * 
+     * <p>This field continues to work. In v2027.01 and later, use `sha256Digests`.
      */
     public CreateTerminalApplication withSha256Digest(String sha256Digest) {
         Utils.checkNotNull(sha256Digest, "sha256Digest");
@@ -181,7 +217,19 @@ public class CreateTerminalApplication {
 
 
     /**
-     * The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+     * The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint
+     * that Play Console lists for the Play app signing key. Do not register the upload key fingerprint,
+     * SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool
+     * -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must
+     * include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov
+     * stores that digest.
+     * 
+     * <p>If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest.
+     * If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+     * 
+     * <p>This field continues to work. In v2027.01 and later, use `sha256Digests`.
      */
     public CreateTerminalApplication withSha256Digest(Optional<String> sha256Digest) {
         Utils.checkNotNull(sha256Digest, "sha256Digest");
@@ -309,7 +357,19 @@ public class CreateTerminalApplication {
 
 
         /**
-         * The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+         * The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint
+         * that Play Console lists for the Play app signing key. Do not register the upload key fingerprint,
+         * SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool
+         * -list`, `./gradlew signingReport`, or a debug keystore).
+         * 
+         * <p>Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must
+         * include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov
+         * stores that digest.
+         * 
+         * <p>If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest.
+         * If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+         * 
+         * <p>This field continues to work. In v2027.01 and later, use `sha256Digests`.
          */
         public Builder sha256Digest(String sha256Digest) {
             Utils.checkNotNull(sha256Digest, "sha256Digest");
@@ -318,7 +378,19 @@ public class CreateTerminalApplication {
         }
 
         /**
-         * The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+         * The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint
+         * that Play Console lists for the Play app signing key. Do not register the upload key fingerprint,
+         * SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool
+         * -list`, `./gradlew signingReport`, or a debug keystore).
+         * 
+         * <p>Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must
+         * include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov
+         * stores that digest.
+         * 
+         * <p>If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest.
+         * If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+         * 
+         * <p>This field continues to work. In v2027.01 and later, use `sha256Digests`.
          */
         public Builder sha256Digest(Optional<String> sha256Digest) {
             Utils.checkNotNull(sha256Digest, "sha256Digest");

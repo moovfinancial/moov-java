@@ -13,19 +13,29 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * VolumeShareByCustomerTypeError
+ * 
+ * <p>Validation errors for `volumeShareByCustomerType`.
+ */
 public class VolumeShareByCustomerTypeError {
-
+    /**
+     * Error message for `business`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("business")
     private Optional<String> business;
 
-
+    /**
+     * Error message for `consumer`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("consumer")
     private Optional<String> consumer;
 
-
+    /**
+     * Error message for `p2p`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("p2p")
     private Optional<String> p2p;
@@ -47,16 +57,25 @@ public class VolumeShareByCustomerTypeError {
         this(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Error message for `business`.
+     */
     @JsonIgnore
     public Optional<String> business() {
         return business;
     }
 
+    /**
+     * Error message for `consumer`.
+     */
     @JsonIgnore
     public Optional<String> consumer() {
         return consumer;
     }
 
+    /**
+     * Error message for `p2p`.
+     */
     @JsonIgnore
     public Optional<String> p2p() {
         return p2p;
@@ -67,6 +86,9 @@ public class VolumeShareByCustomerTypeError {
     }
 
 
+    /**
+     * Error message for `business`.
+     */
     public VolumeShareByCustomerTypeError withBusiness(String business) {
         Utils.checkNotNull(business, "business");
         this.business = Optional.ofNullable(business);
@@ -74,12 +96,18 @@ public class VolumeShareByCustomerTypeError {
     }
 
 
+    /**
+     * Error message for `business`.
+     */
     public VolumeShareByCustomerTypeError withBusiness(Optional<String> business) {
         Utils.checkNotNull(business, "business");
         this.business = business;
         return this;
     }
 
+    /**
+     * Error message for `consumer`.
+     */
     public VolumeShareByCustomerTypeError withConsumer(String consumer) {
         Utils.checkNotNull(consumer, "consumer");
         this.consumer = Optional.ofNullable(consumer);
@@ -87,12 +115,18 @@ public class VolumeShareByCustomerTypeError {
     }
 
 
+    /**
+     * Error message for `consumer`.
+     */
     public VolumeShareByCustomerTypeError withConsumer(Optional<String> consumer) {
         Utils.checkNotNull(consumer, "consumer");
         this.consumer = consumer;
         return this;
     }
 
+    /**
+     * Error message for `p2p`.
+     */
     public VolumeShareByCustomerTypeError withP2p(String p2p) {
         Utils.checkNotNull(p2p, "p2p");
         this.p2p = Optional.ofNullable(p2p);
@@ -100,6 +134,9 @@ public class VolumeShareByCustomerTypeError {
     }
 
 
+    /**
+     * Error message for `p2p`.
+     */
     public VolumeShareByCustomerTypeError withP2p(Optional<String> p2p) {
         Utils.checkNotNull(p2p, "p2p");
         this.p2p = p2p;
@@ -149,12 +186,18 @@ public class VolumeShareByCustomerTypeError {
         }
 
 
+        /**
+         * Error message for `business`.
+         */
         public Builder business(String business) {
             Utils.checkNotNull(business, "business");
             this.business = Optional.ofNullable(business);
             return this;
         }
 
+        /**
+         * Error message for `business`.
+         */
         public Builder business(Optional<String> business) {
             Utils.checkNotNull(business, "business");
             this.business = business;
@@ -162,12 +205,18 @@ public class VolumeShareByCustomerTypeError {
         }
 
 
+        /**
+         * Error message for `consumer`.
+         */
         public Builder consumer(String consumer) {
             Utils.checkNotNull(consumer, "consumer");
             this.consumer = Optional.ofNullable(consumer);
             return this;
         }
 
+        /**
+         * Error message for `consumer`.
+         */
         public Builder consumer(Optional<String> consumer) {
             Utils.checkNotNull(consumer, "consumer");
             this.consumer = consumer;
@@ -175,12 +224,18 @@ public class VolumeShareByCustomerTypeError {
         }
 
 
+        /**
+         * Error message for `p2p`.
+         */
         public Builder p2p(String p2p) {
             Utils.checkNotNull(p2p, "p2p");
             this.p2p = Optional.ofNullable(p2p);
             return this;
         }
 
+        /**
+         * Error message for `p2p`.
+         */
         public Builder p2p(Optional<String> p2p) {
             Utils.checkNotNull(p2p, "p2p");
             this.p2p = p2p;

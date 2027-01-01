@@ -60,6 +60,7 @@ public class Application {
                     CapabilityID.TRANSFERS))
                 .feePlanCodes(List.of(
                     "merchant-direct"))
+                .termsOfServiceURL("https://example.com/terms-of-service")
                 .grantScopes(List.of(
                     ApplicationScope.TRANSFERS_WRITE))
                 .prefill(CreateAccount.builder()

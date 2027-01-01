@@ -16,7 +16,9 @@ import java.util.Optional;
 
 
 public class MoneyTransferPullFromCard {
-
+    /**
+     * Estimated transaction activity for pull-from-card transfers.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("estimatedActivity")
     private Optional<? extends EstimatedActivity> estimatedActivity;
@@ -32,6 +34,9 @@ public class MoneyTransferPullFromCard {
         this(Optional.empty());
     }
 
+    /**
+     * Estimated transaction activity for pull-from-card transfers.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<EstimatedActivity> estimatedActivity() {
@@ -43,6 +48,9 @@ public class MoneyTransferPullFromCard {
     }
 
 
+    /**
+     * Estimated transaction activity for pull-from-card transfers.
+     */
     public MoneyTransferPullFromCard withEstimatedActivity(EstimatedActivity estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = Optional.ofNullable(estimatedActivity);
@@ -50,6 +58,9 @@ public class MoneyTransferPullFromCard {
     }
 
 
+    /**
+     * Estimated transaction activity for pull-from-card transfers.
+     */
     public MoneyTransferPullFromCard withEstimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = estimatedActivity;
@@ -91,12 +102,18 @@ public class MoneyTransferPullFromCard {
         }
 
 
+        /**
+         * Estimated transaction activity for pull-from-card transfers.
+         */
         public Builder estimatedActivity(EstimatedActivity estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = Optional.ofNullable(estimatedActivity);
             return this;
         }
 
+        /**
+         * Estimated transaction activity for pull-from-card transfers.
+         */
         public Builder estimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = estimatedActivity;

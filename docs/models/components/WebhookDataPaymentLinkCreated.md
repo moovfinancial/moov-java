@@ -1,0 +1,12 @@
+# WebhookDataPaymentLinkCreated
+
+
+## Fields
+
+| Field                                                             | Type                                                              | Required                                                          | Description                                                       | Example                                                           |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `code`                                                            | *String*                                                          | :heavy_check_mark:                                                | Unique code identifying this payment link.                        | uc7ZYKrMhi                                                        |
+| `partnerAccountID`                                                | *String*                                                          | :heavy_check_mark:                                                | The partner's Moov account ID.                                    |                                                                   |
+| `merchantAccountID`                                               | *String*                                                          | :heavy_check_mark:                                                | The merchant's Moov account ID.                                   |                                                                   |
+| `paymentLinkType`                                                 | [PaymentLinkType](../../models/components/PaymentLinkType.md)     | :heavy_check_mark:                                                | N/A                                                               |                                                                   |
+| `status`                                                          | [PaymentLinkStatus](../../models/components/PaymentLinkStatus.md) | :heavy_check_mark:                                                | N/A                                                               |                                                                   |

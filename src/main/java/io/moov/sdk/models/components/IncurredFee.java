@@ -51,6 +51,16 @@ public class IncurredFee {
     private Optional<OffsetDateTime> createdOn;
 
     /**
+     * The date and time the fee was billed. Determines which statement includes the fee. Statement periods
+     * start and end in Central Time (America/Chicago).
+     * 
+     * <p>Omitted until the fee is billed.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("billedOn")
+    private Optional<OffsetDateTime> billedOn;
+
+    /**
      * Name of the fee.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -108,6 +118,7 @@ public class IncurredFee {
             @JsonProperty("accountID") Optional<String> accountID,
             @JsonProperty("walletID") Optional<String> walletID,
             @JsonProperty("createdOn") Optional<OffsetDateTime> createdOn,
+            @JsonProperty("billedOn") Optional<OffsetDateTime> billedOn,
             @JsonProperty("feeName") Optional<String> feeName,
             @JsonProperty("amount") Optional<? extends AmountDecimal> amount,
             @JsonProperty("generatedBy") Optional<? extends GeneratedBy> generatedBy,
@@ -119,6 +130,7 @@ public class IncurredFee {
         Utils.checkNotNull(accountID, "accountID");
         Utils.checkNotNull(walletID, "walletID");
         Utils.checkNotNull(createdOn, "createdOn");
+        Utils.checkNotNull(billedOn, "billedOn");
         Utils.checkNotNull(feeName, "feeName");
         Utils.checkNotNull(amount, "amount");
         Utils.checkNotNull(generatedBy, "generatedBy");
@@ -130,6 +142,7 @@ public class IncurredFee {
         this.accountID = accountID;
         this.walletID = walletID;
         this.createdOn = createdOn;
+        this.billedOn = billedOn;
         this.feeName = feeName;
         this.amount = amount;
         this.generatedBy = generatedBy;
@@ -143,7 +156,7 @@ public class IncurredFee {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -177,6 +190,17 @@ public class IncurredFee {
     @JsonIgnore
     public Optional<OffsetDateTime> createdOn() {
         return createdOn;
+    }
+
+    /**
+     * The date and time the fee was billed. Determines which statement includes the fee. Statement periods
+     * start and end in Central Time (America/Chicago).
+     * 
+     * <p>Omitted until the fee is billed.
+     */
+    @JsonIgnore
+    public Optional<OffsetDateTime> billedOn() {
+        return billedOn;
     }
 
     /**
@@ -321,6 +345,31 @@ public class IncurredFee {
     public IncurredFee withCreatedOn(Optional<OffsetDateTime> createdOn) {
         Utils.checkNotNull(createdOn, "createdOn");
         this.createdOn = createdOn;
+        return this;
+    }
+
+    /**
+     * The date and time the fee was billed. Determines which statement includes the fee. Statement periods
+     * start and end in Central Time (America/Chicago).
+     * 
+     * <p>Omitted until the fee is billed.
+     */
+    public IncurredFee withBilledOn(OffsetDateTime billedOn) {
+        Utils.checkNotNull(billedOn, "billedOn");
+        this.billedOn = Optional.ofNullable(billedOn);
+        return this;
+    }
+
+
+    /**
+     * The date and time the fee was billed. Determines which statement includes the fee. Statement periods
+     * start and end in Central Time (America/Chicago).
+     * 
+     * <p>Omitted until the fee is billed.
+     */
+    public IncurredFee withBilledOn(Optional<OffsetDateTime> billedOn) {
+        Utils.checkNotNull(billedOn, "billedOn");
+        this.billedOn = billedOn;
         return this;
     }
 
@@ -477,6 +526,7 @@ public class IncurredFee {
             Utils.enhancedDeepEquals(this.accountID, other.accountID) &&
             Utils.enhancedDeepEquals(this.walletID, other.walletID) &&
             Utils.enhancedDeepEquals(this.createdOn, other.createdOn) &&
+            Utils.enhancedDeepEquals(this.billedOn, other.billedOn) &&
             Utils.enhancedDeepEquals(this.feeName, other.feeName) &&
             Utils.enhancedDeepEquals(this.amount, other.amount) &&
             Utils.enhancedDeepEquals(this.generatedBy, other.generatedBy) &&
@@ -490,9 +540,9 @@ public class IncurredFee {
     public int hashCode() {
         return Utils.enhancedHash(
             feeID, accountID, walletID,
-            createdOn, feeName, amount,
-            generatedBy, feeGroup, feeProgram,
-            residualID, feePaidBy);
+            createdOn, billedOn, feeName,
+            amount, generatedBy, feeGroup,
+            feeProgram, residualID, feePaidBy);
     }
     
     @Override
@@ -502,6 +552,7 @@ public class IncurredFee {
                 "accountID", accountID,
                 "walletID", walletID,
                 "createdOn", createdOn,
+                "billedOn", billedOn,
                 "feeName", feeName,
                 "amount", amount,
                 "generatedBy", generatedBy,
@@ -521,6 +572,8 @@ public class IncurredFee {
         private Optional<String> walletID = Optional.empty();
 
         private Optional<OffsetDateTime> createdOn = Optional.empty();
+
+        private Optional<OffsetDateTime> billedOn = Optional.empty();
 
         private Optional<String> feeName = Optional.empty();
 
@@ -615,6 +668,31 @@ public class IncurredFee {
         public Builder createdOn(Optional<OffsetDateTime> createdOn) {
             Utils.checkNotNull(createdOn, "createdOn");
             this.createdOn = createdOn;
+            return this;
+        }
+
+
+        /**
+         * The date and time the fee was billed. Determines which statement includes the fee. Statement periods
+         * start and end in Central Time (America/Chicago).
+         * 
+         * <p>Omitted until the fee is billed.
+         */
+        public Builder billedOn(OffsetDateTime billedOn) {
+            Utils.checkNotNull(billedOn, "billedOn");
+            this.billedOn = Optional.ofNullable(billedOn);
+            return this;
+        }
+
+        /**
+         * The date and time the fee was billed. Determines which statement includes the fee. Statement periods
+         * start and end in Central Time (America/Chicago).
+         * 
+         * <p>Omitted until the fee is billed.
+         */
+        public Builder billedOn(Optional<OffsetDateTime> billedOn) {
+            Utils.checkNotNull(billedOn, "billedOn");
+            this.billedOn = billedOn;
             return this;
         }
 
@@ -761,9 +839,9 @@ public class IncurredFee {
 
             return new IncurredFee(
                 feeID, accountID, walletID,
-                createdOn, feeName, amount,
-                generatedBy, feeGroup, feeProgram,
-                residualID, feePaidBy);
+                createdOn, billedOn, feeName,
+                amount, generatedBy, feeGroup,
+                feeProgram, residualID, feePaidBy);
         }
 
     }

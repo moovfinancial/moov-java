@@ -20,7 +20,7 @@ import java.util.Optional;
  */
 public class FileUploadMetadata {
     /**
-     * The representative ID that the file is for. Required when filePurpose is
+     * The representative ID whom the file is for. Required when `filePurpose` is
      * `representativeVerification`.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -49,7 +49,7 @@ public class FileUploadMetadata {
     }
 
     /**
-     * The representative ID that the file is for. Required when filePurpose is
+     * The representative ID whom the file is for. Required when `filePurpose` is
      * `representativeVerification`.
      */
     @JsonIgnore
@@ -71,7 +71,7 @@ public class FileUploadMetadata {
 
 
     /**
-     * The representative ID that the file is for. Required when filePurpose is
+     * The representative ID whom the file is for. Required when `filePurpose` is
      * `representativeVerification`.
      */
     public FileUploadMetadata withRepresentativeId(String representativeId) {
@@ -82,7 +82,7 @@ public class FileUploadMetadata {
 
 
     /**
-     * The representative ID that the file is for. Required when filePurpose is
+     * The representative ID whom the file is for. Required when `filePurpose` is
      * `representativeVerification`.
      */
     public FileUploadMetadata withRepresentativeId(Optional<String> representativeId) {
@@ -150,7 +150,7 @@ public class FileUploadMetadata {
 
 
         /**
-         * The representative ID that the file is for. Required when filePurpose is
+         * The representative ID whom the file is for. Required when `filePurpose` is
          * `representativeVerification`.
          */
         public Builder representativeId(String representativeId) {
@@ -160,7 +160,7 @@ public class FileUploadMetadata {
         }
 
         /**
-         * The representative ID that the file is for. Required when filePurpose is
+         * The representative ID whom the file is for. Required when `filePurpose` is
          * `representativeVerification`.
          */
         public Builder representativeId(Optional<String> representativeId) {

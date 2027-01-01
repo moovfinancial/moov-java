@@ -13,6 +13,7 @@ import io.moov.sdk.models.components.AuthorizationSimulationAsyncResponse;
 import io.moov.sdk.models.components.IssuedCardAuthorization;
 import io.moov.sdk.models.errors.APIException;
 import io.moov.sdk.models.errors.GenericError;
+import io.moov.sdk.models.errors.ReversalSimulationValidationError;
 import io.moov.sdk.models.operations.CreateReversalSimulationRequest;
 import io.moov.sdk.models.operations.CreateReversalSimulationResponse;
 import io.moov.sdk.utils.HTTPClient;
@@ -22,9 +23,12 @@ import io.moov.sdk.utils.Hook.AfterErrorContextImpl;
 import io.moov.sdk.utils.Hook.AfterSuccessContextImpl;
 import io.moov.sdk.utils.Hook.BeforeRequestContextImpl;
 import io.moov.sdk.utils.Options;
+import io.moov.sdk.utils.SerializedBody;
+import io.moov.sdk.utils.Utils.JsonShape;
 import io.moov.sdk.utils.Utils;
 import java.io.InputStream;
 import java.lang.Exception;
+import java.lang.Object;
 import java.lang.String;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -86,7 +90,7 @@ public class CreateReversalSimulation {
                     java.util.Optional.empty(),
                     securitySource());
         }
-        <T>HttpRequest buildRequest(T request, Class<T> klass) throws Exception {
+        <T, U>HttpRequest buildRequest(T request, Class<T> klass, TypeReference<U> typeReference) throws Exception {
             String url = Utils.generateURL(
                     klass,
                     this.baseUrl,
@@ -94,6 +98,16 @@ public class CreateReversalSimulation {
                     request, null);
             HTTPRequest req = new HTTPRequest(url, "POST")
                     .timeout(this.timeout);
+            Object convertedRequest = Utils.convertToShape(
+                    request,
+                    JsonShape.DEFAULT,
+                    typeReference);
+            SerializedBody serializedRequestBody = Utils.serializeRequestBody(
+                    convertedRequest,
+                    "createReversalSimulation",
+                    "json",
+                    false);
+            req.setBody(Optional.ofNullable(serializedRequestBody));
             req.addHeader("Accept", "application/json")
                     .addHeader("user-agent", SDKConfiguration.USER_AGENT);
             _headers.forEach((k, list) -> list.forEach(v -> req.addHeader(k, v)));
@@ -119,7 +133,7 @@ public class CreateReversalSimulation {
         }
 
         private HttpRequest onBuildRequest(CreateReversalSimulationRequest request) throws Exception {
-            HttpRequest req = buildRequest(request, CreateReversalSimulationRequest.class);
+            HttpRequest req = buildRequest(request, CreateReversalSimulationRequest.class, new TypeReference<CreateReversalSimulationRequest>() {});
             return sdkConfiguration.hooks().beforeRequest(createBeforeRequestContext(), req);
         }
 
@@ -188,6 +202,14 @@ public class CreateReversalSimulation {
                 res.withHeaders(response.headers().map());
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
                     throw GenericError.from(response);
+                } else {
+                    throw APIException.from("Unexpected content-type received: " + contentType, response);
+                }
+            }
+            if (Utils.statusCodeMatches(response.statusCode(), "422")) {
+                res.withHeaders(response.headers().map());
+                if (Utils.contentTypeMatches(contentType, "application/json")) {
+                    throw ReversalSimulationValidationError.from(response);
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }

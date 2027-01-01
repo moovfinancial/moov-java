@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.moov.sdk.models.components.SimulationIssuingMerchantDataValidationError;
+import io.moov.sdk.models.components.SimulationVerificationDataValidationError;
 import io.moov.sdk.utils.Utils;
 import jakarta.annotation.Nullable;
 import java.io.IOException;
@@ -79,6 +80,11 @@ public class AuthorizationSimulationValidationError extends MoovError {
         return data().flatMap(Data::merchantData);
     }
 
+    @Deprecated
+    public Optional<SimulationVerificationDataValidationError> verificationData() {
+        return data().flatMap(Data::verificationData);
+    }
+
     public Optional<Data> data() {
         return Optional.ofNullable(data);
     }
@@ -106,21 +112,30 @@ public class AuthorizationSimulationValidationError extends MoovError {
         @JsonProperty("merchantData")
         private Optional<? extends SimulationIssuingMerchantDataValidationError> merchantData;
 
+
+        @JsonInclude(Include.NON_ABSENT)
+        @JsonProperty("verificationData")
+        private Optional<? extends SimulationVerificationDataValidationError> verificationData;
+
         @JsonCreator
         public Data(
                 @JsonProperty("issuedCardID") Optional<String> issuedCardID,
                 @JsonProperty("amount") Optional<String> amount,
-                @JsonProperty("merchantData") Optional<? extends SimulationIssuingMerchantDataValidationError> merchantData) {
+                @JsonProperty("merchantData") Optional<? extends SimulationIssuingMerchantDataValidationError> merchantData,
+                @JsonProperty("verificationData") Optional<? extends SimulationVerificationDataValidationError> verificationData) {
             Utils.checkNotNull(issuedCardID, "issuedCardID");
             Utils.checkNotNull(amount, "amount");
             Utils.checkNotNull(merchantData, "merchantData");
+            Utils.checkNotNull(verificationData, "verificationData");
             this.issuedCardID = issuedCardID;
             this.amount = amount;
             this.merchantData = merchantData;
+            this.verificationData = verificationData;
         }
         
         public Data() {
-            this(Optional.empty(), Optional.empty(), Optional.empty());
+            this(Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty());
         }
 
         @JsonIgnore
@@ -137,6 +152,12 @@ public class AuthorizationSimulationValidationError extends MoovError {
         @JsonIgnore
         public Optional<SimulationIssuingMerchantDataValidationError> merchantData() {
             return (Optional<SimulationIssuingMerchantDataValidationError>) merchantData;
+        }
+
+        @SuppressWarnings("unchecked")
+        @JsonIgnore
+        public Optional<SimulationVerificationDataValidationError> verificationData() {
+            return (Optional<SimulationVerificationDataValidationError>) verificationData;
         }
 
         public static Builder builder() {
@@ -183,6 +204,19 @@ public class AuthorizationSimulationValidationError extends MoovError {
             return this;
         }
 
+        public Data withVerificationData(SimulationVerificationDataValidationError verificationData) {
+            Utils.checkNotNull(verificationData, "verificationData");
+            this.verificationData = Optional.ofNullable(verificationData);
+            return this;
+        }
+
+
+        public Data withVerificationData(Optional<? extends SimulationVerificationDataValidationError> verificationData) {
+            Utils.checkNotNull(verificationData, "verificationData");
+            this.verificationData = verificationData;
+            return this;
+        }
+
         @Override
         public boolean equals(java.lang.Object o) {
             if (this == o) {
@@ -195,13 +229,15 @@ public class AuthorizationSimulationValidationError extends MoovError {
             return 
                 Utils.enhancedDeepEquals(this.issuedCardID, other.issuedCardID) &&
                 Utils.enhancedDeepEquals(this.amount, other.amount) &&
-                Utils.enhancedDeepEquals(this.merchantData, other.merchantData);
+                Utils.enhancedDeepEquals(this.merchantData, other.merchantData) &&
+                Utils.enhancedDeepEquals(this.verificationData, other.verificationData);
         }
         
         @Override
         public int hashCode() {
             return Utils.enhancedHash(
-                issuedCardID, amount, merchantData);
+                issuedCardID, amount, merchantData,
+                verificationData);
         }
         
         @Override
@@ -209,7 +245,8 @@ public class AuthorizationSimulationValidationError extends MoovError {
             return Utils.toString(Data.class,
                     "issuedCardID", issuedCardID,
                     "amount", amount,
-                    "merchantData", merchantData);
+                    "merchantData", merchantData,
+                    "verificationData", verificationData);
         }
 
         @SuppressWarnings("UnusedReturnValue")
@@ -220,6 +257,8 @@ public class AuthorizationSimulationValidationError extends MoovError {
             private Optional<String> amount = Optional.empty();
 
             private Optional<? extends SimulationIssuingMerchantDataValidationError> merchantData = Optional.empty();
+
+            private Optional<? extends SimulationVerificationDataValidationError> verificationData = Optional.empty();
 
             private Builder() {
               // force use of static builder() method
@@ -264,10 +303,24 @@ public class AuthorizationSimulationValidationError extends MoovError {
                 return this;
             }
 
+
+            public Builder verificationData(SimulationVerificationDataValidationError verificationData) {
+                Utils.checkNotNull(verificationData, "verificationData");
+                this.verificationData = Optional.ofNullable(verificationData);
+                return this;
+            }
+
+            public Builder verificationData(Optional<? extends SimulationVerificationDataValidationError> verificationData) {
+                Utils.checkNotNull(verificationData, "verificationData");
+                this.verificationData = verificationData;
+                return this;
+            }
+
             public Data build() {
 
                 return new Data(
-                    issuedCardID, amount, merchantData);
+                    issuedCardID, amount, merchantData,
+                    verificationData);
             }
 
         }

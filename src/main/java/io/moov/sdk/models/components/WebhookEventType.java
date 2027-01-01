@@ -44,6 +44,8 @@ public class WebhookEventType {
     public static final WebhookEventType INVOICE_CREATED = new WebhookEventType("invoice.created");
     public static final WebhookEventType INVOICE_UPDATED = new WebhookEventType("invoice.updated");
     public static final WebhookEventType NETWORK_ID_UPDATED = new WebhookEventType("networkID.updated");
+    public static final WebhookEventType PAYMENT_LINK_CREATED = new WebhookEventType("paymentLink.created");
+    public static final WebhookEventType PAYMENT_LINK_UPDATED = new WebhookEventType("paymentLink.updated");
     public static final WebhookEventType PAYMENT_METHOD_ENABLED = new WebhookEventType("paymentMethod.enabled");
     public static final WebhookEventType PAYMENT_METHOD_DISABLED = new WebhookEventType("paymentMethod.disabled");
     public static final WebhookEventType REFUND_CREATED = new WebhookEventType("refund.created");
@@ -158,6 +160,8 @@ public class WebhookEventType {
         map.put("invoice.created", INVOICE_CREATED);
         map.put("invoice.updated", INVOICE_UPDATED);
         map.put("networkID.updated", NETWORK_ID_UPDATED);
+        map.put("paymentLink.created", PAYMENT_LINK_CREATED);
+        map.put("paymentLink.updated", PAYMENT_LINK_UPDATED);
         map.put("paymentMethod.enabled", PAYMENT_METHOD_ENABLED);
         map.put("paymentMethod.disabled", PAYMENT_METHOD_DISABLED);
         map.put("refund.created", REFUND_CREATED);
@@ -204,6 +208,8 @@ public class WebhookEventType {
         map.put("invoice.created", WebhookEventTypeEnum.INVOICE_CREATED);
         map.put("invoice.updated", WebhookEventTypeEnum.INVOICE_UPDATED);
         map.put("networkID.updated", WebhookEventTypeEnum.NETWORK_ID_UPDATED);
+        map.put("paymentLink.created", WebhookEventTypeEnum.PAYMENT_LINK_CREATED);
+        map.put("paymentLink.updated", WebhookEventTypeEnum.PAYMENT_LINK_UPDATED);
         map.put("paymentMethod.enabled", WebhookEventTypeEnum.PAYMENT_METHOD_ENABLED);
         map.put("paymentMethod.disabled", WebhookEventTypeEnum.PAYMENT_METHOD_DISABLED);
         map.put("refund.created", WebhookEventTypeEnum.REFUND_CREATED);
@@ -251,6 +257,8 @@ public class WebhookEventType {
         INVOICE_CREATED("invoice.created"),
         INVOICE_UPDATED("invoice.updated"),
         NETWORK_ID_UPDATED("networkID.updated"),
+        PAYMENT_LINK_CREATED("paymentLink.created"),
+        PAYMENT_LINK_UPDATED("paymentLink.updated"),
         PAYMENT_METHOD_ENABLED("paymentMethod.enabled"),
         PAYMENT_METHOD_DISABLED("paymentMethod.disabled"),
         REFUND_CREATED("refund.created"),

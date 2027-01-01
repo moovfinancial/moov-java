@@ -88,6 +88,11 @@ public class TerminalApplicationError extends MoovError {
         return data().flatMap(Data::versionCode);
     }
 
+    @Deprecated
+    public Optional<String> sha256Digests() {
+        return data().flatMap(Data::sha256Digests);
+    }
+
     public Optional<Data> data() {
         return Optional.ofNullable(data);
     }
@@ -125,28 +130,36 @@ public class TerminalApplicationError extends MoovError {
         @JsonProperty("versionCode")
         private Optional<String> versionCode;
 
+
+        @JsonInclude(Include.NON_ABSENT)
+        @JsonProperty("sha256Digests")
+        private Optional<String> sha256Digests;
+
         @JsonCreator
         public Data(
                 @JsonProperty("platform") Optional<String> platform,
                 @JsonProperty("appBundleID") Optional<String> appBundleID,
                 @JsonProperty("packageName") Optional<String> packageName,
                 @JsonProperty("sha256Digest") Optional<String> sha256Digest,
-                @JsonProperty("versionCode") Optional<String> versionCode) {
+                @JsonProperty("versionCode") Optional<String> versionCode,
+                @JsonProperty("sha256Digests") Optional<String> sha256Digests) {
             Utils.checkNotNull(platform, "platform");
             Utils.checkNotNull(appBundleID, "appBundleID");
             Utils.checkNotNull(packageName, "packageName");
             Utils.checkNotNull(sha256Digest, "sha256Digest");
             Utils.checkNotNull(versionCode, "versionCode");
+            Utils.checkNotNull(sha256Digests, "sha256Digests");
             this.platform = platform;
             this.appBundleID = appBundleID;
             this.packageName = packageName;
             this.sha256Digest = sha256Digest;
             this.versionCode = versionCode;
+            this.sha256Digests = sha256Digests;
         }
         
         public Data() {
             this(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty());
+                Optional.empty(), Optional.empty(), Optional.empty());
         }
 
         @JsonIgnore
@@ -172,6 +185,11 @@ public class TerminalApplicationError extends MoovError {
         @JsonIgnore
         public Optional<String> versionCode() {
             return versionCode;
+        }
+
+        @JsonIgnore
+        public Optional<String> sha256Digests() {
+            return sha256Digests;
         }
 
         public static Builder builder() {
@@ -244,6 +262,19 @@ public class TerminalApplicationError extends MoovError {
             return this;
         }
 
+        public Data withSha256Digests(String sha256Digests) {
+            Utils.checkNotNull(sha256Digests, "sha256Digests");
+            this.sha256Digests = Optional.ofNullable(sha256Digests);
+            return this;
+        }
+
+
+        public Data withSha256Digests(Optional<String> sha256Digests) {
+            Utils.checkNotNull(sha256Digests, "sha256Digests");
+            this.sha256Digests = sha256Digests;
+            return this;
+        }
+
         @Override
         public boolean equals(java.lang.Object o) {
             if (this == o) {
@@ -258,14 +289,15 @@ public class TerminalApplicationError extends MoovError {
                 Utils.enhancedDeepEquals(this.appBundleID, other.appBundleID) &&
                 Utils.enhancedDeepEquals(this.packageName, other.packageName) &&
                 Utils.enhancedDeepEquals(this.sha256Digest, other.sha256Digest) &&
-                Utils.enhancedDeepEquals(this.versionCode, other.versionCode);
+                Utils.enhancedDeepEquals(this.versionCode, other.versionCode) &&
+                Utils.enhancedDeepEquals(this.sha256Digests, other.sha256Digests);
         }
         
         @Override
         public int hashCode() {
             return Utils.enhancedHash(
                 platform, appBundleID, packageName,
-                sha256Digest, versionCode);
+                sha256Digest, versionCode, sha256Digests);
         }
         
         @Override
@@ -275,7 +307,8 @@ public class TerminalApplicationError extends MoovError {
                     "appBundleID", appBundleID,
                     "packageName", packageName,
                     "sha256Digest", sha256Digest,
-                    "versionCode", versionCode);
+                    "versionCode", versionCode,
+                    "sha256Digests", sha256Digests);
         }
 
         @SuppressWarnings("UnusedReturnValue")
@@ -290,6 +323,8 @@ public class TerminalApplicationError extends MoovError {
             private Optional<String> sha256Digest = Optional.empty();
 
             private Optional<String> versionCode = Optional.empty();
+
+            private Optional<String> sha256Digests = Optional.empty();
 
             private Builder() {
               // force use of static builder() method
@@ -360,11 +395,24 @@ public class TerminalApplicationError extends MoovError {
                 return this;
             }
 
+
+            public Builder sha256Digests(String sha256Digests) {
+                Utils.checkNotNull(sha256Digests, "sha256Digests");
+                this.sha256Digests = Optional.ofNullable(sha256Digests);
+                return this;
+            }
+
+            public Builder sha256Digests(Optional<String> sha256Digests) {
+                Utils.checkNotNull(sha256Digests, "sha256Digests");
+                this.sha256Digests = sha256Digests;
+                return this;
+            }
+
             public Data build() {
 
                 return new Data(
                     platform, appBundleID, packageName,
-                    sha256Digest, versionCode);
+                    sha256Digest, versionCode, sha256Digests);
             }
 
         }

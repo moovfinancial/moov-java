@@ -18,11 +18,6 @@ import java.util.Optional;
  * without runtime errors. Instances are immutable singletons with reference equality.
  * Use {@code asEnum()} for switch expressions.
  */
-/**
- * FileStatus
- * 
- * <p>The file's status.
- */
 public class FileStatus {
 
     public static final FileStatus PENDING = new FileStatus("pending");

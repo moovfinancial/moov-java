@@ -14,9 +14,15 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * SendFundsInstantBank
+ * 
+ * <p>Underwriting data for the `send-funds.instant-bank` capability.
+ */
 public class SendFundsInstantBank {
-
+    /**
+     * Estimated transaction activity for sending funds through instant bank payments.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("estimatedActivity")
     private Optional<? extends EstimatedActivity> estimatedActivity;
@@ -32,6 +38,9 @@ public class SendFundsInstantBank {
         this(Optional.empty());
     }
 
+    /**
+     * Estimated transaction activity for sending funds through instant bank payments.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<EstimatedActivity> estimatedActivity() {
@@ -43,6 +52,9 @@ public class SendFundsInstantBank {
     }
 
 
+    /**
+     * Estimated transaction activity for sending funds through instant bank payments.
+     */
     public SendFundsInstantBank withEstimatedActivity(EstimatedActivity estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = Optional.ofNullable(estimatedActivity);
@@ -50,6 +62,9 @@ public class SendFundsInstantBank {
     }
 
 
+    /**
+     * Estimated transaction activity for sending funds through instant bank payments.
+     */
     public SendFundsInstantBank withEstimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = estimatedActivity;
@@ -91,12 +106,18 @@ public class SendFundsInstantBank {
         }
 
 
+        /**
+         * Estimated transaction activity for sending funds through instant bank payments.
+         */
         public Builder estimatedActivity(EstimatedActivity estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = Optional.ofNullable(estimatedActivity);
             return this;
         }
 
+        /**
+         * Estimated transaction activity for sending funds through instant bank payments.
+         */
         public Builder estimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = estimatedActivity;

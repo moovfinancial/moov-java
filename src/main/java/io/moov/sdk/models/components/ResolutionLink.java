@@ -52,7 +52,7 @@ public class ResolutionLink {
     private String url;
 
     /**
-     * The current status of the resolution link.
+     * The status of a resolution link.
      */
     @JsonProperty("status")
     private ResolutionLinkStatus status;
@@ -173,7 +173,7 @@ public class ResolutionLink {
     }
 
     /**
-     * The current status of the resolution link.
+     * The status of a resolution link.
      */
     @JsonIgnore
     public ResolutionLinkStatus status() {
@@ -263,7 +263,7 @@ public class ResolutionLink {
     }
 
     /**
-     * The current status of the resolution link.
+     * The status of a resolution link.
      */
     public ResolutionLink withStatus(ResolutionLinkStatus status) {
         Utils.checkNotNull(status, "status");
@@ -442,7 +442,7 @@ public class ResolutionLink {
 
 
         /**
-         * The current status of the resolution link.
+         * The status of a resolution link.
          */
         public Builder status(ResolutionLinkStatus status) {
             Utils.checkNotNull(status, "status");

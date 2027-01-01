@@ -11,13 +11,21 @@ import java.lang.Integer;
 import java.lang.Override;
 import java.lang.String;
 
-
+/**
+ * VolumeByCustomerType
+ * 
+ * <p>The percentage of transactions by customer type. Should total 100.
+ */
 public class VolumeByCustomerType {
-
+    /**
+     * Percentage of transactions that are business-to-business (B2B). Minimum value is 0, maximum is 100.
+     */
     @JsonProperty("businessToBusinessPercentage")
     private int businessToBusinessPercentage;
 
-
+    /**
+     * Percentage of transactions that are consumer-to-business (C2B). Minimum value is 0, maximum is 100.
+     */
     @JsonProperty("consumerToBusinessPercentage")
     private int consumerToBusinessPercentage;
 
@@ -31,11 +39,17 @@ public class VolumeByCustomerType {
         this.consumerToBusinessPercentage = consumerToBusinessPercentage;
     }
 
+    /**
+     * Percentage of transactions that are business-to-business (B2B). Minimum value is 0, maximum is 100.
+     */
     @JsonIgnore
     public int businessToBusinessPercentage() {
         return businessToBusinessPercentage;
     }
 
+    /**
+     * Percentage of transactions that are consumer-to-business (C2B). Minimum value is 0, maximum is 100.
+     */
     @JsonIgnore
     public int consumerToBusinessPercentage() {
         return consumerToBusinessPercentage;
@@ -46,12 +60,18 @@ public class VolumeByCustomerType {
     }
 
 
+    /**
+     * Percentage of transactions that are business-to-business (B2B). Minimum value is 0, maximum is 100.
+     */
     public VolumeByCustomerType withBusinessToBusinessPercentage(int businessToBusinessPercentage) {
         Utils.checkNotNull(businessToBusinessPercentage, "businessToBusinessPercentage");
         this.businessToBusinessPercentage = businessToBusinessPercentage;
         return this;
     }
 
+    /**
+     * Percentage of transactions that are consumer-to-business (C2B). Minimum value is 0, maximum is 100.
+     */
     public VolumeByCustomerType withConsumerToBusinessPercentage(int consumerToBusinessPercentage) {
         Utils.checkNotNull(consumerToBusinessPercentage, "consumerToBusinessPercentage");
         this.consumerToBusinessPercentage = consumerToBusinessPercentage;
@@ -97,6 +117,9 @@ public class VolumeByCustomerType {
         }
 
 
+        /**
+         * Percentage of transactions that are business-to-business (B2B). Minimum value is 0, maximum is 100.
+         */
         public Builder businessToBusinessPercentage(int businessToBusinessPercentage) {
             Utils.checkNotNull(businessToBusinessPercentage, "businessToBusinessPercentage");
             this.businessToBusinessPercentage = businessToBusinessPercentage;
@@ -104,6 +127,9 @@ public class VolumeByCustomerType {
         }
 
 
+        /**
+         * Percentage of transactions that are consumer-to-business (C2B). Minimum value is 0, maximum is 100.
+         */
         public Builder consumerToBusinessPercentage(int consumerToBusinessPercentage) {
             Utils.checkNotNull(consumerToBusinessPercentage, "consumerToBusinessPercentage");
             this.consumerToBusinessPercentage = consumerToBusinessPercentage;

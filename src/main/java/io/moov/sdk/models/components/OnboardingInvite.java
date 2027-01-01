@@ -38,7 +38,7 @@ public class OnboardingInvite {
     private Optional<String> returnURL;
 
     /**
-     * The terms of service URL set by the inviter.
+     * Your terms of service URL.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("termsOfServiceURL")
@@ -82,7 +82,9 @@ public class OnboardingInvite {
     @JsonProperty("redeemedAccountID")
     private Optional<String> redeemedAccountID;
 
-
+    /**
+     * Account details used to prefill the onboarding form for the invitee, as set by the inviter.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("prefill")
     private Optional<? extends CreateAccount> prefill;
@@ -193,7 +195,7 @@ public class OnboardingInvite {
     }
 
     /**
-     * The terms of service URL set by the inviter.
+     * Your terms of service URL.
      */
     @JsonIgnore
     public Optional<String> termsOfServiceURL() {
@@ -247,6 +249,9 @@ public class OnboardingInvite {
         return redeemedAccountID;
     }
 
+    /**
+     * Account details used to prefill the onboarding form for the invitee, as set by the inviter.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CreateAccount> prefill() {
@@ -320,7 +325,7 @@ public class OnboardingInvite {
     }
 
     /**
-     * The terms of service URL set by the inviter.
+     * Your terms of service URL.
      */
     public OnboardingInvite withTermsOfServiceURL(String termsOfServiceURL) {
         Utils.checkNotNull(termsOfServiceURL, "termsOfServiceURL");
@@ -330,7 +335,7 @@ public class OnboardingInvite {
 
 
     /**
-     * The terms of service URL set by the inviter.
+     * Your terms of service URL.
      */
     public OnboardingInvite withTermsOfServiceURL(Optional<String> termsOfServiceURL) {
         Utils.checkNotNull(termsOfServiceURL, "termsOfServiceURL");
@@ -411,6 +416,9 @@ public class OnboardingInvite {
         return this;
     }
 
+    /**
+     * Account details used to prefill the onboarding form for the invitee, as set by the inviter.
+     */
     public OnboardingInvite withPrefill(CreateAccount prefill) {
         Utils.checkNotNull(prefill, "prefill");
         this.prefill = Optional.ofNullable(prefill);
@@ -418,6 +426,9 @@ public class OnboardingInvite {
     }
 
 
+    /**
+     * Account details used to prefill the onboarding form for the invitee, as set by the inviter.
+     */
     public OnboardingInvite withPrefill(Optional<? extends CreateAccount> prefill) {
         Utils.checkNotNull(prefill, "prefill");
         this.prefill = prefill;
@@ -606,7 +617,7 @@ public class OnboardingInvite {
 
 
         /**
-         * The terms of service URL set by the inviter.
+         * Your terms of service URL.
          */
         public Builder termsOfServiceURL(String termsOfServiceURL) {
             Utils.checkNotNull(termsOfServiceURL, "termsOfServiceURL");
@@ -615,7 +626,7 @@ public class OnboardingInvite {
         }
 
         /**
-         * The terms of service URL set by the inviter.
+         * Your terms of service URL.
          */
         public Builder termsOfServiceURL(Optional<String> termsOfServiceURL) {
             Utils.checkNotNull(termsOfServiceURL, "termsOfServiceURL");
@@ -700,12 +711,18 @@ public class OnboardingInvite {
         }
 
 
+        /**
+         * Account details used to prefill the onboarding form for the invitee, as set by the inviter.
+         */
         public Builder prefill(CreateAccount prefill) {
             Utils.checkNotNull(prefill, "prefill");
             this.prefill = Optional.ofNullable(prefill);
             return this;
         }
 
+        /**
+         * Account details used to prefill the onboarding form for the invitee, as set by the inviter.
+         */
         public Builder prefill(Optional<? extends CreateAccount> prefill) {
             Utils.checkNotNull(prefill, "prefill");
             this.prefill = prefill;

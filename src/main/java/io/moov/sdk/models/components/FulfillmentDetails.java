@@ -12,21 +12,33 @@ import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
 
-
+/**
+ * FulfillmentDetails
+ * 
+ * <p>Details about how the business fulfills orders.
+ */
 public class FulfillmentDetails {
-
+    /**
+     * Whether the business sells physical goods.
+     */
     @JsonProperty("hasPhysicalGoods")
     private boolean hasPhysicalGoods;
 
-
+    /**
+     * Whether the business ships products to its customers.
+     */
     @JsonProperty("isShippingProduct")
     private boolean isShippingProduct;
 
-
+    /**
+     * The typical number of days it takes to ship an order.
+     */
     @JsonProperty("shipmentDurationDays")
     private long shipmentDurationDays;
 
-
+    /**
+     * The business's return policy.
+     */
     @JsonProperty("returnPolicy")
     private ReturnPolicyType returnPolicy;
 
@@ -46,21 +58,33 @@ public class FulfillmentDetails {
         this.returnPolicy = returnPolicy;
     }
 
+    /**
+     * Whether the business sells physical goods.
+     */
     @JsonIgnore
     public boolean hasPhysicalGoods() {
         return hasPhysicalGoods;
     }
 
+    /**
+     * Whether the business ships products to its customers.
+     */
     @JsonIgnore
     public boolean isShippingProduct() {
         return isShippingProduct;
     }
 
+    /**
+     * The typical number of days it takes to ship an order.
+     */
     @JsonIgnore
     public long shipmentDurationDays() {
         return shipmentDurationDays;
     }
 
+    /**
+     * The business's return policy.
+     */
     @JsonIgnore
     public ReturnPolicyType returnPolicy() {
         return returnPolicy;
@@ -71,24 +95,36 @@ public class FulfillmentDetails {
     }
 
 
+    /**
+     * Whether the business sells physical goods.
+     */
     public FulfillmentDetails withHasPhysicalGoods(boolean hasPhysicalGoods) {
         Utils.checkNotNull(hasPhysicalGoods, "hasPhysicalGoods");
         this.hasPhysicalGoods = hasPhysicalGoods;
         return this;
     }
 
+    /**
+     * Whether the business ships products to its customers.
+     */
     public FulfillmentDetails withIsShippingProduct(boolean isShippingProduct) {
         Utils.checkNotNull(isShippingProduct, "isShippingProduct");
         this.isShippingProduct = isShippingProduct;
         return this;
     }
 
+    /**
+     * The typical number of days it takes to ship an order.
+     */
     public FulfillmentDetails withShipmentDurationDays(long shipmentDurationDays) {
         Utils.checkNotNull(shipmentDurationDays, "shipmentDurationDays");
         this.shipmentDurationDays = shipmentDurationDays;
         return this;
     }
 
+    /**
+     * The business's return policy.
+     */
     public FulfillmentDetails withReturnPolicy(ReturnPolicyType returnPolicy) {
         Utils.checkNotNull(returnPolicy, "returnPolicy");
         this.returnPolicy = returnPolicy;
@@ -143,6 +179,9 @@ public class FulfillmentDetails {
         }
 
 
+        /**
+         * Whether the business sells physical goods.
+         */
         public Builder hasPhysicalGoods(boolean hasPhysicalGoods) {
             Utils.checkNotNull(hasPhysicalGoods, "hasPhysicalGoods");
             this.hasPhysicalGoods = hasPhysicalGoods;
@@ -150,6 +189,9 @@ public class FulfillmentDetails {
         }
 
 
+        /**
+         * Whether the business ships products to its customers.
+         */
         public Builder isShippingProduct(boolean isShippingProduct) {
             Utils.checkNotNull(isShippingProduct, "isShippingProduct");
             this.isShippingProduct = isShippingProduct;
@@ -157,6 +199,9 @@ public class FulfillmentDetails {
         }
 
 
+        /**
+         * The typical number of days it takes to ship an order.
+         */
         public Builder shipmentDurationDays(long shipmentDurationDays) {
             Utils.checkNotNull(shipmentDurationDays, "shipmentDurationDays");
             this.shipmentDurationDays = shipmentDurationDays;
@@ -164,6 +209,9 @@ public class FulfillmentDetails {
         }
 
 
+        /**
+         * The business's return policy.
+         */
         public Builder returnPolicy(ReturnPolicyType returnPolicy) {
             Utils.checkNotNull(returnPolicy, "returnPolicy");
             this.returnPolicy = returnPolicy;

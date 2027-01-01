@@ -32,23 +32,44 @@ public class CreateAuthorizationSimulation {
     @JsonProperty("merchantData")
     private Optional<? extends SimulationIssuingMerchantData> merchantData;
 
+    /**
+     * Address verification (AVS) data that the merchant sends with the authorization.
+     * 
+     * <p>When provided, at least one of `address` or `postalCode` must be set.
+     * 
+     * <p>Moov compares this data with the card's billing address, the account's address,
+     * and the authorized user's address if there is one.
+     * 
+     * <p>The result is in `avsResult` on the corresponding authorization and its activity record.
+     * 
+     * <p>To get a match, send values that match one of those addresses. You cannot request a specific result
+     * directly.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("verificationData")
+    private Optional<? extends SimulationVerificationData> verificationData;
+
     @JsonCreator
     public CreateAuthorizationSimulation(
             @JsonProperty("issuedCardID") String issuedCardID,
             @JsonProperty("amount") String amount,
-            @JsonProperty("merchantData") Optional<? extends SimulationIssuingMerchantData> merchantData) {
+            @JsonProperty("merchantData") Optional<? extends SimulationIssuingMerchantData> merchantData,
+            @JsonProperty("verificationData") Optional<? extends SimulationVerificationData> verificationData) {
         Utils.checkNotNull(issuedCardID, "issuedCardID");
         Utils.checkNotNull(amount, "amount");
         Utils.checkNotNull(merchantData, "merchantData");
+        Utils.checkNotNull(verificationData, "verificationData");
         this.issuedCardID = issuedCardID;
         this.amount = amount;
         this.merchantData = merchantData;
+        this.verificationData = verificationData;
     }
     
     public CreateAuthorizationSimulation(
             String issuedCardID,
             String amount) {
-        this(issuedCardID, amount, Optional.empty());
+        this(issuedCardID, amount, Optional.empty(),
+            Optional.empty());
     }
 
     @JsonIgnore
@@ -69,6 +90,25 @@ public class CreateAuthorizationSimulation {
     @JsonIgnore
     public Optional<SimulationIssuingMerchantData> merchantData() {
         return (Optional<SimulationIssuingMerchantData>) merchantData;
+    }
+
+    /**
+     * Address verification (AVS) data that the merchant sends with the authorization.
+     * 
+     * <p>When provided, at least one of `address` or `postalCode` must be set.
+     * 
+     * <p>Moov compares this data with the card's billing address, the account's address,
+     * and the authorized user's address if there is one.
+     * 
+     * <p>The result is in `avsResult` on the corresponding authorization and its activity record.
+     * 
+     * <p>To get a match, send values that match one of those addresses. You cannot request a specific result
+     * directly.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<SimulationVerificationData> verificationData() {
+        return (Optional<SimulationVerificationData>) verificationData;
     }
 
     public static Builder builder() {
@@ -105,6 +145,45 @@ public class CreateAuthorizationSimulation {
         return this;
     }
 
+    /**
+     * Address verification (AVS) data that the merchant sends with the authorization.
+     * 
+     * <p>When provided, at least one of `address` or `postalCode` must be set.
+     * 
+     * <p>Moov compares this data with the card's billing address, the account's address,
+     * and the authorized user's address if there is one.
+     * 
+     * <p>The result is in `avsResult` on the corresponding authorization and its activity record.
+     * 
+     * <p>To get a match, send values that match one of those addresses. You cannot request a specific result
+     * directly.
+     */
+    public CreateAuthorizationSimulation withVerificationData(SimulationVerificationData verificationData) {
+        Utils.checkNotNull(verificationData, "verificationData");
+        this.verificationData = Optional.ofNullable(verificationData);
+        return this;
+    }
+
+
+    /**
+     * Address verification (AVS) data that the merchant sends with the authorization.
+     * 
+     * <p>When provided, at least one of `address` or `postalCode` must be set.
+     * 
+     * <p>Moov compares this data with the card's billing address, the account's address,
+     * and the authorized user's address if there is one.
+     * 
+     * <p>The result is in `avsResult` on the corresponding authorization and its activity record.
+     * 
+     * <p>To get a match, send values that match one of those addresses. You cannot request a specific result
+     * directly.
+     */
+    public CreateAuthorizationSimulation withVerificationData(Optional<? extends SimulationVerificationData> verificationData) {
+        Utils.checkNotNull(verificationData, "verificationData");
+        this.verificationData = verificationData;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -117,13 +196,15 @@ public class CreateAuthorizationSimulation {
         return 
             Utils.enhancedDeepEquals(this.issuedCardID, other.issuedCardID) &&
             Utils.enhancedDeepEquals(this.amount, other.amount) &&
-            Utils.enhancedDeepEquals(this.merchantData, other.merchantData);
+            Utils.enhancedDeepEquals(this.merchantData, other.merchantData) &&
+            Utils.enhancedDeepEquals(this.verificationData, other.verificationData);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            issuedCardID, amount, merchantData);
+            issuedCardID, amount, merchantData,
+            verificationData);
     }
     
     @Override
@@ -131,7 +212,8 @@ public class CreateAuthorizationSimulation {
         return Utils.toString(CreateAuthorizationSimulation.class,
                 "issuedCardID", issuedCardID,
                 "amount", amount,
-                "merchantData", merchantData);
+                "merchantData", merchantData,
+                "verificationData", verificationData);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -142,6 +224,8 @@ public class CreateAuthorizationSimulation {
         private String amount;
 
         private Optional<? extends SimulationIssuingMerchantData> merchantData = Optional.empty();
+
+        private Optional<? extends SimulationVerificationData> verificationData = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -178,10 +262,50 @@ public class CreateAuthorizationSimulation {
             return this;
         }
 
+
+        /**
+         * Address verification (AVS) data that the merchant sends with the authorization.
+         * 
+         * <p>When provided, at least one of `address` or `postalCode` must be set.
+         * 
+         * <p>Moov compares this data with the card's billing address, the account's address,
+         * and the authorized user's address if there is one.
+         * 
+         * <p>The result is in `avsResult` on the corresponding authorization and its activity record.
+         * 
+         * <p>To get a match, send values that match one of those addresses. You cannot request a specific result
+         * directly.
+         */
+        public Builder verificationData(SimulationVerificationData verificationData) {
+            Utils.checkNotNull(verificationData, "verificationData");
+            this.verificationData = Optional.ofNullable(verificationData);
+            return this;
+        }
+
+        /**
+         * Address verification (AVS) data that the merchant sends with the authorization.
+         * 
+         * <p>When provided, at least one of `address` or `postalCode` must be set.
+         * 
+         * <p>Moov compares this data with the card's billing address, the account's address,
+         * and the authorized user's address if there is one.
+         * 
+         * <p>The result is in `avsResult` on the corresponding authorization and its activity record.
+         * 
+         * <p>To get a match, send values that match one of those addresses. You cannot request a specific result
+         * directly.
+         */
+        public Builder verificationData(Optional<? extends SimulationVerificationData> verificationData) {
+            Utils.checkNotNull(verificationData, "verificationData");
+            this.verificationData = verificationData;
+            return this;
+        }
+
         public CreateAuthorizationSimulation build() {
 
             return new CreateAuthorizationSimulation(
-                issuedCardID, amount, merchantData);
+                issuedCardID, amount, merchantData,
+                verificationData);
         }
 
     }

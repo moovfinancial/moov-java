@@ -37,7 +37,9 @@ public class Account {
     @JsonProperty("accountType")
     private AccountType accountType;
 
-
+    /**
+     * The account's display name, generated from its profile.
+     */
     @JsonProperty("displayName")
     private String displayName;
 
@@ -204,6 +206,9 @@ public class Account {
         return accountType;
     }
 
+    /**
+     * The account's display name, generated from its profile.
+     */
     @JsonIgnore
     public String displayName() {
         return displayName;
@@ -334,6 +339,9 @@ public class Account {
         return this;
     }
 
+    /**
+     * The account's display name, generated from its profile.
+     */
     public Account withDisplayName(String displayName) {
         Utils.checkNotNull(displayName, "displayName");
         this.displayName = displayName;
@@ -633,6 +641,9 @@ public class Account {
         }
 
 
+        /**
+         * The account's display name, generated from its profile.
+         */
         public Builder displayName(String displayName) {
             Utils.checkNotNull(displayName, "displayName");
             this.displayName = displayName;

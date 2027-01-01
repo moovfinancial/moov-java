@@ -201,10 +201,11 @@ public class Accounts {
      * 
      * <p>All supported query parameters are optional. If none are provided the response will include all
      * connected accounts.
-     * Pagination is supported via the `skip` and `count` query parameters. Searching by name and email
-     * will overlap and
-     * return results based on relevance. Accounts with AccountType `guest` will not be included in the
-     * response.
+     * Pagination is supported via the `skip` and `count` query parameters. For example,
+     * `skip=200&amp;count=200` returns the second page.
+     * 
+     * <p>Searching by name and email will overlap and return results based on relevance. Accounts with
+     * AccountType `guest` will not be included in the response.
      * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
@@ -221,10 +222,11 @@ public class Accounts {
      * 
      * <p>All supported query parameters are optional. If none are provided the response will include all
      * connected accounts.
-     * Pagination is supported via the `skip` and `count` query parameters. Searching by name and email
-     * will overlap and
-     * return results based on relevance. Accounts with AccountType `guest` will not be included in the
-     * response.
+     * Pagination is supported via the `skip` and `count` query parameters. For example,
+     * `skip=200&amp;count=200` returns the second page.
+     * 
+     * <p>Searching by name and email will overlap and return results based on relevance. Accounts with
+     * AccountType `guest` will not be included in the response.
      * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
@@ -243,10 +245,11 @@ public class Accounts {
      * 
      * <p>All supported query parameters are optional. If none are provided the response will include all
      * connected accounts.
-     * Pagination is supported via the `skip` and `count` query parameters. Searching by name and email
-     * will overlap and
-     * return results based on relevance. Accounts with AccountType `guest` will not be included in the
-     * response.
+     * Pagination is supported via the `skip` and `count` query parameters. For example,
+     * `skip=200&amp;count=200` returns the second page.
+     * 
+     * <p>Searching by name and email will overlap and return results based on relevance. Accounts with
+     * AccountType `guest` will not be included in the response.
      * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
@@ -462,10 +465,11 @@ public class Accounts {
      * 
      * <p>All supported query parameters are optional. If none are provided the response will include all
      * connected accounts.
-     * Pagination is supported via the `skip` and `count` query parameters. Searching by name and email
-     * will overlap and
-     * return results based on relevance. Accounts with AccountType `guest` will not be included in the
-     * response.
+     * Pagination is supported via the `skip` and `count` query parameters. For example,
+     * `skip=200&amp;count=200` returns the second page.
+     * 
+     * <p>Searching by name and email will overlap and return results based on relevance. Accounts with
+     * AccountType `guest` will not be included in the response.
      * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
@@ -482,10 +486,11 @@ public class Accounts {
      * 
      * <p>All supported query parameters are optional. If none are provided the response will include all
      * connected accounts.
-     * Pagination is supported via the `skip` and `count` query parameters. Searching by name and email
-     * will overlap and
-     * return results based on relevance. Accounts with AccountType `guest` will not be included in the
-     * response.
+     * Pagination is supported via the `skip` and `count` query parameters. For example,
+     * `skip=200&amp;count=200` returns the second page.
+     * 
+     * <p>Searching by name and email will overlap and return results based on relevance. Accounts with
+     * AccountType `guest` will not be included in the response.
      * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
@@ -504,10 +509,11 @@ public class Accounts {
      * 
      * <p>All supported query parameters are optional. If none are provided the response will include all
      * connected accounts.
-     * Pagination is supported via the `skip` and `count` query parameters. Searching by name and email
-     * will overlap and
-     * return results based on relevance. Accounts with AccountType `guest` will not be included in the
-     * response.
+     * Pagination is supported via the `skip` and `count` query parameters. For example,
+     * `skip=200&amp;count=200` returns the second page.
+     * 
+     * <p>Searching by name and email will overlap and return results based on relevance. Accounts with
+     * AccountType `guest` will not be included in the response.
      * 
      * <p>To access this endpoint using an [access
      * token](https://docs.moov.io/api/authentication/access-tokens/) you'll need

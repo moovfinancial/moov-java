@@ -58,7 +58,9 @@ public class Capability {
     @JsonProperty("requirements")
     private Optional<? extends CapabilityRequirement> requirements;
 
-
+    /**
+     * The reason the capability was disabled. Present when `status` is `disabled`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("disabledReason")
     private Optional<String> disabledReason;
@@ -163,6 +165,9 @@ public class Capability {
         return (Optional<CapabilityRequirement>) requirements;
     }
 
+    /**
+     * The reason the capability was disabled. Present when `status` is `disabled`.
+     */
     @JsonIgnore
     public Optional<String> disabledReason() {
         return disabledReason;
@@ -250,6 +255,9 @@ public class Capability {
         return this;
     }
 
+    /**
+     * The reason the capability was disabled. Present when `status` is `disabled`.
+     */
     public Capability withDisabledReason(String disabledReason) {
         Utils.checkNotNull(disabledReason, "disabledReason");
         this.disabledReason = Optional.ofNullable(disabledReason);
@@ -257,6 +265,9 @@ public class Capability {
     }
 
 
+    /**
+     * The reason the capability was disabled. Present when `status` is `disabled`.
+     */
     public Capability withDisabledReason(Optional<String> disabledReason) {
         Utils.checkNotNull(disabledReason, "disabledReason");
         this.disabledReason = disabledReason;
@@ -418,12 +429,18 @@ public class Capability {
         }
 
 
+        /**
+         * The reason the capability was disabled. Present when `status` is `disabled`.
+         */
         public Builder disabledReason(String disabledReason) {
             Utils.checkNotNull(disabledReason, "disabledReason");
             this.disabledReason = Optional.ofNullable(disabledReason);
             return this;
         }
 
+        /**
+         * The reason the capability was disabled. Present when `status` is `disabled`.
+         */
         public Builder disabledReason(Optional<String> disabledReason) {
             Utils.checkNotNull(disabledReason, "disabledReason");
             this.disabledReason = disabledReason;

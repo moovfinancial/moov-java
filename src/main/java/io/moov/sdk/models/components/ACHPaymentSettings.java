@@ -10,11 +10,15 @@ import io.moov.sdk.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
 
-
+/**
+ * ACHPaymentSettings
+ * 
+ * <p>User provided settings to manage ACH payments.
+ */
 public class ACHPaymentSettings {
     /**
      * The description that shows up on ACH transactions. This will default to the account's display name
-     * on account creation.
+     * on account creation. If `displayName` is longer than 16 characters, it will be truncated.
      */
     @JsonProperty("companyName")
     private String companyName;
@@ -28,7 +32,7 @@ public class ACHPaymentSettings {
 
     /**
      * The description that shows up on ACH transactions. This will default to the account's display name
-     * on account creation.
+     * on account creation. If `displayName` is longer than 16 characters, it will be truncated.
      */
     @JsonIgnore
     public String companyName() {
@@ -42,7 +46,7 @@ public class ACHPaymentSettings {
 
     /**
      * The description that shows up on ACH transactions. This will default to the account's display name
-     * on account creation.
+     * on account creation. If `displayName` is longer than 16 characters, it will be truncated.
      */
     public ACHPaymentSettings withCompanyName(String companyName) {
         Utils.checkNotNull(companyName, "companyName");
@@ -87,7 +91,7 @@ public class ACHPaymentSettings {
 
         /**
          * The description that shows up on ACH transactions. This will default to the account's display name
-         * on account creation.
+         * on account creation. If `displayName` is longer than 16 characters, it will be truncated.
          */
         public Builder companyName(String companyName) {
             Utils.checkNotNull(companyName, "companyName");

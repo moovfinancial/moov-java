@@ -20,8 +20,9 @@ import java.util.Optional;
  */
 public class CardPaymentSettings {
     /**
-     * The description that shows up on credit card transactions. This will default to the accounts display
-     * name on account creation.
+     * The description that shows up on credit card transactions. This will default to the account's
+     * display name on account creation. If `displayName` is longer than 22 characters, it will be
+     * truncated.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("statementDescriptor")
@@ -39,8 +40,9 @@ public class CardPaymentSettings {
     }
 
     /**
-     * The description that shows up on credit card transactions. This will default to the accounts display
-     * name on account creation.
+     * The description that shows up on credit card transactions. This will default to the account's
+     * display name on account creation. If `displayName` is longer than 22 characters, it will be
+     * truncated.
      */
     @JsonIgnore
     public Optional<String> statementDescriptor() {
@@ -53,8 +55,9 @@ public class CardPaymentSettings {
 
 
     /**
-     * The description that shows up on credit card transactions. This will default to the accounts display
-     * name on account creation.
+     * The description that shows up on credit card transactions. This will default to the account's
+     * display name on account creation. If `displayName` is longer than 22 characters, it will be
+     * truncated.
      */
     public CardPaymentSettings withStatementDescriptor(String statementDescriptor) {
         Utils.checkNotNull(statementDescriptor, "statementDescriptor");
@@ -64,8 +67,9 @@ public class CardPaymentSettings {
 
 
     /**
-     * The description that shows up on credit card transactions. This will default to the accounts display
-     * name on account creation.
+     * The description that shows up on credit card transactions. This will default to the account's
+     * display name on account creation. If `displayName` is longer than 22 characters, it will be
+     * truncated.
      */
     public CardPaymentSettings withStatementDescriptor(Optional<String> statementDescriptor) {
         Utils.checkNotNull(statementDescriptor, "statementDescriptor");
@@ -109,8 +113,9 @@ public class CardPaymentSettings {
 
 
         /**
-         * The description that shows up on credit card transactions. This will default to the accounts display
-         * name on account creation.
+         * The description that shows up on credit card transactions. This will default to the account's
+         * display name on account creation. If `displayName` is longer than 22 characters, it will be
+         * truncated.
          */
         public Builder statementDescriptor(String statementDescriptor) {
             Utils.checkNotNull(statementDescriptor, "statementDescriptor");
@@ -119,8 +124,9 @@ public class CardPaymentSettings {
         }
 
         /**
-         * The description that shows up on credit card transactions. This will default to the accounts display
-         * name on account creation.
+         * The description that shows up on credit card transactions. This will default to the account's
+         * display name on account creation. If `displayName` is longer than 22 characters, it will be
+         * truncated.
          */
         public Builder statementDescriptor(Optional<String> statementDescriptor) {
             Utils.checkNotNull(statementDescriptor, "statementDescriptor");

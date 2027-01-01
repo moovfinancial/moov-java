@@ -13,14 +13,22 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * FulfillmentDetailsError
+ * 
+ * <p>Validation errors for `fulfillment`.
+ */
 public class FulfillmentDetailsError {
-
+    /**
+     * Error message for `shipmentDurationDays`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("shipmentDurationDays")
     private Optional<String> shipmentDurationDays;
 
-
+    /**
+     * Error message for `returnPolicy`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("returnPolicy")
     private Optional<String> returnPolicy;
@@ -39,11 +47,17 @@ public class FulfillmentDetailsError {
         this(Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Error message for `shipmentDurationDays`.
+     */
     @JsonIgnore
     public Optional<String> shipmentDurationDays() {
         return shipmentDurationDays;
     }
 
+    /**
+     * Error message for `returnPolicy`.
+     */
     @JsonIgnore
     public Optional<String> returnPolicy() {
         return returnPolicy;
@@ -54,6 +68,9 @@ public class FulfillmentDetailsError {
     }
 
 
+    /**
+     * Error message for `shipmentDurationDays`.
+     */
     public FulfillmentDetailsError withShipmentDurationDays(String shipmentDurationDays) {
         Utils.checkNotNull(shipmentDurationDays, "shipmentDurationDays");
         this.shipmentDurationDays = Optional.ofNullable(shipmentDurationDays);
@@ -61,12 +78,18 @@ public class FulfillmentDetailsError {
     }
 
 
+    /**
+     * Error message for `shipmentDurationDays`.
+     */
     public FulfillmentDetailsError withShipmentDurationDays(Optional<String> shipmentDurationDays) {
         Utils.checkNotNull(shipmentDurationDays, "shipmentDurationDays");
         this.shipmentDurationDays = shipmentDurationDays;
         return this;
     }
 
+    /**
+     * Error message for `returnPolicy`.
+     */
     public FulfillmentDetailsError withReturnPolicy(String returnPolicy) {
         Utils.checkNotNull(returnPolicy, "returnPolicy");
         this.returnPolicy = Optional.ofNullable(returnPolicy);
@@ -74,6 +97,9 @@ public class FulfillmentDetailsError {
     }
 
 
+    /**
+     * Error message for `returnPolicy`.
+     */
     public FulfillmentDetailsError withReturnPolicy(Optional<String> returnPolicy) {
         Utils.checkNotNull(returnPolicy, "returnPolicy");
         this.returnPolicy = returnPolicy;
@@ -119,12 +145,18 @@ public class FulfillmentDetailsError {
         }
 
 
+        /**
+         * Error message for `shipmentDurationDays`.
+         */
         public Builder shipmentDurationDays(String shipmentDurationDays) {
             Utils.checkNotNull(shipmentDurationDays, "shipmentDurationDays");
             this.shipmentDurationDays = Optional.ofNullable(shipmentDurationDays);
             return this;
         }
 
+        /**
+         * Error message for `shipmentDurationDays`.
+         */
         public Builder shipmentDurationDays(Optional<String> shipmentDurationDays) {
             Utils.checkNotNull(shipmentDurationDays, "shipmentDurationDays");
             this.shipmentDurationDays = shipmentDurationDays;
@@ -132,12 +164,18 @@ public class FulfillmentDetailsError {
         }
 
 
+        /**
+         * Error message for `returnPolicy`.
+         */
         public Builder returnPolicy(String returnPolicy) {
             Utils.checkNotNull(returnPolicy, "returnPolicy");
             this.returnPolicy = Optional.ofNullable(returnPolicy);
             return this;
         }
 
+        /**
+         * Error message for `returnPolicy`.
+         */
         public Builder returnPolicy(Optional<String> returnPolicy) {
             Utils.checkNotNull(returnPolicy, "returnPolicy");
             this.returnPolicy = returnPolicy;

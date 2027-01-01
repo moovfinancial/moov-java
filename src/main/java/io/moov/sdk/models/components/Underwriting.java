@@ -18,15 +18,21 @@ import java.lang.String;
  * <p>Describes underwriting values (in USD) used for card payment acceptance.
  */
 public class Underwriting {
-
+    /**
+     * The average transaction amount, in whole US dollars.
+     */
     @JsonProperty("averageTransactionSize")
     private long averageTransactionSize;
 
-
+    /**
+     * The largest single transaction amount, in whole US dollars.
+     */
     @JsonProperty("maxTransactionSize")
     private long maxTransactionSize;
 
-
+    /**
+     * The average total transaction volume per month, in whole US dollars.
+     */
     @JsonProperty("averageMonthlyTransactionVolume")
     private long averageMonthlyTransactionVolume;
 
@@ -38,15 +44,21 @@ public class Underwriting {
     @Deprecated
     private UnderwritingStatus status;
 
-
+    /**
+     * The percentage of transactions by customer type. Should total 100.
+     */
     @JsonProperty("volumeByCustomerType")
     private VolumeByCustomerType volumeByCustomerType;
 
-
+    /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
+     */
     @JsonProperty("cardVolumeDistribution")
     private CardVolumeDistribution cardVolumeDistribution;
 
-
+    /**
+     * Details about how the business fulfills orders.
+     */
     @JsonProperty("fulfillment")
     private FulfillmentDetails fulfillment;
 
@@ -75,16 +87,25 @@ public class Underwriting {
         this.fulfillment = fulfillment;
     }
 
+    /**
+     * The average transaction amount, in whole US dollars.
+     */
     @JsonIgnore
     public long averageTransactionSize() {
         return averageTransactionSize;
     }
 
+    /**
+     * The largest single transaction amount, in whole US dollars.
+     */
     @JsonIgnore
     public long maxTransactionSize() {
         return maxTransactionSize;
     }
 
+    /**
+     * The average total transaction volume per month, in whole US dollars.
+     */
     @JsonIgnore
     public long averageMonthlyTransactionVolume() {
         return averageMonthlyTransactionVolume;
@@ -100,16 +121,25 @@ public class Underwriting {
         return status;
     }
 
+    /**
+     * The percentage of transactions by customer type. Should total 100.
+     */
     @JsonIgnore
     public VolumeByCustomerType volumeByCustomerType() {
         return volumeByCustomerType;
     }
 
+    /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
+     */
     @JsonIgnore
     public CardVolumeDistribution cardVolumeDistribution() {
         return cardVolumeDistribution;
     }
 
+    /**
+     * Details about how the business fulfills orders.
+     */
     @JsonIgnore
     public FulfillmentDetails fulfillment() {
         return fulfillment;
@@ -120,18 +150,27 @@ public class Underwriting {
     }
 
 
+    /**
+     * The average transaction amount, in whole US dollars.
+     */
     public Underwriting withAverageTransactionSize(long averageTransactionSize) {
         Utils.checkNotNull(averageTransactionSize, "averageTransactionSize");
         this.averageTransactionSize = averageTransactionSize;
         return this;
     }
 
+    /**
+     * The largest single transaction amount, in whole US dollars.
+     */
     public Underwriting withMaxTransactionSize(long maxTransactionSize) {
         Utils.checkNotNull(maxTransactionSize, "maxTransactionSize");
         this.maxTransactionSize = maxTransactionSize;
         return this;
     }
 
+    /**
+     * The average total transaction volume per month, in whole US dollars.
+     */
     public Underwriting withAverageMonthlyTransactionVolume(long averageMonthlyTransactionVolume) {
         Utils.checkNotNull(averageMonthlyTransactionVolume, "averageMonthlyTransactionVolume");
         this.averageMonthlyTransactionVolume = averageMonthlyTransactionVolume;
@@ -149,18 +188,27 @@ public class Underwriting {
         return this;
     }
 
+    /**
+     * The percentage of transactions by customer type. Should total 100.
+     */
     public Underwriting withVolumeByCustomerType(VolumeByCustomerType volumeByCustomerType) {
         Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
         this.volumeByCustomerType = volumeByCustomerType;
         return this;
     }
 
+    /**
+     * Describes the distribution of card transactions by payment type. Should total 100.
+     */
     public Underwriting withCardVolumeDistribution(CardVolumeDistribution cardVolumeDistribution) {
         Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
         this.cardVolumeDistribution = cardVolumeDistribution;
         return this;
     }
 
+    /**
+     * Details about how the business fulfills orders.
+     */
     public Underwriting withFulfillment(FulfillmentDetails fulfillment) {
         Utils.checkNotNull(fulfillment, "fulfillment");
         this.fulfillment = fulfillment;
@@ -229,6 +277,9 @@ public class Underwriting {
         }
 
 
+        /**
+         * The average transaction amount, in whole US dollars.
+         */
         public Builder averageTransactionSize(long averageTransactionSize) {
             Utils.checkNotNull(averageTransactionSize, "averageTransactionSize");
             this.averageTransactionSize = averageTransactionSize;
@@ -236,6 +287,9 @@ public class Underwriting {
         }
 
 
+        /**
+         * The largest single transaction amount, in whole US dollars.
+         */
         public Builder maxTransactionSize(long maxTransactionSize) {
             Utils.checkNotNull(maxTransactionSize, "maxTransactionSize");
             this.maxTransactionSize = maxTransactionSize;
@@ -243,6 +297,9 @@ public class Underwriting {
         }
 
 
+        /**
+         * The average total transaction volume per month, in whole US dollars.
+         */
         public Builder averageMonthlyTransactionVolume(long averageMonthlyTransactionVolume) {
             Utils.checkNotNull(averageMonthlyTransactionVolume, "averageMonthlyTransactionVolume");
             this.averageMonthlyTransactionVolume = averageMonthlyTransactionVolume;
@@ -262,6 +319,9 @@ public class Underwriting {
         }
 
 
+        /**
+         * The percentage of transactions by customer type. Should total 100.
+         */
         public Builder volumeByCustomerType(VolumeByCustomerType volumeByCustomerType) {
             Utils.checkNotNull(volumeByCustomerType, "volumeByCustomerType");
             this.volumeByCustomerType = volumeByCustomerType;
@@ -269,6 +329,9 @@ public class Underwriting {
         }
 
 
+        /**
+         * Describes the distribution of card transactions by payment type. Should total 100.
+         */
         public Builder cardVolumeDistribution(CardVolumeDistribution cardVolumeDistribution) {
             Utils.checkNotNull(cardVolumeDistribution, "cardVolumeDistribution");
             this.cardVolumeDistribution = cardVolumeDistribution;
@@ -276,6 +339,9 @@ public class Underwriting {
         }
 
 
+        /**
+         * Details about how the business fulfills orders.
+         */
         public Builder fulfillment(FulfillmentDetails fulfillment) {
             Utils.checkNotNull(fulfillment, "fulfillment");
             this.fulfillment = fulfillment;

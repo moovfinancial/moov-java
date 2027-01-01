@@ -14,9 +14,17 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * TermsOfServicePayload
+ * 
+ * <p>Terms of service acceptance is required for every Moov account that uses wallets, send-funds or
+ * collect-funds capabilities.
+ */
 public class TermsOfServicePayload {
-
+    /**
+     * Generate a token with the [Terms of Service
+     * endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("token")
     private Optional<String> token;
@@ -42,6 +50,10 @@ public class TermsOfServicePayload {
         this(Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Generate a token with the [Terms of Service
+     * endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
+     */
     @JsonIgnore
     public Optional<String> token() {
         return token;
@@ -61,6 +73,10 @@ public class TermsOfServicePayload {
     }
 
 
+    /**
+     * Generate a token with the [Terms of Service
+     * endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
+     */
     public TermsOfServicePayload withToken(String token) {
         Utils.checkNotNull(token, "token");
         this.token = Optional.ofNullable(token);
@@ -68,6 +84,10 @@ public class TermsOfServicePayload {
     }
 
 
+    /**
+     * Generate a token with the [Terms of Service
+     * endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
+     */
     public TermsOfServicePayload withToken(Optional<String> token) {
         Utils.checkNotNull(token, "token");
         this.token = token;
@@ -132,12 +152,20 @@ public class TermsOfServicePayload {
         }
 
 
+        /**
+         * Generate a token with the [Terms of Service
+         * endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
+         */
         public Builder token(String token) {
             Utils.checkNotNull(token, "token");
             this.token = Optional.ofNullable(token);
             return this;
         }
 
+        /**
+         * Generate a token with the [Terms of Service
+         * endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/).
+         */
         public Builder token(Optional<String> token) {
             Utils.checkNotNull(token, "token");
             this.token = token;

@@ -29,7 +29,7 @@ public class IndustryTaxonomy {
     private String displayName;
 
     /**
-     * Category slug
+     * Identifier for the broader category the industry belongs to.
      */
     @JsonProperty("category")
     private String category;
@@ -82,7 +82,7 @@ public class IndustryTaxonomy {
     }
 
     /**
-     * Category slug
+     * Identifier for the broader category the industry belongs to.
      */
     @JsonIgnore
     public String category() {
@@ -129,7 +129,7 @@ public class IndustryTaxonomy {
     }
 
     /**
-     * Category slug
+     * Identifier for the broader category the industry belongs to.
      */
     public IndustryTaxonomy withCategory(String category) {
         Utils.checkNotNull(category, "category");
@@ -228,7 +228,7 @@ public class IndustryTaxonomy {
 
 
         /**
-         * Category slug
+         * Identifier for the broader category the industry belongs to.
          */
         public Builder category(String category) {
             Utils.checkNotNull(category, "category");

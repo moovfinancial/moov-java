@@ -27,7 +27,9 @@ public class Settings {
     @JsonProperty("cardPayment")
     private Optional<? extends CardPaymentSettings> cardPayment;
 
-
+    /**
+     * User provided settings to manage ACH payments.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("achPayment")
     private Optional<? extends ACHPaymentSettings> achPayment;
@@ -55,6 +57,9 @@ public class Settings {
         return (Optional<CardPaymentSettings>) cardPayment;
     }
 
+    /**
+     * User provided settings to manage ACH payments.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<ACHPaymentSettings> achPayment() {
@@ -85,6 +90,9 @@ public class Settings {
         return this;
     }
 
+    /**
+     * User provided settings to manage ACH payments.
+     */
     public Settings withAchPayment(ACHPaymentSettings achPayment) {
         Utils.checkNotNull(achPayment, "achPayment");
         this.achPayment = Optional.ofNullable(achPayment);
@@ -92,6 +100,9 @@ public class Settings {
     }
 
 
+    /**
+     * User provided settings to manage ACH payments.
+     */
     public Settings withAchPayment(Optional<? extends ACHPaymentSettings> achPayment) {
         Utils.checkNotNull(achPayment, "achPayment");
         this.achPayment = achPayment;
@@ -156,12 +167,18 @@ public class Settings {
         }
 
 
+        /**
+         * User provided settings to manage ACH payments.
+         */
         public Builder achPayment(ACHPaymentSettings achPayment) {
             Utils.checkNotNull(achPayment, "achPayment");
             this.achPayment = Optional.ofNullable(achPayment);
             return this;
         }
 
+        /**
+         * User provided settings to manage ACH payments.
+         */
         public Builder achPayment(Optional<? extends ACHPaymentSettings> achPayment) {
             Utils.checkNotNull(achPayment, "achPayment");
             this.achPayment = achPayment;

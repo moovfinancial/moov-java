@@ -13,7 +13,9 @@ import java.util.List;
 
 
 public class EnrichedAddressResponse {
-
+    /**
+     * A list of addresses that match the search criteria.
+     */
     @JsonProperty("suggestions")
     private List<AddressSuggestion> suggestions;
 
@@ -24,6 +26,9 @@ public class EnrichedAddressResponse {
         this.suggestions = suggestions;
     }
 
+    /**
+     * A list of addresses that match the search criteria.
+     */
     @JsonIgnore
     public List<AddressSuggestion> suggestions() {
         return suggestions;
@@ -34,6 +39,9 @@ public class EnrichedAddressResponse {
     }
 
 
+    /**
+     * A list of addresses that match the search criteria.
+     */
     public EnrichedAddressResponse withSuggestions(List<AddressSuggestion> suggestions) {
         Utils.checkNotNull(suggestions, "suggestions");
         this.suggestions = suggestions;
@@ -75,6 +83,9 @@ public class EnrichedAddressResponse {
         }
 
 
+        /**
+         * A list of addresses that match the search criteria.
+         */
         public Builder suggestions(List<AddressSuggestion> suggestions) {
             Utils.checkNotNull(suggestions, "suggestions");
             this.suggestions = suggestions;

@@ -14,24 +14,36 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * SendFunds
+ * 
+ * <p>Underwriting data for the send-funds capabilities, grouped by payment method.
+ */
 public class SendFunds {
-
+    /**
+     * Underwriting data for the `send-funds.ach` capability.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ach")
     private Optional<? extends SendFundsAch> ach;
 
-
+    /**
+     * Underwriting data for the `send-funds.push-to-card` capability.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("pushToCard")
     private Optional<? extends SendFundsPushToCard> pushToCard;
 
-
+    /**
+     * Underwriting data for the `send-funds.rtp` capability.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("rtp")
     private Optional<? extends SendFundsRtp> rtp;
 
-
+    /**
+     * Underwriting data for the `send-funds.instant-bank` capability.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("instantBank")
     private Optional<? extends SendFundsInstantBank> instantBank;
@@ -57,24 +69,36 @@ public class SendFunds {
             Optional.empty());
     }
 
+    /**
+     * Underwriting data for the `send-funds.ach` capability.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<SendFundsAch> ach() {
         return (Optional<SendFundsAch>) ach;
     }
 
+    /**
+     * Underwriting data for the `send-funds.push-to-card` capability.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<SendFundsPushToCard> pushToCard() {
         return (Optional<SendFundsPushToCard>) pushToCard;
     }
 
+    /**
+     * Underwriting data for the `send-funds.rtp` capability.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<SendFundsRtp> rtp() {
         return (Optional<SendFundsRtp>) rtp;
     }
 
+    /**
+     * Underwriting data for the `send-funds.instant-bank` capability.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<SendFundsInstantBank> instantBank() {
@@ -86,6 +110,9 @@ public class SendFunds {
     }
 
 
+    /**
+     * Underwriting data for the `send-funds.ach` capability.
+     */
     public SendFunds withAch(SendFundsAch ach) {
         Utils.checkNotNull(ach, "ach");
         this.ach = Optional.ofNullable(ach);
@@ -93,12 +120,18 @@ public class SendFunds {
     }
 
 
+    /**
+     * Underwriting data for the `send-funds.ach` capability.
+     */
     public SendFunds withAch(Optional<? extends SendFundsAch> ach) {
         Utils.checkNotNull(ach, "ach");
         this.ach = ach;
         return this;
     }
 
+    /**
+     * Underwriting data for the `send-funds.push-to-card` capability.
+     */
     public SendFunds withPushToCard(SendFundsPushToCard pushToCard) {
         Utils.checkNotNull(pushToCard, "pushToCard");
         this.pushToCard = Optional.ofNullable(pushToCard);
@@ -106,12 +139,18 @@ public class SendFunds {
     }
 
 
+    /**
+     * Underwriting data for the `send-funds.push-to-card` capability.
+     */
     public SendFunds withPushToCard(Optional<? extends SendFundsPushToCard> pushToCard) {
         Utils.checkNotNull(pushToCard, "pushToCard");
         this.pushToCard = pushToCard;
         return this;
     }
 
+    /**
+     * Underwriting data for the `send-funds.rtp` capability.
+     */
     public SendFunds withRtp(SendFundsRtp rtp) {
         Utils.checkNotNull(rtp, "rtp");
         this.rtp = Optional.ofNullable(rtp);
@@ -119,12 +158,18 @@ public class SendFunds {
     }
 
 
+    /**
+     * Underwriting data for the `send-funds.rtp` capability.
+     */
     public SendFunds withRtp(Optional<? extends SendFundsRtp> rtp) {
         Utils.checkNotNull(rtp, "rtp");
         this.rtp = rtp;
         return this;
     }
 
+    /**
+     * Underwriting data for the `send-funds.instant-bank` capability.
+     */
     public SendFunds withInstantBank(SendFundsInstantBank instantBank) {
         Utils.checkNotNull(instantBank, "instantBank");
         this.instantBank = Optional.ofNullable(instantBank);
@@ -132,6 +177,9 @@ public class SendFunds {
     }
 
 
+    /**
+     * Underwriting data for the `send-funds.instant-bank` capability.
+     */
     public SendFunds withInstantBank(Optional<? extends SendFundsInstantBank> instantBank) {
         Utils.checkNotNull(instantBank, "instantBank");
         this.instantBank = instantBank;
@@ -186,12 +234,18 @@ public class SendFunds {
         }
 
 
+        /**
+         * Underwriting data for the `send-funds.ach` capability.
+         */
         public Builder ach(SendFundsAch ach) {
             Utils.checkNotNull(ach, "ach");
             this.ach = Optional.ofNullable(ach);
             return this;
         }
 
+        /**
+         * Underwriting data for the `send-funds.ach` capability.
+         */
         public Builder ach(Optional<? extends SendFundsAch> ach) {
             Utils.checkNotNull(ach, "ach");
             this.ach = ach;
@@ -199,12 +253,18 @@ public class SendFunds {
         }
 
 
+        /**
+         * Underwriting data for the `send-funds.push-to-card` capability.
+         */
         public Builder pushToCard(SendFundsPushToCard pushToCard) {
             Utils.checkNotNull(pushToCard, "pushToCard");
             this.pushToCard = Optional.ofNullable(pushToCard);
             return this;
         }
 
+        /**
+         * Underwriting data for the `send-funds.push-to-card` capability.
+         */
         public Builder pushToCard(Optional<? extends SendFundsPushToCard> pushToCard) {
             Utils.checkNotNull(pushToCard, "pushToCard");
             this.pushToCard = pushToCard;
@@ -212,12 +272,18 @@ public class SendFunds {
         }
 
 
+        /**
+         * Underwriting data for the `send-funds.rtp` capability.
+         */
         public Builder rtp(SendFundsRtp rtp) {
             Utils.checkNotNull(rtp, "rtp");
             this.rtp = Optional.ofNullable(rtp);
             return this;
         }
 
+        /**
+         * Underwriting data for the `send-funds.rtp` capability.
+         */
         public Builder rtp(Optional<? extends SendFundsRtp> rtp) {
             Utils.checkNotNull(rtp, "rtp");
             this.rtp = rtp;
@@ -225,12 +291,18 @@ public class SendFunds {
         }
 
 
+        /**
+         * Underwriting data for the `send-funds.instant-bank` capability.
+         */
         public Builder instantBank(SendFundsInstantBank instantBank) {
             Utils.checkNotNull(instantBank, "instantBank");
             this.instantBank = Optional.ofNullable(instantBank);
             return this;
         }
 
+        /**
+         * Underwriting data for the `send-funds.instant-bank` capability.
+         */
         public Builder instantBank(Optional<? extends SendFundsInstantBank> instantBank) {
             Utils.checkNotNull(instantBank, "instantBank");
             this.instantBank = instantBank;

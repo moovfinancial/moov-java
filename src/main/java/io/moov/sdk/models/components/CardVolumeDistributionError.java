@@ -13,24 +13,36 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
 
-
+/**
+ * CardVolumeDistributionError
+ * 
+ * <p>Validation errors for `cardVolumeDistribution`.
+ */
 public class CardVolumeDistributionError {
-
+    /**
+     * Error message for `ecommercePercentage`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ecommercePercentage")
     private Optional<String> ecommercePercentage;
 
-
+    /**
+     * Error message for `cardPresentPercentage`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("cardPresentPercentage")
     private Optional<String> cardPresentPercentage;
 
-
+    /**
+     * Error message for `mailOrPhonePercentage`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("mailOrPhonePercentage")
     private Optional<String> mailOrPhonePercentage;
 
-
+    /**
+     * Error message for `debtRepaymentPercentage`.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("debtRepaymentPercentage")
     private Optional<String> debtRepaymentPercentage;
@@ -56,21 +68,33 @@ public class CardVolumeDistributionError {
             Optional.empty());
     }
 
+    /**
+     * Error message for `ecommercePercentage`.
+     */
     @JsonIgnore
     public Optional<String> ecommercePercentage() {
         return ecommercePercentage;
     }
 
+    /**
+     * Error message for `cardPresentPercentage`.
+     */
     @JsonIgnore
     public Optional<String> cardPresentPercentage() {
         return cardPresentPercentage;
     }
 
+    /**
+     * Error message for `mailOrPhonePercentage`.
+     */
     @JsonIgnore
     public Optional<String> mailOrPhonePercentage() {
         return mailOrPhonePercentage;
     }
 
+    /**
+     * Error message for `debtRepaymentPercentage`.
+     */
     @JsonIgnore
     public Optional<String> debtRepaymentPercentage() {
         return debtRepaymentPercentage;
@@ -81,6 +105,9 @@ public class CardVolumeDistributionError {
     }
 
 
+    /**
+     * Error message for `ecommercePercentage`.
+     */
     public CardVolumeDistributionError withEcommercePercentage(String ecommercePercentage) {
         Utils.checkNotNull(ecommercePercentage, "ecommercePercentage");
         this.ecommercePercentage = Optional.ofNullable(ecommercePercentage);
@@ -88,12 +115,18 @@ public class CardVolumeDistributionError {
     }
 
 
+    /**
+     * Error message for `ecommercePercentage`.
+     */
     public CardVolumeDistributionError withEcommercePercentage(Optional<String> ecommercePercentage) {
         Utils.checkNotNull(ecommercePercentage, "ecommercePercentage");
         this.ecommercePercentage = ecommercePercentage;
         return this;
     }
 
+    /**
+     * Error message for `cardPresentPercentage`.
+     */
     public CardVolumeDistributionError withCardPresentPercentage(String cardPresentPercentage) {
         Utils.checkNotNull(cardPresentPercentage, "cardPresentPercentage");
         this.cardPresentPercentage = Optional.ofNullable(cardPresentPercentage);
@@ -101,12 +134,18 @@ public class CardVolumeDistributionError {
     }
 
 
+    /**
+     * Error message for `cardPresentPercentage`.
+     */
     public CardVolumeDistributionError withCardPresentPercentage(Optional<String> cardPresentPercentage) {
         Utils.checkNotNull(cardPresentPercentage, "cardPresentPercentage");
         this.cardPresentPercentage = cardPresentPercentage;
         return this;
     }
 
+    /**
+     * Error message for `mailOrPhonePercentage`.
+     */
     public CardVolumeDistributionError withMailOrPhonePercentage(String mailOrPhonePercentage) {
         Utils.checkNotNull(mailOrPhonePercentage, "mailOrPhonePercentage");
         this.mailOrPhonePercentage = Optional.ofNullable(mailOrPhonePercentage);
@@ -114,12 +153,18 @@ public class CardVolumeDistributionError {
     }
 
 
+    /**
+     * Error message for `mailOrPhonePercentage`.
+     */
     public CardVolumeDistributionError withMailOrPhonePercentage(Optional<String> mailOrPhonePercentage) {
         Utils.checkNotNull(mailOrPhonePercentage, "mailOrPhonePercentage");
         this.mailOrPhonePercentage = mailOrPhonePercentage;
         return this;
     }
 
+    /**
+     * Error message for `debtRepaymentPercentage`.
+     */
     public CardVolumeDistributionError withDebtRepaymentPercentage(String debtRepaymentPercentage) {
         Utils.checkNotNull(debtRepaymentPercentage, "debtRepaymentPercentage");
         this.debtRepaymentPercentage = Optional.ofNullable(debtRepaymentPercentage);
@@ -127,6 +172,9 @@ public class CardVolumeDistributionError {
     }
 
 
+    /**
+     * Error message for `debtRepaymentPercentage`.
+     */
     public CardVolumeDistributionError withDebtRepaymentPercentage(Optional<String> debtRepaymentPercentage) {
         Utils.checkNotNull(debtRepaymentPercentage, "debtRepaymentPercentage");
         this.debtRepaymentPercentage = debtRepaymentPercentage;
@@ -181,12 +229,18 @@ public class CardVolumeDistributionError {
         }
 
 
+        /**
+         * Error message for `ecommercePercentage`.
+         */
         public Builder ecommercePercentage(String ecommercePercentage) {
             Utils.checkNotNull(ecommercePercentage, "ecommercePercentage");
             this.ecommercePercentage = Optional.ofNullable(ecommercePercentage);
             return this;
         }
 
+        /**
+         * Error message for `ecommercePercentage`.
+         */
         public Builder ecommercePercentage(Optional<String> ecommercePercentage) {
             Utils.checkNotNull(ecommercePercentage, "ecommercePercentage");
             this.ecommercePercentage = ecommercePercentage;
@@ -194,12 +248,18 @@ public class CardVolumeDistributionError {
         }
 
 
+        /**
+         * Error message for `cardPresentPercentage`.
+         */
         public Builder cardPresentPercentage(String cardPresentPercentage) {
             Utils.checkNotNull(cardPresentPercentage, "cardPresentPercentage");
             this.cardPresentPercentage = Optional.ofNullable(cardPresentPercentage);
             return this;
         }
 
+        /**
+         * Error message for `cardPresentPercentage`.
+         */
         public Builder cardPresentPercentage(Optional<String> cardPresentPercentage) {
             Utils.checkNotNull(cardPresentPercentage, "cardPresentPercentage");
             this.cardPresentPercentage = cardPresentPercentage;
@@ -207,12 +267,18 @@ public class CardVolumeDistributionError {
         }
 
 
+        /**
+         * Error message for `mailOrPhonePercentage`.
+         */
         public Builder mailOrPhonePercentage(String mailOrPhonePercentage) {
             Utils.checkNotNull(mailOrPhonePercentage, "mailOrPhonePercentage");
             this.mailOrPhonePercentage = Optional.ofNullable(mailOrPhonePercentage);
             return this;
         }
 
+        /**
+         * Error message for `mailOrPhonePercentage`.
+         */
         public Builder mailOrPhonePercentage(Optional<String> mailOrPhonePercentage) {
             Utils.checkNotNull(mailOrPhonePercentage, "mailOrPhonePercentage");
             this.mailOrPhonePercentage = mailOrPhonePercentage;
@@ -220,12 +286,18 @@ public class CardVolumeDistributionError {
         }
 
 
+        /**
+         * Error message for `debtRepaymentPercentage`.
+         */
         public Builder debtRepaymentPercentage(String debtRepaymentPercentage) {
             Utils.checkNotNull(debtRepaymentPercentage, "debtRepaymentPercentage");
             this.debtRepaymentPercentage = Optional.ofNullable(debtRepaymentPercentage);
             return this;
         }
 
+        /**
+         * Error message for `debtRepaymentPercentage`.
+         */
         public Builder debtRepaymentPercentage(Optional<String> debtRepaymentPercentage) {
             Utils.checkNotNull(debtRepaymentPercentage, "debtRepaymentPercentage");
             this.debtRepaymentPercentage = debtRepaymentPercentage;

@@ -67,8 +67,8 @@ public class Products {
      * 
      * @param accountID 
      * @param title Allows filtering products by title. This supports partial matches and is case-insensitive
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
@@ -84,8 +84,8 @@ public class Products {
      * 
      * @param accountID 
      * @param title Allows filtering products by title. This supports partial matches and is case-insensitive
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails

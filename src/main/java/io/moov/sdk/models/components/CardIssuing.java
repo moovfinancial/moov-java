@@ -23,7 +23,9 @@ import java.util.Optional;
  * estimated activity is the only data collected.
  */
 public class CardIssuing {
-
+    /**
+     * Estimated transaction activity for spending on issued cards.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("estimatedActivity")
     private Optional<? extends EstimatedActivity> estimatedActivity;
@@ -39,6 +41,9 @@ public class CardIssuing {
         this(Optional.empty());
     }
 
+    /**
+     * Estimated transaction activity for spending on issued cards.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<EstimatedActivity> estimatedActivity() {
@@ -50,6 +55,9 @@ public class CardIssuing {
     }
 
 
+    /**
+     * Estimated transaction activity for spending on issued cards.
+     */
     public CardIssuing withEstimatedActivity(EstimatedActivity estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = Optional.ofNullable(estimatedActivity);
@@ -57,6 +65,9 @@ public class CardIssuing {
     }
 
 
+    /**
+     * Estimated transaction activity for spending on issued cards.
+     */
     public CardIssuing withEstimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = estimatedActivity;
@@ -98,12 +109,18 @@ public class CardIssuing {
         }
 
 
+        /**
+         * Estimated transaction activity for spending on issued cards.
+         */
         public Builder estimatedActivity(EstimatedActivity estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = Optional.ofNullable(estimatedActivity);
             return this;
         }
 
+        /**
+         * Estimated transaction activity for spending on issued cards.
+         */
         public Builder estimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = estimatedActivity;

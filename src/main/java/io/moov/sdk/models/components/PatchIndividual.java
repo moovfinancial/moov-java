@@ -45,7 +45,9 @@ public class PatchIndividual {
     @JsonProperty("birthDate")
     private Optional<? extends BirthDateUpdate> birthDate;
 
-
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("governmentID")
     private Optional<? extends GovernmentID> governmentID;
@@ -106,6 +108,9 @@ public class PatchIndividual {
         return (Optional<BirthDateUpdate>) birthDate;
     }
 
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<GovernmentID> governmentID() {
@@ -182,6 +187,9 @@ public class PatchIndividual {
         return this;
     }
 
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     public PatchIndividual withGovernmentID(GovernmentID governmentID) {
         Utils.checkNotNull(governmentID, "governmentID");
         this.governmentID = Optional.ofNullable(governmentID);
@@ -189,6 +197,9 @@ public class PatchIndividual {
     }
 
 
+    /**
+     * A government ID, such as an SSN or ITIN.
+     */
     public PatchIndividual withGovernmentID(Optional<? extends GovernmentID> governmentID) {
         Utils.checkNotNull(governmentID, "governmentID");
         this.governmentID = governmentID;
@@ -316,12 +327,18 @@ public class PatchIndividual {
         }
 
 
+        /**
+         * A government ID, such as an SSN or ITIN.
+         */
         public Builder governmentID(GovernmentID governmentID) {
             Utils.checkNotNull(governmentID, "governmentID");
             this.governmentID = Optional.ofNullable(governmentID);
             return this;
         }
 
+        /**
+         * A government ID, such as an SSN or ITIN.
+         */
         public Builder governmentID(Optional<? extends GovernmentID> governmentID) {
             Utils.checkNotNull(governmentID, "governmentID");
             this.governmentID = governmentID;

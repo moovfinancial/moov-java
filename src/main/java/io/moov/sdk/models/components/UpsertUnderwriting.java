@@ -16,12 +16,16 @@ import java.util.Optional;
 
 
 public class UpsertUnderwriting {
-
+    /**
+     * Where the business's customers are located.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("geographicReach")
     private Optional<? extends GeographicReach> geographicReach;
 
-
+    /**
+     * How the business operates and interacts with its customers.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("businessPresence")
     private Optional<? extends BusinessPresence> businessPresence;
@@ -31,22 +35,31 @@ public class UpsertUnderwriting {
     @JsonProperty("pendingLitigation")
     private Optional<? extends PendingLitigation> pendingLitigation;
 
-
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("volumeShareByCustomerType")
     private Optional<? extends VolumeShareByCustomerType> volumeShareByCustomerType;
 
-
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("collectFunds")
     private Optional<? extends CollectFunds> collectFunds;
 
-
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("moneyTransfer")
     private Optional<? extends MoneyTransfer> moneyTransfer;
 
-
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("sendFunds")
     private Optional<? extends SendFunds> sendFunds;
@@ -107,12 +120,18 @@ public class UpsertUnderwriting {
             Optional.empty(), Optional.empty(), Optional.empty());
     }
 
+    /**
+     * Where the business's customers are located.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<GeographicReach> geographicReach() {
         return (Optional<GeographicReach>) geographicReach;
     }
 
+    /**
+     * How the business operates and interacts with its customers.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<BusinessPresence> businessPresence() {
@@ -125,24 +144,37 @@ public class UpsertUnderwriting {
         return (Optional<PendingLitigation>) pendingLitigation;
     }
 
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<VolumeShareByCustomerType> volumeShareByCustomerType() {
         return (Optional<VolumeShareByCustomerType>) volumeShareByCustomerType;
     }
 
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<CollectFunds> collectFunds() {
         return (Optional<CollectFunds>) collectFunds;
     }
 
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<MoneyTransfer> moneyTransfer() {
         return (Optional<MoneyTransfer>) moneyTransfer;
     }
 
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<SendFunds> sendFunds() {
@@ -177,6 +209,9 @@ public class UpsertUnderwriting {
     }
 
 
+    /**
+     * Where the business's customers are located.
+     */
     public UpsertUnderwriting withGeographicReach(GeographicReach geographicReach) {
         Utils.checkNotNull(geographicReach, "geographicReach");
         this.geographicReach = Optional.ofNullable(geographicReach);
@@ -184,12 +219,18 @@ public class UpsertUnderwriting {
     }
 
 
+    /**
+     * Where the business's customers are located.
+     */
     public UpsertUnderwriting withGeographicReach(Optional<? extends GeographicReach> geographicReach) {
         Utils.checkNotNull(geographicReach, "geographicReach");
         this.geographicReach = geographicReach;
         return this;
     }
 
+    /**
+     * How the business operates and interacts with its customers.
+     */
     public UpsertUnderwriting withBusinessPresence(BusinessPresence businessPresence) {
         Utils.checkNotNull(businessPresence, "businessPresence");
         this.businessPresence = Optional.ofNullable(businessPresence);
@@ -197,6 +238,9 @@ public class UpsertUnderwriting {
     }
 
 
+    /**
+     * How the business operates and interacts with its customers.
+     */
     public UpsertUnderwriting withBusinessPresence(Optional<? extends BusinessPresence> businessPresence) {
         Utils.checkNotNull(businessPresence, "businessPresence");
         this.businessPresence = businessPresence;
@@ -216,6 +260,9 @@ public class UpsertUnderwriting {
         return this;
     }
 
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     public UpsertUnderwriting withVolumeShareByCustomerType(VolumeShareByCustomerType volumeShareByCustomerType) {
         Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
         this.volumeShareByCustomerType = Optional.ofNullable(volumeShareByCustomerType);
@@ -223,12 +270,18 @@ public class UpsertUnderwriting {
     }
 
 
+    /**
+     * The percentage of transactions by customer type. The percentages should total 100.
+     */
     public UpsertUnderwriting withVolumeShareByCustomerType(Optional<? extends VolumeShareByCustomerType> volumeShareByCustomerType) {
         Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
         this.volumeShareByCustomerType = volumeShareByCustomerType;
         return this;
     }
 
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     public UpsertUnderwriting withCollectFunds(CollectFunds collectFunds) {
         Utils.checkNotNull(collectFunds, "collectFunds");
         this.collectFunds = Optional.ofNullable(collectFunds);
@@ -236,12 +289,19 @@ public class UpsertUnderwriting {
     }
 
 
+    /**
+     * Underwriting data for the collect-funds capabilities, grouped by payment method.
+     */
     public UpsertUnderwriting withCollectFunds(Optional<? extends CollectFunds> collectFunds) {
         Utils.checkNotNull(collectFunds, "collectFunds");
         this.collectFunds = collectFunds;
         return this;
     }
 
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     public UpsertUnderwriting withMoneyTransfer(MoneyTransfer moneyTransfer) {
         Utils.checkNotNull(moneyTransfer, "moneyTransfer");
         this.moneyTransfer = Optional.ofNullable(moneyTransfer);
@@ -249,12 +309,19 @@ public class UpsertUnderwriting {
     }
 
 
+    /**
+     * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+     * capabilities.
+     */
     public UpsertUnderwriting withMoneyTransfer(Optional<? extends MoneyTransfer> moneyTransfer) {
         Utils.checkNotNull(moneyTransfer, "moneyTransfer");
         this.moneyTransfer = moneyTransfer;
         return this;
     }
 
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     public UpsertUnderwriting withSendFunds(SendFunds sendFunds) {
         Utils.checkNotNull(sendFunds, "sendFunds");
         this.sendFunds = Optional.ofNullable(sendFunds);
@@ -262,6 +329,9 @@ public class UpsertUnderwriting {
     }
 
 
+    /**
+     * Underwriting data for the send-funds capabilities, grouped by payment method.
+     */
     public UpsertUnderwriting withSendFunds(Optional<? extends SendFunds> sendFunds) {
         Utils.checkNotNull(sendFunds, "sendFunds");
         this.sendFunds = sendFunds;
@@ -385,12 +455,18 @@ public class UpsertUnderwriting {
         }
 
 
+        /**
+         * Where the business's customers are located.
+         */
         public Builder geographicReach(GeographicReach geographicReach) {
             Utils.checkNotNull(geographicReach, "geographicReach");
             this.geographicReach = Optional.ofNullable(geographicReach);
             return this;
         }
 
+        /**
+         * Where the business's customers are located.
+         */
         public Builder geographicReach(Optional<? extends GeographicReach> geographicReach) {
             Utils.checkNotNull(geographicReach, "geographicReach");
             this.geographicReach = geographicReach;
@@ -398,12 +474,18 @@ public class UpsertUnderwriting {
         }
 
 
+        /**
+         * How the business operates and interacts with its customers.
+         */
         public Builder businessPresence(BusinessPresence businessPresence) {
             Utils.checkNotNull(businessPresence, "businessPresence");
             this.businessPresence = Optional.ofNullable(businessPresence);
             return this;
         }
 
+        /**
+         * How the business operates and interacts with its customers.
+         */
         public Builder businessPresence(Optional<? extends BusinessPresence> businessPresence) {
             Utils.checkNotNull(businessPresence, "businessPresence");
             this.businessPresence = businessPresence;
@@ -424,12 +506,18 @@ public class UpsertUnderwriting {
         }
 
 
+        /**
+         * The percentage of transactions by customer type. The percentages should total 100.
+         */
         public Builder volumeShareByCustomerType(VolumeShareByCustomerType volumeShareByCustomerType) {
             Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
             this.volumeShareByCustomerType = Optional.ofNullable(volumeShareByCustomerType);
             return this;
         }
 
+        /**
+         * The percentage of transactions by customer type. The percentages should total 100.
+         */
         public Builder volumeShareByCustomerType(Optional<? extends VolumeShareByCustomerType> volumeShareByCustomerType) {
             Utils.checkNotNull(volumeShareByCustomerType, "volumeShareByCustomerType");
             this.volumeShareByCustomerType = volumeShareByCustomerType;
@@ -437,12 +525,18 @@ public class UpsertUnderwriting {
         }
 
 
+        /**
+         * Underwriting data for the collect-funds capabilities, grouped by payment method.
+         */
         public Builder collectFunds(CollectFunds collectFunds) {
             Utils.checkNotNull(collectFunds, "collectFunds");
             this.collectFunds = Optional.ofNullable(collectFunds);
             return this;
         }
 
+        /**
+         * Underwriting data for the collect-funds capabilities, grouped by payment method.
+         */
         public Builder collectFunds(Optional<? extends CollectFunds> collectFunds) {
             Utils.checkNotNull(collectFunds, "collectFunds");
             this.collectFunds = collectFunds;
@@ -450,12 +544,20 @@ public class UpsertUnderwriting {
         }
 
 
+        /**
+         * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+         * capabilities.
+         */
         public Builder moneyTransfer(MoneyTransfer moneyTransfer) {
             Utils.checkNotNull(moneyTransfer, "moneyTransfer");
             this.moneyTransfer = Optional.ofNullable(moneyTransfer);
             return this;
         }
 
+        /**
+         * Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card`
+         * capabilities.
+         */
         public Builder moneyTransfer(Optional<? extends MoneyTransfer> moneyTransfer) {
             Utils.checkNotNull(moneyTransfer, "moneyTransfer");
             this.moneyTransfer = moneyTransfer;
@@ -463,12 +565,18 @@ public class UpsertUnderwriting {
         }
 
 
+        /**
+         * Underwriting data for the send-funds capabilities, grouped by payment method.
+         */
         public Builder sendFunds(SendFunds sendFunds) {
             Utils.checkNotNull(sendFunds, "sendFunds");
             this.sendFunds = Optional.ofNullable(sendFunds);
             return this;
         }
 
+        /**
+         * Underwriting data for the send-funds capabilities, grouped by payment method.
+         */
         public Builder sendFunds(Optional<? extends SendFunds> sendFunds) {
             Utils.checkNotNull(sendFunds, "sendFunds");
             this.sendFunds = sendFunds;

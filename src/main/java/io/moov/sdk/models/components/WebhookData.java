@@ -120,6 +120,16 @@ public class WebhookData {
         return new WebhookData(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
 
+    public static WebhookData of(WebhookDataPaymentLinkCreated value) {
+        Utils.checkNotNull(value, "value");
+        return new WebhookData(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+    }
+
+    public static WebhookData of(WebhookDataPaymentLinkUpdated value) {
+        Utils.checkNotNull(value, "value");
+        return new WebhookData(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+    }
+
     public static WebhookData of(WebhookDataPaymentMethodEnabled value) {
         Utils.checkNotNull(value, "value");
         return new WebhookData(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
@@ -251,6 +261,8 @@ public class WebhookData {
      * <li>{@code io.moov.sdk.models.components.WebhookDataInvoiceCreated}</li>
      * <li>{@code io.moov.sdk.models.components.WebhookDataInvoiceUpdated}</li>
      * <li>{@code io.moov.sdk.models.components.WebhookDataNetworkIDUpdated}</li>
+     * <li>{@code io.moov.sdk.models.components.WebhookDataPaymentLinkCreated}</li>
+     * <li>{@code io.moov.sdk.models.components.WebhookDataPaymentLinkUpdated}</li>
      * <li>{@code io.moov.sdk.models.components.WebhookDataPaymentMethodEnabled}</li>
      * <li>{@code io.moov.sdk.models.components.WebhookDataPaymentMethodDisabled}</li>
      * <li>{@code io.moov.sdk.models.components.WebhookDataRefundCreated}</li>
@@ -330,6 +342,8 @@ public class WebhookData {
                   TypeReferenceWithShape.of(new TypeReference<WebhookDataInvoiceCreated>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<WebhookDataInvoiceUpdated>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<WebhookDataNetworkIDUpdated>() {}, JsonShape.DEFAULT),
+                  TypeReferenceWithShape.of(new TypeReference<WebhookDataPaymentLinkCreated>() {}, JsonShape.DEFAULT),
+                  TypeReferenceWithShape.of(new TypeReference<WebhookDataPaymentLinkUpdated>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<WebhookDataPaymentMethodEnabled>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<WebhookDataPaymentMethodDisabled>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<WebhookDataRefundCreated>() {}, JsonShape.DEFAULT),

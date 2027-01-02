@@ -20,6 +20,10 @@ you'll need to specify the `/terminal-applications.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/terminal-applications.write` scope.
+* [addSigningDigests](#addsigningdigests) - Add signing digests to an Android terminal application.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/terminal-applications.write` scope.
 * [createVersion](#createversion) - Register a new version of a terminal application. For Android applications, this is used to register a new version code of the application.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
@@ -252,6 +256,74 @@ public class Application {
 | -------------------------- | -------------------------- | -------------------------- |
 | models/errors/GenericError | 400, 409                   | application/json           |
 | models/errors/APIException | 4XX, 5XX                   | \*/\*                      |
+
+## addSigningDigests
+
+Add signing digests to an Android terminal application.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/terminal-applications.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="addTerminalApplicationSigningDigests" method="post" path="/terminal-applications/{terminalApplicationID}/sha256-digests" -->
+```java
+package hello.world;
+
+import io.moov.sdk.Moov;
+import io.moov.sdk.models.components.AddTerminalApplicationSigningDigests;
+import io.moov.sdk.models.components.Security;
+import io.moov.sdk.models.errors.GenericError;
+import io.moov.sdk.models.errors.TerminalApplicationError;
+import io.moov.sdk.models.operations.AddTerminalApplicationSigningDigestsResponse;
+import java.lang.Exception;
+import java.util.List;
+
+public class Application {
+
+    public static void main(String[] args) throws GenericError, TerminalApplicationError, Exception {
+
+        Moov sdk = Moov.builder()
+                .security(Security.builder()
+                    .username("")
+                    .password("")
+                    .build())
+            .build();
+
+        AddTerminalApplicationSigningDigestsResponse res = sdk.terminalApplications().addSigningDigests()
+                .terminalApplicationID("12345678-1234-1234-1234-123456789012")
+                .addTerminalApplicationSigningDigests(AddTerminalApplicationSigningDigests.builder()
+                    .sha256Digests(List.of(
+                        "<value 1>",
+                        "<value 2>"))
+                    .build())
+                .call();
+
+        if (res.terminalApplication().isPresent()) {
+            System.out.println(res.terminalApplication().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                               | Type                                                                                                    | Required                                                                                                | Description                                                                                             | Example                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `terminalApplicationID`                                                                                 | *String*                                                                                                | :heavy_check_mark:                                                                                      | N/A                                                                                                     | 12345678-1234-1234-1234-123456789012                                                                    |
+| `addTerminalApplicationSigningDigests`                                                                  | [AddTerminalApplicationSigningDigests](../../models/components/AddTerminalApplicationSigningDigests.md) | :heavy_check_mark:                                                                                      | N/A                                                                                                     |                                                                                                         |
+
+### Response
+
+**[AddTerminalApplicationSigningDigestsResponse](../../models/operations/AddTerminalApplicationSigningDigestsResponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| models/errors/GenericError             | 400, 409                               | application/json                       |
+| models/errors/TerminalApplicationError | 422                                    | application/json                       |
+| models/errors/APIException             | 4XX, 5XX                               | \*/\*                                  |
 
 ## createVersion
 

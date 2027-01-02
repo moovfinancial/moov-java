@@ -33,6 +33,7 @@ public class WalletType {
     public static final WalletType DEFAULT = new WalletType("default");
     public static final WalletType GENERAL = new WalletType("general");
     public static final WalletType CARD_ISSUING = new WalletType("card-issuing");
+    public static final WalletType FEE = new WalletType("fee");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -109,6 +110,7 @@ public class WalletType {
         map.put("default", DEFAULT);
         map.put("general", GENERAL);
         map.put("card-issuing", CARD_ISSUING);
+        map.put("fee", FEE);
         return map;
     }
 
@@ -117,6 +119,7 @@ public class WalletType {
         map.put("default", WalletTypeEnum.DEFAULT);
         map.put("general", WalletTypeEnum.GENERAL);
         map.put("card-issuing", WalletTypeEnum.CARD_ISSUING);
+        map.put("fee", WalletTypeEnum.FEE);
         return map;
     }
     
@@ -125,7 +128,8 @@ public class WalletType {
 
         DEFAULT("default"),
         GENERAL("general"),
-        CARD_ISSUING("card-issuing"),;
+        CARD_ISSUING("card-issuing"),
+        FEE("fee"),;
 
         private final String value;
 

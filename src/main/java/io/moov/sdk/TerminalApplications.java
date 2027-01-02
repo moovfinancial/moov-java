@@ -6,8 +6,12 @@ package io.moov.sdk;
 import static io.moov.sdk.operations.Operations.RequestOperation;
 import static io.moov.sdk.operations.Operations.RequestlessOperation;
 
+import io.moov.sdk.models.components.AddTerminalApplicationSigningDigests;
 import io.moov.sdk.models.components.CreateTerminalApplication;
 import io.moov.sdk.models.components.TerminalApplicationVersion;
+import io.moov.sdk.models.operations.AddTerminalApplicationSigningDigestsRequest;
+import io.moov.sdk.models.operations.AddTerminalApplicationSigningDigestsRequestBuilder;
+import io.moov.sdk.models.operations.AddTerminalApplicationSigningDigestsResponse;
 import io.moov.sdk.models.operations.CreateTerminalApplicationRequestBuilder;
 import io.moov.sdk.models.operations.CreateTerminalApplicationResponse;
 import io.moov.sdk.models.operations.CreateTerminalApplicationVersionRequest;
@@ -228,6 +232,62 @@ public class TerminalApplications {
                 .build();
         RequestOperation<DeleteTerminalApplicationRequest, DeleteTerminalApplicationResponse> operation
               = new DeleteTerminalApplication.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Add signing digests to an Android terminal application.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/terminal-applications.write` scope.
+     * 
+     * @return The call builder
+     */
+    public AddTerminalApplicationSigningDigestsRequestBuilder addSigningDigests() {
+        return new AddTerminalApplicationSigningDigestsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Add signing digests to an Android terminal application.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/terminal-applications.write` scope.
+     * 
+     * @param terminalApplicationID 
+     * @param addTerminalApplicationSigningDigests Describes a request to add signing digests to a terminal application.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public AddTerminalApplicationSigningDigestsResponse addSigningDigests(String terminalApplicationID, AddTerminalApplicationSigningDigests addTerminalApplicationSigningDigests) {
+        return addSigningDigests(terminalApplicationID, addTerminalApplicationSigningDigests, Optional.empty());
+    }
+
+    /**
+     * Add signing digests to an Android terminal application.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/)
+     * you'll need to specify the `/terminal-applications.write` scope.
+     * 
+     * @param terminalApplicationID 
+     * @param addTerminalApplicationSigningDigests Describes a request to add signing digests to a terminal application.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public AddTerminalApplicationSigningDigestsResponse addSigningDigests(
+            String terminalApplicationID, AddTerminalApplicationSigningDigests addTerminalApplicationSigningDigests,
+            Optional<Options> options) {
+        AddTerminalApplicationSigningDigestsRequest request =
+            AddTerminalApplicationSigningDigestsRequest
+                .builder()
+                .terminalApplicationID(terminalApplicationID)
+                .addTerminalApplicationSigningDigests(addTerminalApplicationSigningDigests)
+                .build();
+        RequestOperation<AddTerminalApplicationSigningDigestsRequest, AddTerminalApplicationSigningDigestsResponse> operation
+              = new io.moov.sdk.operations.AddTerminalApplicationSigningDigests.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

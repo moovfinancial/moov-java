@@ -14,9 +14,15 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-
+/**
+ * SendFundsWire
+ * 
+ * <p>Underwriting data for the `send-funds.wire` capability.
+ */
 public class SendFundsWire {
-
+    /**
+     * Estimated transaction activity for sending funds by wire.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("estimatedActivity")
     private Optional<? extends EstimatedActivity> estimatedActivity;
@@ -32,6 +38,9 @@ public class SendFundsWire {
         this(Optional.empty());
     }
 
+    /**
+     * Estimated transaction activity for sending funds by wire.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<EstimatedActivity> estimatedActivity() {
@@ -43,6 +52,9 @@ public class SendFundsWire {
     }
 
 
+    /**
+     * Estimated transaction activity for sending funds by wire.
+     */
     public SendFundsWire withEstimatedActivity(EstimatedActivity estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = Optional.ofNullable(estimatedActivity);
@@ -50,6 +62,9 @@ public class SendFundsWire {
     }
 
 
+    /**
+     * Estimated transaction activity for sending funds by wire.
+     */
     public SendFundsWire withEstimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
         Utils.checkNotNull(estimatedActivity, "estimatedActivity");
         this.estimatedActivity = estimatedActivity;
@@ -91,12 +106,18 @@ public class SendFundsWire {
         }
 
 
+        /**
+         * Estimated transaction activity for sending funds by wire.
+         */
         public Builder estimatedActivity(EstimatedActivity estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = Optional.ofNullable(estimatedActivity);
             return this;
         }
 
+        /**
+         * Estimated transaction activity for sending funds by wire.
+         */
         public Builder estimatedActivity(Optional<? extends EstimatedActivity> estimatedActivity) {
             Utils.checkNotNull(estimatedActivity, "estimatedActivity");
             this.estimatedActivity = estimatedActivity;

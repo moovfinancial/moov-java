@@ -17,7 +17,8 @@ import java.lang.String;
  */
 public class CreateResolutionLink {
     /**
-     * The recipient contact information for the resolution link.
+     * Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but
+     * not both.
      */
     @JsonProperty("recipient")
     private ResolutionLinkRecipient recipient;
@@ -30,7 +31,8 @@ public class CreateResolutionLink {
     }
 
     /**
-     * The recipient contact information for the resolution link.
+     * Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but
+     * not both.
      */
     @JsonIgnore
     public ResolutionLinkRecipient recipient() {
@@ -43,7 +45,8 @@ public class CreateResolutionLink {
 
 
     /**
-     * The recipient contact information for the resolution link.
+     * Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but
+     * not both.
      */
     public CreateResolutionLink withRecipient(ResolutionLinkRecipient recipient) {
         Utils.checkNotNull(recipient, "recipient");
@@ -87,7 +90,8 @@ public class CreateResolutionLink {
 
 
         /**
-         * The recipient contact information for the resolution link.
+         * Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but
+         * not both.
          */
         public Builder recipient(ResolutionLinkRecipient recipient) {
             Utils.checkNotNull(recipient, "recipient");

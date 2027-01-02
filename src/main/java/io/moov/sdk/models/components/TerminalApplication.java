@@ -11,6 +11,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.moov.sdk.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -52,8 +54,14 @@ public class TerminalApplication {
     private Optional<String> packageName;
 
     /**
-     * A cryptographic hash of the signing key for the application. Will be returned if platform is
-     * `android`.
+     * For Android, this field returns the original SHA-256 fingerprint as stored.
+     * 
+     * <p>Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate.
+     * Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug
+     * keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their
+     * registration statuses. In v2027.01 and later, use `sha256Digests`.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("sha256Digest")
@@ -66,6 +74,17 @@ public class TerminalApplication {
     @JsonProperty("versionCode")
     private Optional<String> versionCode;
 
+    /**
+     * All signing digests and their registration statuses. Android responses include both `sha256Digest`
+     * and `sha256Digests`. The original digest is first in the list, and `sha256Digest` returns it as
+     * stored.
+     * 
+     * <p>New integrations should read `sha256Digests`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("sha256Digests")
+    private Optional<? extends List<SigningDigest>> sha256Digests;
+
     @JsonCreator
     public TerminalApplication(
             @JsonProperty("terminalApplicationID") String terminalApplicationID,
@@ -74,7 +93,8 @@ public class TerminalApplication {
             @JsonProperty("appBundleID") Optional<String> appBundleID,
             @JsonProperty("packageName") Optional<String> packageName,
             @JsonProperty("sha256Digest") Optional<String> sha256Digest,
-            @JsonProperty("versionCode") Optional<String> versionCode) {
+            @JsonProperty("versionCode") Optional<String> versionCode,
+            @JsonProperty("sha256Digests") Optional<? extends List<SigningDigest>> sha256Digests) {
         Utils.checkNotNull(terminalApplicationID, "terminalApplicationID");
         Utils.checkNotNull(status, "status");
         Utils.checkNotNull(platform, "platform");
@@ -82,6 +102,7 @@ public class TerminalApplication {
         Utils.checkNotNull(packageName, "packageName");
         Utils.checkNotNull(sha256Digest, "sha256Digest");
         Utils.checkNotNull(versionCode, "versionCode");
+        Utils.checkNotNull(sha256Digests, "sha256Digests");
         this.terminalApplicationID = terminalApplicationID;
         this.status = status;
         this.platform = platform;
@@ -89,6 +110,7 @@ public class TerminalApplication {
         this.packageName = packageName;
         this.sha256Digest = sha256Digest;
         this.versionCode = versionCode;
+        this.sha256Digests = sha256Digests;
     }
     
     public TerminalApplication(
@@ -97,7 +119,7 @@ public class TerminalApplication {
             TerminalApplicationPlatform platform) {
         this(terminalApplicationID, status, platform,
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty());
+            Optional.empty(), Optional.empty());
     }
 
     /**
@@ -141,8 +163,14 @@ public class TerminalApplication {
     }
 
     /**
-     * A cryptographic hash of the signing key for the application. Will be returned if platform is
-     * `android`.
+     * For Android, this field returns the original SHA-256 fingerprint as stored.
+     * 
+     * <p>Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate.
+     * Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug
+     * keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their
+     * registration statuses. In v2027.01 and later, use `sha256Digests`.
      */
     @JsonIgnore
     public Optional<String> sha256Digest() {
@@ -155,6 +183,19 @@ public class TerminalApplication {
     @JsonIgnore
     public Optional<String> versionCode() {
         return versionCode;
+    }
+
+    /**
+     * All signing digests and their registration statuses. Android responses include both `sha256Digest`
+     * and `sha256Digests`. The original digest is first in the list, and `sha256Digest` returns it as
+     * stored.
+     * 
+     * <p>New integrations should read `sha256Digests`.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<List<SigningDigest>> sha256Digests() {
+        return (Optional<List<SigningDigest>>) sha256Digests;
     }
 
     public static Builder builder() {
@@ -228,8 +269,14 @@ public class TerminalApplication {
     }
 
     /**
-     * A cryptographic hash of the signing key for the application. Will be returned if platform is
-     * `android`.
+     * For Android, this field returns the original SHA-256 fingerprint as stored.
+     * 
+     * <p>Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate.
+     * Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug
+     * keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their
+     * registration statuses. In v2027.01 and later, use `sha256Digests`.
      */
     public TerminalApplication withSha256Digest(String sha256Digest) {
         Utils.checkNotNull(sha256Digest, "sha256Digest");
@@ -239,8 +286,14 @@ public class TerminalApplication {
 
 
     /**
-     * A cryptographic hash of the signing key for the application. Will be returned if platform is
-     * `android`.
+     * For Android, this field returns the original SHA-256 fingerprint as stored.
+     * 
+     * <p>Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate.
+     * Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug
+     * keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+     * 
+     * <p>From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their
+     * registration statuses. In v2027.01 and later, use `sha256Digests`.
      */
     public TerminalApplication withSha256Digest(Optional<String> sha256Digest) {
         Utils.checkNotNull(sha256Digest, "sha256Digest");
@@ -267,6 +320,33 @@ public class TerminalApplication {
         return this;
     }
 
+    /**
+     * All signing digests and their registration statuses. Android responses include both `sha256Digest`
+     * and `sha256Digests`. The original digest is first in the list, and `sha256Digest` returns it as
+     * stored.
+     * 
+     * <p>New integrations should read `sha256Digests`.
+     */
+    public TerminalApplication withSha256Digests(List<SigningDigest> sha256Digests) {
+        Utils.checkNotNull(sha256Digests, "sha256Digests");
+        this.sha256Digests = Optional.ofNullable(sha256Digests);
+        return this;
+    }
+
+
+    /**
+     * All signing digests and their registration statuses. Android responses include both `sha256Digest`
+     * and `sha256Digests`. The original digest is first in the list, and `sha256Digest` returns it as
+     * stored.
+     * 
+     * <p>New integrations should read `sha256Digests`.
+     */
+    public TerminalApplication withSha256Digests(Optional<? extends List<SigningDigest>> sha256Digests) {
+        Utils.checkNotNull(sha256Digests, "sha256Digests");
+        this.sha256Digests = sha256Digests;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -283,7 +363,8 @@ public class TerminalApplication {
             Utils.enhancedDeepEquals(this.appBundleID, other.appBundleID) &&
             Utils.enhancedDeepEquals(this.packageName, other.packageName) &&
             Utils.enhancedDeepEquals(this.sha256Digest, other.sha256Digest) &&
-            Utils.enhancedDeepEquals(this.versionCode, other.versionCode);
+            Utils.enhancedDeepEquals(this.versionCode, other.versionCode) &&
+            Utils.enhancedDeepEquals(this.sha256Digests, other.sha256Digests);
     }
     
     @Override
@@ -291,7 +372,7 @@ public class TerminalApplication {
         return Utils.enhancedHash(
             terminalApplicationID, status, platform,
             appBundleID, packageName, sha256Digest,
-            versionCode);
+            versionCode, sha256Digests);
     }
     
     @Override
@@ -303,7 +384,8 @@ public class TerminalApplication {
                 "appBundleID", appBundleID,
                 "packageName", packageName,
                 "sha256Digest", sha256Digest,
-                "versionCode", versionCode);
+                "versionCode", versionCode,
+                "sha256Digests", sha256Digests);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -322,6 +404,8 @@ public class TerminalApplication {
         private Optional<String> sha256Digest = Optional.empty();
 
         private Optional<String> versionCode = Optional.empty();
+
+        private Optional<? extends List<SigningDigest>> sha256Digests = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -397,8 +481,14 @@ public class TerminalApplication {
 
 
         /**
-         * A cryptographic hash of the signing key for the application. Will be returned if platform is
-         * `android`.
+         * For Android, this field returns the original SHA-256 fingerprint as stored.
+         * 
+         * <p>Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate.
+         * Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug
+         * keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+         * 
+         * <p>From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their
+         * registration statuses. In v2027.01 and later, use `sha256Digests`.
          */
         public Builder sha256Digest(String sha256Digest) {
             Utils.checkNotNull(sha256Digest, "sha256Digest");
@@ -407,8 +497,14 @@ public class TerminalApplication {
         }
 
         /**
-         * A cryptographic hash of the signing key for the application. Will be returned if platform is
-         * `android`.
+         * For Android, this field returns the original SHA-256 fingerprint as stored.
+         * 
+         * <p>Register every SHA-256 fingerprint that Play Console lists for the Play app signing key certificate.
+         * Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug
+         * keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+         * 
+         * <p>From v2027.01 onward, Android responses also include `sha256Digests` with all digests and their
+         * registration statuses. In v2027.01 and later, use `sha256Digests`.
          */
         public Builder sha256Digest(Optional<String> sha256Digest) {
             Utils.checkNotNull(sha256Digest, "sha256Digest");
@@ -435,12 +531,39 @@ public class TerminalApplication {
             return this;
         }
 
+
+        /**
+         * All signing digests and their registration statuses. Android responses include both `sha256Digest`
+         * and `sha256Digests`. The original digest is first in the list, and `sha256Digest` returns it as
+         * stored.
+         * 
+         * <p>New integrations should read `sha256Digests`.
+         */
+        public Builder sha256Digests(List<SigningDigest> sha256Digests) {
+            Utils.checkNotNull(sha256Digests, "sha256Digests");
+            this.sha256Digests = Optional.ofNullable(sha256Digests);
+            return this;
+        }
+
+        /**
+         * All signing digests and their registration statuses. Android responses include both `sha256Digest`
+         * and `sha256Digests`. The original digest is first in the list, and `sha256Digest` returns it as
+         * stored.
+         * 
+         * <p>New integrations should read `sha256Digests`.
+         */
+        public Builder sha256Digests(Optional<? extends List<SigningDigest>> sha256Digests) {
+            Utils.checkNotNull(sha256Digests, "sha256Digests");
+            this.sha256Digests = sha256Digests;
+            return this;
+        }
+
         public TerminalApplication build() {
 
             return new TerminalApplication(
                 terminalApplicationID, status, platform,
                 appBundleID, packageName, sha256Digest,
-                versionCode);
+                versionCode, sha256Digests);
         }
 
     }

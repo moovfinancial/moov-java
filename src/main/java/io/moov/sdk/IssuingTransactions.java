@@ -6,6 +6,7 @@ package io.moov.sdk;
 import static io.moov.sdk.operations.Operations.RequestOperation;
 
 import io.moov.sdk.models.components.CreateRTAConfig;
+import io.moov.sdk.models.components.RTAReplay;
 import io.moov.sdk.models.components.UpdateRTAConfig;
 import io.moov.sdk.models.operations.CreateRTAConfigRequest;
 import io.moov.sdk.models.operations.CreateRTAConfigRequestBuilder;
@@ -25,6 +26,9 @@ import io.moov.sdk.models.operations.GetIssuedCardTransactionResponse;
 import io.moov.sdk.models.operations.GetRTAConfigRequest;
 import io.moov.sdk.models.operations.GetRTAConfigRequestBuilder;
 import io.moov.sdk.models.operations.GetRTAConfigResponse;
+import io.moov.sdk.models.operations.GetRTAMessageRequest;
+import io.moov.sdk.models.operations.GetRTAMessageRequestBuilder;
+import io.moov.sdk.models.operations.GetRTAMessageResponse;
 import io.moov.sdk.models.operations.ListIssuedCardActivityRequest;
 import io.moov.sdk.models.operations.ListIssuedCardActivityRequestBuilder;
 import io.moov.sdk.models.operations.ListIssuedCardActivityResponse;
@@ -37,9 +41,18 @@ import io.moov.sdk.models.operations.ListIssuedCardAuthorizationsResponse;
 import io.moov.sdk.models.operations.ListIssuedCardTransactionsRequest;
 import io.moov.sdk.models.operations.ListIssuedCardTransactionsRequestBuilder;
 import io.moov.sdk.models.operations.ListIssuedCardTransactionsResponse;
+import io.moov.sdk.models.operations.ListRTADeliveryStatesRequest;
+import io.moov.sdk.models.operations.ListRTADeliveryStatesRequestBuilder;
+import io.moov.sdk.models.operations.ListRTADeliveryStatesResponse;
+import io.moov.sdk.models.operations.ListRTAMessagesRequest;
+import io.moov.sdk.models.operations.ListRTAMessagesRequestBuilder;
+import io.moov.sdk.models.operations.ListRTAMessagesResponse;
 import io.moov.sdk.models.operations.ListRTASigningSecretsRequest;
 import io.moov.sdk.models.operations.ListRTASigningSecretsRequestBuilder;
 import io.moov.sdk.models.operations.ListRTASigningSecretsResponse;
+import io.moov.sdk.models.operations.ReplayRTAMessagesRequest;
+import io.moov.sdk.models.operations.ReplayRTAMessagesRequestBuilder;
+import io.moov.sdk.models.operations.ReplayRTAMessagesResponse;
 import io.moov.sdk.models.operations.RetireRTASigningSecretRequest;
 import io.moov.sdk.models.operations.RetireRTASigningSecretRequestBuilder;
 import io.moov.sdk.models.operations.RetireRTASigningSecretResponse;
@@ -51,11 +64,15 @@ import io.moov.sdk.operations.GetIssuedCardActivity;
 import io.moov.sdk.operations.GetIssuedCardAuthorization;
 import io.moov.sdk.operations.GetIssuedCardTransaction;
 import io.moov.sdk.operations.GetRTAConfig;
+import io.moov.sdk.operations.GetRTAMessage;
 import io.moov.sdk.operations.ListIssuedCardActivity;
 import io.moov.sdk.operations.ListIssuedCardAuthorizationEvents;
 import io.moov.sdk.operations.ListIssuedCardAuthorizations;
 import io.moov.sdk.operations.ListIssuedCardTransactions;
+import io.moov.sdk.operations.ListRTADeliveryStates;
+import io.moov.sdk.operations.ListRTAMessages;
 import io.moov.sdk.operations.ListRTASigningSecrets;
+import io.moov.sdk.operations.ReplayRTAMessages;
 import io.moov.sdk.operations.RetireRTASigningSecret;
 import io.moov.sdk.utils.Headers;
 import io.moov.sdk.utils.Options;
@@ -235,6 +252,239 @@ public class IssuingTransactions {
                 .build();
         RequestOperation<UpdateRTAConfigRequest, UpdateRTAConfigResponse> operation
               = new io.moov.sdk.operations.UpdateRTAConfig.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is
+     * sending messages to the endpoint or has paused after repeated failures.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @return The call builder
+     */
+    public ListRTADeliveryStatesRequestBuilder listRTADeliveryStates() {
+        return new ListRTADeliveryStatesRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is
+     * sending messages to the endpoint or has paused after repeated failures.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListRTADeliveryStatesResponse listRTADeliveryStates(String accountID) {
+        return listRTADeliveryStates(accountID, Optional.empty());
+    }
+
+    /**
+     * List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is
+     * sending messages to the endpoint or has paused after repeated failures.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListRTADeliveryStatesResponse listRTADeliveryStates(String accountID, Optional<Options> options) {
+        ListRTADeliveryStatesRequest request =
+            ListRTADeliveryStatesRequest
+                .builder()
+                .accountID(accountID)
+                .build();
+        RequestOperation<ListRTADeliveryStatesRequest, ListRTADeliveryStatesResponse> operation
+              = new ListRTADeliveryStates.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @return The call builder
+     */
+    public ListRTAMessagesRequestBuilder listRTAMessages() {
+        return new ListRTAMessagesRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListRTAMessagesResponse listRTAMessages(ListRTAMessagesRequest request) {
+        return listRTAMessages(request, Optional.empty());
+    }
+
+    /**
+     * List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListRTAMessagesResponse listRTAMessages(ListRTAMessagesRequest request, Optional<Options> options) {
+        RequestOperation<ListRTAMessagesRequest, ListRTAMessagesResponse> operation
+              = new ListRTAMessages.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Retrieve a real-time authorization (RTA) message with its delivery status.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @return The call builder
+     */
+    public GetRTAMessageRequestBuilder getRTAMessage() {
+        return new GetRTAMessageRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Retrieve a real-time authorization (RTA) message with its delivery status.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param messageID The ID of the message.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetRTAMessageResponse getRTAMessage(String accountID, String messageID) {
+        return getRTAMessage(accountID, messageID, Optional.empty());
+    }
+
+    /**
+     * Retrieve a real-time authorization (RTA) message with its delivery status.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.read` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param messageID The ID of the message.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetRTAMessageResponse getRTAMessage(
+            String accountID, String messageID,
+            Optional<Options> options) {
+        GetRTAMessageRequest request =
+            GetRTAMessageRequest
+                .builder()
+                .accountID(accountID)
+                .messageID(messageID)
+                .build();
+        RequestOperation<GetRTAMessageRequest, GetRTAMessageResponse> operation
+              = new GetRTAMessage.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the
+     * same `messageID`.
+     * 
+     * <p>Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+     * 
+     * <p>Requires an existing configuration with `notificationsEnabled` set to `true`.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @return The call builder
+     */
+    public ReplayRTAMessagesRequestBuilder replayRTAMessages() {
+        return new ReplayRTAMessagesRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the
+     * same `messageID`.
+     * 
+     * <p>Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+     * 
+     * <p>Requires an existing configuration with `notificationsEnabled` set to `true`.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param rtaReplay Request body to replay messages: Moov delivers them to the endpoint again.
+     *         
+     *         Send exactly one of `messageIDs`, `authorizationID`, or a time range (`startDateTime` and `endDateTime`).
+     *         `statuses` can only be combined with a time range.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ReplayRTAMessagesResponse replayRTAMessages(String accountID, RTAReplay rtaReplay) {
+        return replayRTAMessages(accountID, rtaReplay, Optional.empty());
+    }
+
+    /**
+     * Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the
+     * same `messageID`.
+     * 
+     * <p>Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+     * 
+     * <p>Requires an existing configuration with `notificationsEnabled` set to `true`.
+     * 
+     * <p>To access this endpoint using an [access
+     * token](https://docs.moov.io/api/authentication/access-tokens/),
+     * specify the `/accounts/{accountID}/issued-cards.write` scope.
+     * 
+     * @param accountID The Moov account that receives real-time authorization (RTA) messages.
+     * @param rtaReplay Request body to replay messages: Moov delivers them to the endpoint again.
+     *         
+     *         Send exactly one of `messageIDs`, `authorizationID`, or a time range (`startDateTime` and `endDateTime`).
+     *         `statuses` can only be combined with a time range.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ReplayRTAMessagesResponse replayRTAMessages(
+            String accountID, RTAReplay rtaReplay,
+            Optional<Options> options) {
+        ReplayRTAMessagesRequest request =
+            ReplayRTAMessagesRequest
+                .builder()
+                .accountID(accountID)
+                .rtaReplay(rtaReplay)
+                .build();
+        RequestOperation<ReplayRTAMessagesRequest, ReplayRTAMessagesResponse> operation
+              = new ReplayRTAMessages.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -675,8 +925,8 @@ public class IssuingTransactions {
      * 
      * @param accountID The Moov business account for which cards have been issued.
      * @param authorizationID 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
@@ -697,8 +947,8 @@ public class IssuingTransactions {
      * 
      * @param accountID The Moov business account for which cards have been issued.
      * @param authorizationID 
-     * @param skip 
-     * @param count Page size. When omitted, the server defaults to `200`.
+     * @param skip The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+     * @param count Maximum number of results to return per page. When omitted, the server defaults to `200`.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails

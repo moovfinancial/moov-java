@@ -5,10 +5,13 @@ package io.moov.sdk.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.moov.sdk.models.components.CreateReversalSimulation;
 import io.moov.sdk.utils.SpeakeasyMetadata;
 import io.moov.sdk.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.Optional;
 
 
 public class CreateReversalSimulationRequest {
@@ -24,14 +27,27 @@ public class CreateReversalSimulationRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=authorizationID")
     private String authorizationID;
 
+
+    @SpeakeasyMetadata("request:mediaType=application/json")
+    private Optional<? extends CreateReversalSimulation> createReversalSimulation;
+
     @JsonCreator
     public CreateReversalSimulationRequest(
             String accountID,
-            String authorizationID) {
+            String authorizationID,
+            Optional<? extends CreateReversalSimulation> createReversalSimulation) {
         Utils.checkNotNull(accountID, "accountID");
         Utils.checkNotNull(authorizationID, "authorizationID");
+        Utils.checkNotNull(createReversalSimulation, "createReversalSimulation");
         this.accountID = accountID;
         this.authorizationID = authorizationID;
+        this.createReversalSimulation = createReversalSimulation;
+    }
+    
+    public CreateReversalSimulationRequest(
+            String accountID,
+            String authorizationID) {
+        this(accountID, authorizationID, Optional.empty());
     }
 
     /**
@@ -48,6 +64,12 @@ public class CreateReversalSimulationRequest {
     @JsonIgnore
     public String authorizationID() {
         return authorizationID;
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<CreateReversalSimulation> createReversalSimulation() {
+        return (Optional<CreateReversalSimulation>) createReversalSimulation;
     }
 
     public static Builder builder() {
@@ -73,6 +95,19 @@ public class CreateReversalSimulationRequest {
         return this;
     }
 
+    public CreateReversalSimulationRequest withCreateReversalSimulation(CreateReversalSimulation createReversalSimulation) {
+        Utils.checkNotNull(createReversalSimulation, "createReversalSimulation");
+        this.createReversalSimulation = Optional.ofNullable(createReversalSimulation);
+        return this;
+    }
+
+
+    public CreateReversalSimulationRequest withCreateReversalSimulation(Optional<? extends CreateReversalSimulation> createReversalSimulation) {
+        Utils.checkNotNull(createReversalSimulation, "createReversalSimulation");
+        this.createReversalSimulation = createReversalSimulation;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -84,20 +119,22 @@ public class CreateReversalSimulationRequest {
         CreateReversalSimulationRequest other = (CreateReversalSimulationRequest) o;
         return 
             Utils.enhancedDeepEquals(this.accountID, other.accountID) &&
-            Utils.enhancedDeepEquals(this.authorizationID, other.authorizationID);
+            Utils.enhancedDeepEquals(this.authorizationID, other.authorizationID) &&
+            Utils.enhancedDeepEquals(this.createReversalSimulation, other.createReversalSimulation);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            accountID, authorizationID);
+            accountID, authorizationID, createReversalSimulation);
     }
     
     @Override
     public String toString() {
         return Utils.toString(CreateReversalSimulationRequest.class,
                 "accountID", accountID,
-                "authorizationID", authorizationID);
+                "authorizationID", authorizationID,
+                "createReversalSimulation", createReversalSimulation);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -106,6 +143,8 @@ public class CreateReversalSimulationRequest {
         private String accountID;
 
         private String authorizationID;
+
+        private Optional<? extends CreateReversalSimulation> createReversalSimulation = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -131,10 +170,23 @@ public class CreateReversalSimulationRequest {
             return this;
         }
 
+
+        public Builder createReversalSimulation(CreateReversalSimulation createReversalSimulation) {
+            Utils.checkNotNull(createReversalSimulation, "createReversalSimulation");
+            this.createReversalSimulation = Optional.ofNullable(createReversalSimulation);
+            return this;
+        }
+
+        public Builder createReversalSimulation(Optional<? extends CreateReversalSimulation> createReversalSimulation) {
+            Utils.checkNotNull(createReversalSimulation, "createReversalSimulation");
+            this.createReversalSimulation = createReversalSimulation;
+            return this;
+        }
+
         public CreateReversalSimulationRequest build() {
 
             return new CreateReversalSimulationRequest(
-                accountID, authorizationID);
+                accountID, authorizationID, createReversalSimulation);
         }
 
     }
